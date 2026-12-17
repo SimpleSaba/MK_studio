@@ -1,0 +1,43 @@
+import { NextResponse, type NextRequest } from 'next/server'
+
+const MAX = { name: 120, contact: 200, message: 5000 }
+
+/**
+ * Contact form endpoint. Sends the message with Resend when RESEND_API_KEY is set,
+ * otherwise just logs it (handy in development).
+ */
+export async function POST(request: NextRequest) {
+  const body = (await request.json().catch(() => null)) as Record<string, unknown> | null
+  if (!body) return NextResponse.json({ ok: false }, { status: 400 })
+
+  // Honeypot filled → silently accept, it's a bot.
+  if (typeof body.company === 'string' && body.company.trim()) return NextResponse.json({ ok: true })
+
+  const name = String(body.name ?? '').trim().slice(0, MAX.name)
+  const contact = String(body.contact ?? '').trim().slice(0, MAX.contact)
+  const message = String(body.message ?? '').trim().slice(0, MAX.message)
+  if (!name || !contact || !message) return NextResponse.json({ ok: false, error: 'Missing fields' }, { status: 400 })
+
+  const key = process.env.RESEND_API_KEY
+  if (!key) {
+    console.log('[contact] (no RESEND_API_KEY set)', { name, contact, message })
+    return NextResponse.json({ ok: true })
+  }
+
+  const res = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      from: process.env.CONTACT_FROM_EMAIL,
+      to: process.env.CONTACT_TO_EMAIL,
+      reply_to: contact.includes('@') ? contact : undefined,
+      subject: `New enquiry from ${name}`,
+      text: `Name: ${name}\nContact: ${contact}\n\n${message}`,
+    }),
+  })
+  if (!res.ok) {
+    console.error('[contact] Resend error', res.status, await res.text())
+    return NextResponse.json({ ok: false }, { status: 502 })
+  }
+  return NextResponse.json({ ok: true })
+}

@@ -1,0 +1,1184 @@
+{
+  "en": {
+    "projects": [
+      {
+        "slug": "villa-mtatsminda",
+        "title": "Villa Mtatsminda",
+        "projectType": "house",
+        "location": "Tbilisi",
+        "year": 2025,
+        "area": 420,
+        "services": [
+          "architecture",
+          "interior",
+          "landscape"
+        ],
+        "shortDescription": "A cantilevered family house on the slope above the old city, opened to the evening light.",
+        "description": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "The clients asked for a house that would feel calm despite the steep site. We answered with two long concrete slabs that float over the slope and frame the view of the old city."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "Inside, walnut, travertine and brass create a warm counterpoint to the raw structure. Every main room faces west, so the house glows at sunset."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "The terrace pool sits on the edge of the lower slab, its surface lining up with the horizon."
+              }
+            ]
+          }
+        ],
+        "cover": {
+          "url": "/images/projects/villa-mtatsminda-cover.jpg",
+          "width": 1600,
+          "height": 1040,
+          "alt": "Villa Mtatsminda"
+        },
+        "gallery": [
+          {
+            "url": "/images/projects/villa-mtatsminda-1.jpg",
+            "width": 1600,
+            "height": 1040,
+            "alt": "Villa Mtatsminda — 1"
+          },
+          {
+            "url": "/images/projects/villa-mtatsminda-2.jpg",
+            "width": 1600,
+            "height": 1040,
+            "alt": "Villa Mtatsminda — 2"
+          },
+          {
+            "url": "/images/projects/villa-mtatsminda-3.jpg",
+            "width": 1600,
+            "height": 1040,
+            "alt": "Villa Mtatsminda — 3"
+          }
+        ],
+        "plans": [],
+        "featured": true,
+        "sortOrder": 1
+      },
+      {
+        "slug": "tskneti-forest-house",
+        "title": "Tskneti Forest House",
+        "projectType": "house",
+        "location": "Tskneti",
+        "year": 2024,
+        "area": 310,
+        "services": [
+          "architecture",
+          "interior"
+        ],
+        "shortDescription": "A timber gable house hidden among pines, built around one tall living room.",
+        "description": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "The plot was full of old pines, and we kept every one of them. The house slips between the trunks with a simple gable form clad in charred larch."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "A double-height living room with a fully glazed gable turns the forest into the main decoration of the house."
+              }
+            ]
+          }
+        ],
+        "cover": {
+          "url": "/images/projects/tskneti-forest-house-cover.jpg",
+          "width": 1600,
+          "height": 1040,
+          "alt": "Tskneti Forest House"
+        },
+        "gallery": [
+          {
+            "url": "/images/projects/tskneti-forest-house-1.jpg",
+            "width": 1600,
+            "height": 1040,
+            "alt": "Tskneti Forest House — 1"
+          },
+          {
+            "url": "/images/projects/tskneti-forest-house-2.jpg",
+            "width": 1600,
+            "height": 1040,
+            "alt": "Tskneti Forest House — 2"
+          },
+          {
+            "url": "/images/projects/tskneti-forest-house-3.jpg",
+            "width": 1600,
+            "height": 1040,
+            "alt": "Tskneti Forest House — 3"
+          }
+        ],
+        "plans": [],
+        "featured": true,
+        "sortOrder": 2
+      },
+      {
+        "slug": "vake-penthouse",
+        "title": "Vake Penthouse",
+        "projectType": "apartment",
+        "location": "Tbilisi",
+        "year": 2024,
+        "area": 240,
+        "services": [
+          "interior",
+          "renovation"
+        ],
+        "shortDescription": "Arches, brass and warm limestone for a penthouse with a view of Mtatsminda.",
+        "description": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "A 1970s top floor turned into a bright home. We replaced dark corridors with a sequence of arched openings that lead the eye to the terrace."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "The palette is limestone, oiled oak and brushed brass, with custom furniture made by local craftsmen."
+              }
+            ]
+          }
+        ],
+        "cover": {
+          "url": "/images/projects/vake-penthouse-cover.jpg",
+          "width": 1600,
+          "height": 1040,
+          "alt": "Vake Penthouse"
+        },
+        "gallery": [
+          {
+            "url": "/images/projects/vake-penthouse-1.jpg",
+            "width": 1600,
+            "height": 1040,
+            "alt": "Vake Penthouse — 1"
+          },
+          {
+            "url": "/images/projects/vake-penthouse-2.jpg",
+            "width": 1600,
+            "height": 1040,
+            "alt": "Vake Penthouse — 2"
+          },
+          {
+            "url": "/images/projects/vake-penthouse-3.jpg",
+            "width": 1600,
+            "height": 1040,
+            "alt": "Vake Penthouse — 3"
+          }
+        ],
+        "plans": [],
+        "featured": true,
+        "sortOrder": 3
+      },
+      {
+        "slug": "sololaki-residence",
+        "title": "Sololaki Residence",
+        "projectType": "interior",
+        "location": "Tbilisi, Old Town",
+        "year": 2023,
+        "area": 180,
+        "services": [
+          "interior",
+          "renovation"
+        ],
+        "shortDescription": "Restoring a 19th-century apartment with painted ceilings and deep red walls.",
+        "description": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "We restored the original painted ceilings and parquet, then added a quiet modern layer: hidden storage, new lighting and a kitchen in oxblood lacquer."
+              }
+            ]
+          }
+        ],
+        "cover": {
+          "url": "/images/projects/sololaki-residence-cover.jpg",
+          "width": 1600,
+          "height": 1040,
+          "alt": "Sololaki Residence"
+        },
+        "gallery": [
+          {
+            "url": "/images/projects/sololaki-residence-1.jpg",
+            "width": 1600,
+            "height": 1040,
+            "alt": "Sololaki Residence — 1"
+          },
+          {
+            "url": "/images/projects/sololaki-residence-2.jpg",
+            "width": 1600,
+            "height": 1040,
+            "alt": "Sololaki Residence — 2"
+          },
+          {
+            "url": "/images/projects/sololaki-residence-3.jpg",
+            "width": 1600,
+            "height": 1040,
+            "alt": "Sololaki Residence — 3"
+          }
+        ],
+        "plans": [],
+        "featured": false,
+        "sortOrder": 4
+      },
+      {
+        "slug": "kazbegi-stone-retreat",
+        "title": "Kazbegi Stone Retreat",
+        "projectType": "house",
+        "location": "Stepantsminda",
+        "year": 2023,
+        "area": 260,
+        "services": [
+          "architecture",
+          "landscape"
+        ],
+        "shortDescription": "A low stone house that frames Mount Kazbek through one long window.",
+        "description": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "Built from local stone, the house lies low against the wind. One long window, eleven metres wide, frames the mountain like a painting."
+              }
+            ]
+          }
+        ],
+        "cover": {
+          "url": "/images/projects/kazbegi-stone-retreat-cover.jpg",
+          "width": 1600,
+          "height": 1040,
+          "alt": "Kazbegi Stone Retreat"
+        },
+        "gallery": [
+          {
+            "url": "/images/projects/kazbegi-stone-retreat-1.jpg",
+            "width": 1600,
+            "height": 1040,
+            "alt": "Kazbegi Stone Retreat — 1"
+          },
+          {
+            "url": "/images/projects/kazbegi-stone-retreat-2.jpg",
+            "width": 1600,
+            "height": 1040,
+            "alt": "Kazbegi Stone Retreat — 2"
+          },
+          {
+            "url": "/images/projects/kazbegi-stone-retreat-3.jpg",
+            "width": 1600,
+            "height": 1040,
+            "alt": "Kazbegi Stone Retreat — 3"
+          }
+        ],
+        "plans": [],
+        "featured": true,
+        "sortOrder": 5
+      },
+      {
+        "slug": "batumi-seafront",
+        "title": "Batumi Seafront",
+        "projectType": "apartment",
+        "location": "Batumi",
+        "year": 2022,
+        "area": 150,
+        "services": [
+          "interior"
+        ],
+        "shortDescription": "A holiday apartment in teal and sand tones, twenty floors above the Black Sea.",
+        "description": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "Materials that survive salt and sun: terrazzo floors, lacquered teal joinery and linen everywhere."
+              }
+            ]
+          }
+        ],
+        "cover": {
+          "url": "/images/projects/batumi-seafront-cover.jpg",
+          "width": 1600,
+          "height": 1040,
+          "alt": "Batumi Seafront"
+        },
+        "gallery": [
+          {
+            "url": "/images/projects/batumi-seafront-1.jpg",
+            "width": 1600,
+            "height": 1040,
+            "alt": "Batumi Seafront — 1"
+          },
+          {
+            "url": "/images/projects/batumi-seafront-2.jpg",
+            "width": 1600,
+            "height": 1040,
+            "alt": "Batumi Seafront — 2"
+          },
+          {
+            "url": "/images/projects/batumi-seafront-3.jpg",
+            "width": 1600,
+            "height": 1040,
+            "alt": "Batumi Seafront — 3"
+          }
+        ],
+        "plans": [],
+        "featured": true,
+        "sortOrder": 6
+      },
+      {
+        "slug": "rustaveli-cafe",
+        "title": "Café Rustaveli",
+        "projectType": "commercial",
+        "location": "Tbilisi",
+        "year": 2023,
+        "area": 210,
+        "services": [
+          "interior"
+        ],
+        "shortDescription": "A grand café behind a historic arcade, in velvet, mirror and oxblood.",
+        "description": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "We repeated the rhythm of the historic arcade inside, with deep red arches that hold the booths and the bar."
+              }
+            ]
+          }
+        ],
+        "cover": {
+          "url": "/images/projects/rustaveli-cafe-cover.jpg",
+          "width": 1600,
+          "height": 1040,
+          "alt": "Café Rustaveli"
+        },
+        "gallery": [
+          {
+            "url": "/images/projects/rustaveli-cafe-1.jpg",
+            "width": 1600,
+            "height": 1040,
+            "alt": "Café Rustaveli — 1"
+          },
+          {
+            "url": "/images/projects/rustaveli-cafe-2.jpg",
+            "width": 1600,
+            "height": 1040,
+            "alt": "Café Rustaveli — 2"
+          },
+          {
+            "url": "/images/projects/rustaveli-cafe-3.jpg",
+            "width": 1600,
+            "height": 1040,
+            "alt": "Café Rustaveli — 3"
+          }
+        ],
+        "plans": [],
+        "featured": false,
+        "sortOrder": 7
+      },
+      {
+        "slug": "kakheti-wine-house",
+        "title": "Kakheti Wine House",
+        "projectType": "commercial",
+        "location": "Sighnaghi",
+        "year": 2022,
+        "area": 520,
+        "services": [
+          "architecture",
+          "interior",
+          "landscape"
+        ],
+        "shortDescription": "A tasting house with a brick vault over the qvevri cellar.",
+        "description": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "A long brick colonnade faces the Alazani valley. Below it, the qvevri cellar keeps an even temperature all year."
+              }
+            ]
+          }
+        ],
+        "cover": {
+          "url": "/images/projects/kakheti-wine-house-cover.jpg",
+          "width": 1600,
+          "height": 1040,
+          "alt": "Kakheti Wine House"
+        },
+        "gallery": [
+          {
+            "url": "/images/projects/kakheti-wine-house-1.jpg",
+            "width": 1600,
+            "height": 1040,
+            "alt": "Kakheti Wine House — 1"
+          },
+          {
+            "url": "/images/projects/kakheti-wine-house-2.jpg",
+            "width": 1600,
+            "height": 1040,
+            "alt": "Kakheti Wine House — 2"
+          },
+          {
+            "url": "/images/projects/kakheti-wine-house-3.jpg",
+            "width": 1600,
+            "height": 1040,
+            "alt": "Kakheti Wine House — 3"
+          }
+        ],
+        "plans": [],
+        "featured": false,
+        "sortOrder": 8
+      }
+    ],
+    "homepage": {
+      "heroTitle": "MK Studio",
+      "heroSubtitle": "Architecture & interiors, Tbilisi",
+      "heroImage": {
+        "url": "/images/projects/hero.jpg",
+        "width": 1600,
+        "height": 1040,
+        "alt": "A house at sunset"
+      },
+      "statement": "We design homes the way old films were made — slowly, by hand, with light as the main character.",
+      "services": [
+        {
+          "title": "Architecture",
+          "text": "Private houses and small buildings, from the first sketch to the last detail on site."
+        },
+        {
+          "title": "Interior design",
+          "text": "Complete interiors with custom furniture, lighting and material palettes."
+        },
+        {
+          "title": "Renovation",
+          "text": "New life for old apartments, with respect for what was there first."
+        },
+        {
+          "title": "Landscape",
+          "text": "Gardens and terraces that make the house part of its land."
+        }
+      ]
+    },
+    "about": {
+      "title": "A small studio with a long attention span",
+      "lead": "MK Studio was founded in Tbilisi in 2016. We take on a few projects a year so that every one of them gets our full attention.",
+      "story": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "We love warm materials, honest structure and rooms that change with the light of the day. Our work moves between new houses, careful renovations and complete interiors."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "Every project starts with long conversations and hand sketches, and ends on site with the people who build it."
+            }
+          ]
+        }
+      ],
+      "image": {
+        "url": "/images/projects/about.jpg",
+        "width": 1600,
+        "height": 1040,
+        "alt": "Studio"
+      },
+      "approach": [
+        {
+          "title": "Listen",
+          "text": "We start with how you live, not with how the house should look."
+        },
+        {
+          "title": "Sketch",
+          "text": "Ideas are drawn by hand first, then tested in models and 3D."
+        },
+        {
+          "title": "Detail",
+          "text": "Every joint, handle and lamp is drawn before it is built."
+        },
+        {
+          "title": "Build",
+          "text": "We stay on site until the last light is switched on."
+        }
+      ],
+      "team": [
+        {
+          "name": "Mariam K.",
+          "role": "Founder, architect"
+        },
+        {
+          "name": "Nino B.",
+          "role": "Interior designer"
+        },
+        {
+          "name": "Giorgi T.",
+          "role": "Architect"
+        },
+        {
+          "name": "Ana L.",
+          "role": "Project manager"
+        }
+      ]
+    },
+    "settings": {
+      "siteName": "MK Studio",
+      "phone": "+995 555 00 00 00",
+      "email": "hello@mkstudio.ge",
+      "address": "12 Example Street, Tbilisi",
+      "hours": "Mon–Fri, 10:00–19:00",
+      "mapUrl": "https://maps.google.com/?q=Tbilisi",
+      "latitude": 41.6938,
+      "longitude": 44.8015,
+      "social": [
+        {
+          "label": "Instagram",
+          "url": "https://instagram.com/"
+        },
+        {
+          "label": "Facebook",
+          "url": "https://facebook.com/"
+        },
+        {
+          "label": "Behance",
+          "url": "https://behance.net/"
+        }
+      ],
+      "seoTitle": "MK Studio — Architecture & Interiors, Tbilisi",
+      "seoDescription": "Houses, apartments and interiors designed in Tbilisi, Georgia.",
+      "ogImage": {
+        "url": "/images/projects/hero.jpg",
+        "width": 1600,
+        "height": 1040,
+        "alt": "MK Studio"
+      }
+    }
+  },
+  "ka": {
+    "projects": [
+      {
+        "slug": "villa-mtatsminda",
+        "title": "ვილა მთაწმინდა",
+        "projectType": "house",
+        "location": "თბილისი",
+        "year": 2025,
+        "area": 420,
+        "services": [
+          "architecture",
+          "interior",
+          "landscape"
+        ],
+        "shortDescription": "კონსოლური საოჯახო სახლი ძველი ქალაქის თავზე, ფერდობზე, საღამოს შუქისკენ გახსნილი.",
+        "description": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "დამკვეთებს სურდათ სახლი, რომელიც ციცაბო ნაკვეთის მიუხედავად მშვიდად იგრძნობოდა. ჩვენ ვუპასუხეთ ორი გრძელი ბეტონის ფილით, რომლებიც ფერდობს ზემოთ ეკიდება და ძველი ქალაქის ხედს ჩარჩოში სვამს."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "შიგნით კაკალი, ტრავერტინი და სპილენძი თბილ კონტრასტს ქმნის უხეშ კონსტრუქციასთან. ყველა მთავარი ოთახი დასავლეთისკენაა მიმართული, ამიტომ მზის ჩასვლისას სახლი ანათებს."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "ტერასის აუზი ქვედა ფილის კიდეზეა და მისი ზედაპირი ჰორიზონტს ემთხვევა."
+              }
+            ]
+          }
+        ],
+        "cover": {
+          "url": "/images/projects/villa-mtatsminda-cover.jpg",
+          "width": 1600,
+          "height": 1040,
+          "alt": "ვილა მთაწმინდა"
+        },
+        "gallery": [
+          {
+            "url": "/images/projects/villa-mtatsminda-1.jpg",
+            "width": 1600,
+            "height": 1040,
+            "alt": "ვილა მთაწმინდა — 1"
+          },
+          {
+            "url": "/images/projects/villa-mtatsminda-2.jpg",
+            "width": 1600,
+            "height": 1040,
+            "alt": "ვილა მთაწმინდა — 2"
+          },
+          {
+            "url": "/images/projects/villa-mtatsminda-3.jpg",
+            "width": 1600,
+            "height": 1040,
+            "alt": "ვილა მთაწმინდა — 3"
+          }
+        ],
+        "plans": [],
+        "featured": true,
+        "sortOrder": 1
+      },
+      {
+        "slug": "tskneti-forest-house",
+        "title": "წყნეთის ტყის სახლი",
+        "projectType": "house",
+        "location": "წყნეთი",
+        "year": 2024,
+        "area": 310,
+        "services": [
+          "architecture",
+          "interior"
+        ],
+        "shortDescription": "ხის ორფერდა სახლი ფიჭვებს შორის, ერთი მაღალი მისაღები ოთახის გარშემო.",
+        "description": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "ნაკვეთი ძველი ფიჭვებით იყო სავსე და ყველა მათგანი შევინარჩუნეთ. სახლი ტოტებს შორის ჩაეტია მარტივი ორფერდა ფორმით, დამწვარი ლარიქსით მოპირკეთებული."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "ორსართულიანი სიმაღლის მისაღები, სრულად მინით დაფარული ფრონტონით, ტყეს სახლის მთავარ დეკორაციად აქცევს."
+              }
+            ]
+          }
+        ],
+        "cover": {
+          "url": "/images/projects/tskneti-forest-house-cover.jpg",
+          "width": 1600,
+          "height": 1040,
+          "alt": "წყნეთის ტყის სახლი"
+        },
+        "gallery": [
+          {
+            "url": "/images/projects/tskneti-forest-house-1.jpg",
+            "width": 1600,
+            "height": 1040,
+            "alt": "წყნეთის ტყის სახლი — 1"
+          },
+          {
+            "url": "/images/projects/tskneti-forest-house-2.jpg",
+            "width": 1600,
+            "height": 1040,
+            "alt": "წყნეთის ტყის სახლი — 2"
+          },
+          {
+            "url": "/images/projects/tskneti-forest-house-3.jpg",
+            "width": 1600,
+            "height": 1040,
+            "alt": "წყნეთის ტყის სახლი — 3"
+          }
+        ],
+        "plans": [],
+        "featured": true,
+        "sortOrder": 2
+      },
+      {
+        "slug": "vake-penthouse",
+        "title": "ვაკის პენტჰაუსი",
+        "projectType": "apartment",
+        "location": "თბილისი",
+        "year": 2024,
+        "area": 240,
+        "services": [
+          "interior",
+          "renovation"
+        ],
+        "shortDescription": "თაღები, სპილენძი და თბილი კირქვა პენტჰაუსისთვის მთაწმინდის ხედით.",
+        "description": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "1970-იანი წლების ბოლო სართული ნათელ სახლად ვაქციეთ. ბნელი დერეფნები თაღოვანი გასასვლელების რიგით შევცვალეთ, რომელიც მზერას ტერასისკენ მიმართავს."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "პალიტრა — კირქვა, ზეთით დამუშავებული მუხა და სპილენძი, ადგილობრივი ოსტატების მიერ დამზადებული ავეჯით."
+              }
+            ]
+          }
+        ],
+        "cover": {
+          "url": "/images/projects/vake-penthouse-cover.jpg",
+          "width": 1600,
+          "height": 1040,
+          "alt": "ვაკის პენტჰაუსი"
+        },
+        "gallery": [
+          {
+            "url": "/images/projects/vake-penthouse-1.jpg",
+            "width": 1600,
+            "height": 1040,
+            "alt": "ვაკის პენტჰაუსი — 1"
+          },
+          {
+            "url": "/images/projects/vake-penthouse-2.jpg",
+            "width": 1600,
+            "height": 1040,
+            "alt": "ვაკის პენტჰაუსი — 2"
+          },
+          {
+            "url": "/images/projects/vake-penthouse-3.jpg",
+            "width": 1600,
+            "height": 1040,
+            "alt": "ვაკის პენტჰაუსი — 3"
+          }
+        ],
+        "plans": [],
+        "featured": true,
+        "sortOrder": 3
+      },
+      {
+        "slug": "sololaki-residence",
+        "title": "სოლოლაკის რეზიდენცია",
+        "projectType": "interior",
+        "location": "თბილისი, ძველი ქალაქი",
+        "year": 2023,
+        "area": 180,
+        "services": [
+          "interior",
+          "renovation"
+        ],
+        "shortDescription": "XIX საუკუნის ბინის რესტავრაცია მოხატული ჭერებითა და მუქი წითელი კედლებით.",
+        "description": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "აღვადგინეთ ორიგინალური მოხატული ჭერები და პარკეტი, შემდეგ კი დავამატეთ მშვიდი თანამედროვე ფენა: დამალული სათავსოები, ახალი განათება და მუქი წითელი ლაქის სამზარეულო."
+              }
+            ]
+          }
+        ],
+        "cover": {
+          "url": "/images/projects/sololaki-residence-cover.jpg",
+          "width": 1600,
+          "height": 1040,
+          "alt": "სოლოლაკის რეზიდენცია"
+        },
+        "gallery": [
+          {
+            "url": "/images/projects/sololaki-residence-1.jpg",
+            "width": 1600,
+            "height": 1040,
+            "alt": "სოლოლაკის რეზიდენცია — 1"
+          },
+          {
+            "url": "/images/projects/sololaki-residence-2.jpg",
+            "width": 1600,
+            "height": 1040,
+            "alt": "სოლოლაკის რეზიდენცია — 2"
+          },
+          {
+            "url": "/images/projects/sololaki-residence-3.jpg",
+            "width": 1600,
+            "height": 1040,
+            "alt": "სოლოლაკის რეზიდენცია — 3"
+          }
+        ],
+        "plans": [],
+        "featured": false,
+        "sortOrder": 4
+      },
+      {
+        "slug": "kazbegi-stone-retreat",
+        "title": "ყაზბეგის ქვის სახლი",
+        "projectType": "house",
+        "location": "სტეფანწმინდა",
+        "year": 2023,
+        "area": 260,
+        "services": [
+          "architecture",
+          "landscape"
+        ],
+        "shortDescription": "დაბალი ქვის სახლი, რომელიც ყაზბეგის მთას ერთი გრძელი ფანჯრით აჩარჩოებს.",
+        "description": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "ადგილობრივი ქვით ნაგები სახლი ქარისგან დაბლაა გაწოლილი. ერთი გრძელი, თერთმეტმეტრიანი ფანჯარა მთას ნახატივით აჩარჩოებს."
+              }
+            ]
+          }
+        ],
+        "cover": {
+          "url": "/images/projects/kazbegi-stone-retreat-cover.jpg",
+          "width": 1600,
+          "height": 1040,
+          "alt": "ყაზბეგის ქვის სახლი"
+        },
+        "gallery": [
+          {
+            "url": "/images/projects/kazbegi-stone-retreat-1.jpg",
+            "width": 1600,
+            "height": 1040,
+            "alt": "ყაზბეგის ქვის სახლი — 1"
+          },
+          {
+            "url": "/images/projects/kazbegi-stone-retreat-2.jpg",
+            "width": 1600,
+            "height": 1040,
+            "alt": "ყაზბეგის ქვის სახლი — 2"
+          },
+          {
+            "url": "/images/projects/kazbegi-stone-retreat-3.jpg",
+            "width": 1600,
+            "height": 1040,
+            "alt": "ყაზბეგის ქვის სახლი — 3"
+          }
+        ],
+        "plans": [],
+        "featured": true,
+        "sortOrder": 5
+      },
+      {
+        "slug": "batumi-seafront",
+        "title": "ბათუმის სანაპირო",
+        "projectType": "apartment",
+        "location": "ბათუმი",
+        "year": 2022,
+        "area": 150,
+        "services": [
+          "interior"
+        ],
+        "shortDescription": "დასასვენებელი ბინა ზღვისფერ და ქვიშისფერ ტონებში, შავი ზღვიდან ოცი სართულის სიმაღლეზე.",
+        "description": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "მასალები, რომლებიც მარილსა და მზეს უძლებს: ტერაცოს იატაკი, ზღვისფერი ლაქიანი ავეჯი და სელის ქსოვილი ყველგან."
+              }
+            ]
+          }
+        ],
+        "cover": {
+          "url": "/images/projects/batumi-seafront-cover.jpg",
+          "width": 1600,
+          "height": 1040,
+          "alt": "ბათუმის სანაპირო"
+        },
+        "gallery": [
+          {
+            "url": "/images/projects/batumi-seafront-1.jpg",
+            "width": 1600,
+            "height": 1040,
+            "alt": "ბათუმის სანაპირო — 1"
+          },
+          {
+            "url": "/images/projects/batumi-seafront-2.jpg",
+            "width": 1600,
+            "height": 1040,
+            "alt": "ბათუმის სანაპირო — 2"
+          },
+          {
+            "url": "/images/projects/batumi-seafront-3.jpg",
+            "width": 1600,
+            "height": 1040,
+            "alt": "ბათუმის სანაპირო — 3"
+          }
+        ],
+        "plans": [],
+        "featured": true,
+        "sortOrder": 6
+      },
+      {
+        "slug": "rustaveli-cafe",
+        "title": "კაფე რუსთაველი",
+        "projectType": "commercial",
+        "location": "თბილისი",
+        "year": 2023,
+        "area": 210,
+        "services": [
+          "interior"
+        ],
+        "shortDescription": "დიდი კაფე ისტორიული არკადის მიღმა — ხავერდი, სარკე და მუქი წითელი.",
+        "description": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "ისტორიული არკადის რიტმი შიგნითაც გავიმეორეთ — მუქი წითელი თაღებით, რომლებშიც კუპეები და ბარია განთავსებული."
+              }
+            ]
+          }
+        ],
+        "cover": {
+          "url": "/images/projects/rustaveli-cafe-cover.jpg",
+          "width": 1600,
+          "height": 1040,
+          "alt": "კაფე რუსთაველი"
+        },
+        "gallery": [
+          {
+            "url": "/images/projects/rustaveli-cafe-1.jpg",
+            "width": 1600,
+            "height": 1040,
+            "alt": "კაფე რუსთაველი — 1"
+          },
+          {
+            "url": "/images/projects/rustaveli-cafe-2.jpg",
+            "width": 1600,
+            "height": 1040,
+            "alt": "კაფე რუსთაველი — 2"
+          },
+          {
+            "url": "/images/projects/rustaveli-cafe-3.jpg",
+            "width": 1600,
+            "height": 1040,
+            "alt": "კაფე რუსთაველი — 3"
+          }
+        ],
+        "plans": [],
+        "featured": false,
+        "sortOrder": 7
+      },
+      {
+        "slug": "kakheti-wine-house",
+        "title": "კახეთის ღვინის სახლი",
+        "projectType": "commercial",
+        "location": "სიღნაღი",
+        "year": 2022,
+        "area": 520,
+        "services": [
+          "architecture",
+          "interior",
+          "landscape"
+        ],
+        "shortDescription": "დეგუსტაციის სახლი აგურის თაღით ქვევრის მარანზე.",
+        "description": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "გრძელი აგურის კოლონადა ალაზნის ველს გადაჰყურებს. მის ქვეშ ქვევრის მარანი მთელი წლის განმავლობაში თანაბარ ტემპერატურას ინარჩუნებს."
+              }
+            ]
+          }
+        ],
+        "cover": {
+          "url": "/images/projects/kakheti-wine-house-cover.jpg",
+          "width": 1600,
+          "height": 1040,
+          "alt": "კახეთის ღვინის სახლი"
+        },
+        "gallery": [
+          {
+            "url": "/images/projects/kakheti-wine-house-1.jpg",
+            "width": 1600,
+            "height": 1040,
+            "alt": "კახეთის ღვინის სახლი — 1"
+          },
+          {
+            "url": "/images/projects/kakheti-wine-house-2.jpg",
+            "width": 1600,
+            "height": 1040,
+            "alt": "კახეთის ღვინის სახლი — 2"
+          },
+          {
+            "url": "/images/projects/kakheti-wine-house-3.jpg",
+            "width": 1600,
+            "height": 1040,
+            "alt": "კახეთის ღვინის სახლი — 3"
+          }
+        ],
+        "plans": [],
+        "featured": false,
+        "sortOrder": 8
+      }
+    ],
+    "homepage": {
+      "heroTitle": "MK Studio",
+      "heroSubtitle": "არქიტექტურა და ინტერიერი, თბილისი",
+      "heroImage": {
+        "url": "/images/projects/hero.jpg",
+        "width": 1600,
+        "height": 1040,
+        "alt": "სახლი მზის ჩასვლისას"
+      },
+      "statement": "სახლებს ისე ვაპროექტებთ, როგორც ძველ ფილმებს იღებდნენ — ნელა, ხელით და სინათლით, როგორც მთავარი გმირით.",
+      "services": [
+        {
+          "title": "არქიტექტურა",
+          "text": "კერძო სახლები და მცირე შენობები — პირველი ესკიზიდან ობიექტზე ბოლო დეტალამდე."
+        },
+        {
+          "title": "ინტერიერის დიზაინი",
+          "text": "სრული ინტერიერები ინდივიდუალური ავეჯით, განათებითა და მასალების პალიტრით."
+        },
+        {
+          "title": "რენოვაცია",
+          "text": "ახალი სიცოცხლე ძველი ბინებისთვის, იმის პატივისცემით, რაც იქ ადრე იყო."
+        },
+        {
+          "title": "ლანდშაფტი",
+          "text": "ბაღები და ტერასები, რომლებიც სახლს მისი მიწის ნაწილად აქცევს."
+        }
+      ]
+    },
+    "about": {
+      "title": "პატარა სტუდია დიდი ყურადღებით",
+      "lead": "MK Studio თბილისში 2016 წელს დაარსდა. წელიწადში მხოლოდ რამდენიმე პროექტს ვიღებთ, რათა თითოეულს სრული ყურადღება დავუთმოთ.",
+      "story": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "გვიყვარს თბილი მასალები, გულწრფელი კონსტრუქცია და ოთახები, რომლებიც დღის სინათლესთან ერთად იცვლება. ჩვენი საქმე მოიცავს ახალ სახლებს, ფრთხილ რენოვაციებსა და სრულ ინტერიერებს."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "ყოველი პროექტი იწყება ხანგრძლივი საუბრებითა და ხელით ნახატი ესკიზებით, და მთავრდება ობიექტზე, იმ ადამიანებთან ერთად, ვინც მას აშენებს."
+            }
+          ]
+        }
+      ],
+      "image": {
+        "url": "/images/projects/about.jpg",
+        "width": 1600,
+        "height": 1040,
+        "alt": "სტუდია"
+      },
+      "approach": [
+        {
+          "title": "მოსმენა",
+          "text": "ვიწყებთ იმით, თუ როგორ ცხოვრობთ, და არა იმით, როგორ უნდა გამოიყურებოდეს სახლი."
+        },
+        {
+          "title": "ესკიზი",
+          "text": "იდეებს ჯერ ხელით ვხატავთ, შემდეგ კი მაკეტებსა და 3D-ში ვამოწმებთ."
+        },
+        {
+          "title": "დეტალი",
+          "text": "ყოველი შეერთება, სახელური და ნათურა იხაზება, სანამ აშენდება."
+        },
+        {
+          "title": "მშენებლობა",
+          "text": "ობიექტზე ვრჩებით, სანამ ბოლო ნათურა არ აინთება."
+        }
+      ],
+      "team": [
+        {
+          "name": "მარიამ კ.",
+          "role": "დამფუძნებელი, არქიტექტორი"
+        },
+        {
+          "name": "ნინო ბ.",
+          "role": "ინტერიერის დიზაინერი"
+        },
+        {
+          "name": "გიორგი თ.",
+          "role": "არქიტექტორი"
+        },
+        {
+          "name": "ანა ლ.",
+          "role": "პროექტის მენეჯერი"
+        }
+      ]
+    },
+    "settings": {
+      "siteName": "MK Studio",
+      "phone": "+995 555 00 00 00",
+      "email": "hello@mkstudio.ge",
+      "address": "მაგალითის ქ. 12, თბილისი",
+      "hours": "ორშ–პარ, 10:00–19:00",
+      "mapUrl": "https://maps.google.com/?q=Tbilisi",
+      "latitude": 41.6938,
+      "longitude": 44.8015,
+      "social": [
+        {
+          "label": "Instagram",
+          "url": "https://instagram.com/"
+        },
+        {
+          "label": "Facebook",
+          "url": "https://facebook.com/"
+        },
+        {
+          "label": "Behance",
+          "url": "https://behance.net/"
+        }
+      ],
+      "seoTitle": "MK Studio — არქიტექტურა და ინტერიერი, თბილისი",
+      "seoDescription": "სახლები, ბინები და ინტერიერები — არქიტექტურული სტუდია თბილისში.",
+      "ogImage": {
+        "url": "/images/projects/hero.jpg",
+        "width": 1600,
+        "height": 1040,
+        "alt": "MK Studio"
+      }
+    }
+  }
+}

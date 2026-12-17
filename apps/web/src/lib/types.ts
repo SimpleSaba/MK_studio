@@ -1,0 +1,82 @@
+export type Media = {
+  url: string
+  width: number
+  height: number
+  alt?: string | null
+}
+
+export type ProjectType = 'house' | 'apartment' | 'interior' | 'commercial'
+export type ServiceKey = 'architecture' | 'interior' | 'renovation' | 'landscape'
+
+/** Strapi "Blocks" rich text (subset we render). */
+export type TextNode = { type: 'text'; text: string; bold?: boolean; italic?: boolean }
+export type LinkNode = { type: 'link'; url: string; children: TextNode[] }
+export type InlineNode = TextNode | LinkNode
+export type Block =
+  | { type: 'paragraph'; children: InlineNode[] }
+  | { type: 'heading'; level: 1 | 2 | 3 | 4 | 5 | 6; children: InlineNode[] }
+  | { type: 'quote'; children: InlineNode[] }
+  | { type: 'list'; format: 'ordered' | 'unordered'; children: { type: 'list-item'; children: InlineNode[] }[] }
+
+export type Seo = {
+  metaTitle?: string | null
+  metaDescription?: string | null
+  ogImage?: Media | null
+}
+
+export type Project = {
+  slug: string
+  title: string
+  projectType: ProjectType
+  location: string
+  year: number | null
+  area: number | null
+  services: ServiceKey[]
+  shortDescription: string
+  description: Block[]
+  cover: Media
+  gallery: Media[]
+  plans: Media[]
+  featured: boolean
+  sortOrder: number
+  seo?: Seo | null
+}
+
+export type Service = { title: string; text: string }
+
+export type Homepage = {
+  heroTitle: string
+  heroSubtitle: string
+  heroImage: Media
+  statement: string
+  services: Service[]
+}
+
+export type TeamMember = { name: string; role: string; photo?: Media | null }
+export type Step = { title: string; text: string }
+
+export type About = {
+  title: string
+  lead: string
+  story: Block[]
+  image: Media
+  approach: Step[]
+  team: TeamMember[]
+}
+
+export type SocialLink = { label: string; url: string }
+
+export type SiteSettings = {
+  siteName: string
+  phone: string
+  email: string
+  address: string
+  hours: string
+  mapUrl?: string | null
+  latitude?: number | null
+  longitude?: number | null
+  social: SocialLink[]
+  seoTitle: string
+  seoDescription: string
+  ogImage?: Media | null
+}

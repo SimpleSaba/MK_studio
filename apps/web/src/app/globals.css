@@ -1,0 +1,136 @@
+@import 'tailwindcss';
+
+/* ---------- Design tokens: retro luxury ---------- */
+@theme {
+  --color-ink: #0e0b09;
+  --color-espresso: #1a1310;
+  --color-umber: #2b201a;
+  --color-cream: #efe6d4;
+  --color-parchment: #d8c9ad;
+  --color-brass: #b8945a;
+  --color-brass-light: #d9bd85;
+  --color-oxblood: #6e1f1c;
+  --color-sage: #6b725c;
+
+  --font-display: 'Bodoni Moda Variable', 'Noto Serif Georgian Variable', 'Didot', serif;
+  --font-sans: 'Instrument Sans Variable', 'Noto Sans Georgian Variable', system-ui, sans-serif;
+  --font-mono: 'DM Mono', 'Noto Sans Georgian Variable', ui-monospace, monospace;
+
+  --ease-expo: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-film: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+/* Bodoni has no Georgian letters, so Georgian text falls back glyph-by-glyph to Noto Serif Georgian. */
+
+@layer base {
+  html {
+    background: var(--color-ink);
+    color: var(--color-cream);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-brass);
+    color: var(--color-ink);
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+}
+
+/* Small uppercase label used for specs, like the EXIF lines of a film photo */
+@utility label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Hairline rule with brass tone */
+@utility rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--color-brass) 70%, transparent), transparent);
+}
+
+/* ---------- Film grain + vignette over the whole page ---------- */
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: -50%;
+  z-index: 60;
+  opacity: 0.09;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1s steps(6) infinite;
+}
+.vignette {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 59;
+  background: radial-gradient(ellipse at center, transparent 55%, rgb(0 0 0 / 0.45) 100%);
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-6%, 4%); }
+  40% { transform: translate(4%, -8%); }
+  60% { transform: translate(-10%, 6%); }
+  80% { transform: translate(8%, 10%); }
+  100% { transform: translate(0, 0); }
+}
+
+@layer components {
+  /* SplitText line masks: extra room so ascenders/descenders (and Georgian letters) are not cut */
+  .sl-mask {
+    padding: 0.12em 0 0.18em;
+    margin: -0.12em 0 -0.18em;
+  }
+
+  /* Images that reveal with a clip-path wipe */
+  .reveal-frame {
+    overflow: hidden;
+    position: relative;
+  }
+}
+
+/* Georgian (Mkhedruli) has tall ascenders and descenders: give display type more line height */
+:lang(ka) .font-display {
+  line-height: 1.12;
+}
+
+/* Hide the native cursor only when our custom cursor is running (fine pointers) */
+@media (hover: hover) and (pointer: fine) {
+  html.has-cursor,
+  html.has-cursor a,
+  html.has-cursor button {
+    cursor: none;
+  }
+}
+
+/* Before JS runs, keep animated elements visible (no blank page if JS fails) */
+@media (prefers-reduced-motion: reduce) {
+  .grain {
+    animation: none;
+  }
+}

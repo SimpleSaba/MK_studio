@@ -1,0 +1,174 @@
+import 'server-only'
+import type { Locale } from '@/i18n/config'
+import { mockAbout, mockHomepage, mockProjects, mockSettings } from './mock-data'
+import type { About, Block, Homepage, Media, Project, ProjectType, ServiceKey, SiteSettings } from './types'
+
+const STRAPI_URL = process.env.STRAPI_URL?.replace(/\/$/, '')
+const TOKEN = process.env.STRAPI_API_TOKEN
+
+/** Cache tags. The /api/revalidate route invalidates these when Strapi content changes. */
+export const tags = {
+  projects: 'projects',
+  project: (slug: string) => `project:${slug}`,
+  homepage: 'homepage',
+  about: 'about',
+  settings: 'site-setting',
+}
+
+export const usingDemoContent = !STRAPI_URL
+
+async function strapi<T>(path: string, params: Record<string, string>, cacheTags: string[]): Promise<T | null> {
+  if (!STRAPI_URL) return null
+  const url = new URL(`${STRAPI_URL}/api/${path}`)
+  for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v)
+  try {
+    const res = await fetch(url, {
+      headers: TOKEN ? { Authorization: `Bearer ${TOKEN}` } : undefined,
+      // Static by default; refreshed on demand by the webhook, and once a day as a safety net.
+      next: { tags: cacheTags, revalidate: 86400 },
+    })
+    if (res.status === 404) return null
+    if (!res.ok) throw new Error(`Strapi ${res.status} for ${url.pathname}`)
+    const json = (await res.json()) as { data: T }
+    return json.data
+  } catch (error) {
+    console.error('[strapi]', error)
+    return null
+  }
+}
+
+/* ---------- mapping from Strapi shapes ---------- */
+
+type RawMedia = { url: string; width?: number | null; height?: number | null; alternativeText?: string | null } | null | undefined
+
+function media(raw: RawMedia, fallbackAlt = ''): Media | null {
+  if (!raw?.url) return null
+  const url = raw.url.startsWith('http') ? raw.url : `${STRAPI_URL}${raw.url}`
+  return { url, width: raw.width ?? 1600, height: raw.height ?? 1000, alt: raw.alternativeText || fallbackAlt }
+}
+const mediaList = (raw: RawMedia[] | null | undefined, alt: string) =>
+  (raw ?? []).map((m, i) => media(m, `${alt} — ${i + 1}`)).filter((m): m is Media => !!m)
+
+type RawProject = {
+  slug: string
+  title: string
+  projectType: ProjectType
+  location?: string | null
+  year?: number | null
+  area?: number | null
+  services?: { service: ServiceKey }[] | null
+  shortDescription?: string | null
+  description?: Block[] | null
+  coverImage?: RawMedia
+  gallery?: RawMedia[] | null
+  plans?: RawMedia[] | null
+  featured?: boolean | null
+  sortOrder?: number | null
+  seo?: { metaTitle?: string | null; metaDescription?: string | null; ogImage?: RawMedia } | null
+}
+
+const PLACEHOLDER: Media = { url: '/images/projects/hero.jpg', width: 1600, height: 1040, alt: '' }
+
+function mapProject(r: RawProject): Project {
+  return {
+    slug: r.slug,
+    title: r.title,
+    projectType: r.projectType,
+    location: r.location ?? '',
+    year: r.year ?? null,
+    area: r.area ?? null,
+    services: (r.services ?? []).map((s) => s.service),
+    shortDescription: r.shortDescription ?? '',
+    description: r.description ?? [],
+    cover: media(r.coverImage, r.title) ?? PLACEHOLDER,
+    gallery: mediaList(r.gallery, r.title),
+    plans: mediaList(r.plans, r.title),
+    featured: !!r.featured,
+    sortOrder: r.sortOrder ?? 999,
+    seo: r.seo ? { metaTitle: r.seo.metaTitle, metaDescription: r.seo.metaDescription, ogImage: media(r.seo.ogImage) } : null,
+  }
+}
+
+const PROJECT_POPULATE = {
+  'populate[coverImage]': 'true',
+  'populate[gallery]': 'true',
+  'populate[plans]': 'true',
+  'populate[services]': 'true',
+  'populate[seo][populate]': 'ogImage',
+}
+
+/* ---------- public API ---------- */
+
+export async function getProjects(locale: Locale): Promise<Project[]> {
+  const data = await strapi<RawProject[]>(
+    'projects',
+    { locale, sort: 'sortOrder:asc,year:desc', 'pagination[pageSize]': '200', ...PROJECT_POPULATE },
+    [tags.projects],
+  )
+  if (!data) return mockProjects(locale)
+  return data.map(mapProject).sort((a, b) => a.sortOrder - b.sortOrder)
+}
+
+export async function getProject(locale: Locale, slug: string): Promise<Project | null> {
+  if (!STRAPI_URL) return mockProjects(locale).find((p) => p.slug === slug) ?? null
+  const data = await strapi<RawProject[]>(
+    'projects',
+    { locale, 'filters[slug][$eq]': slug, ...PROJECT_POPULATE },
+    [tags.projects, tags.project(slug)],
+  )
+  return data?.[0] ? mapProject(data[0]) : null
+}
+
+export async function getHomepage(locale: Locale): Promise<Homepage> {
+  const fallback = mockHomepage(locale)
+  const r = await strapi<{
+    heroTitle?: string; heroSubtitle?: string; heroImage?: RawMedia; statement?: string
+    services?: { title: string; text: string }[]
+  }>('homepage', { locale, 'populate[heroImage]': 'true', 'populate[services]': 'true' }, [tags.homepage])
+  if (!r) return fallback
+  return {
+    heroTitle: r.heroTitle || fallback.heroTitle,
+    heroSubtitle: r.heroSubtitle || fallback.heroSubtitle,
+    heroImage: media(r.heroImage, r.heroTitle) ?? fallback.heroImage,
+    statement: r.statement || fallback.statement,
+    services: r.services?.length ? r.services : fallback.services,
+  }
+}
+
+export async function getAbout(locale: Locale): Promise<About> {
+  const fallback = mockAbout(locale)
+  const r = await strapi<{
+    title?: string; lead?: string; story?: Block[]; image?: RawMedia
+    approach?: { title: string; text: string }[]
+    team?: { name: string; role: string; photo?: RawMedia }[]
+  }>(
+    'about',
+    { locale, 'populate[image]': 'true', 'populate[approach]': 'true', 'populate[team][populate]': 'photo' },
+    [tags.about],
+  )
+  if (!r) return fallback
+  return {
+    title: r.title || fallback.title,
+    lead: r.lead || fallback.lead,
+    story: r.story?.length ? r.story : fallback.story,
+    image: media(r.image) ?? fallback.image,
+    approach: r.approach?.length ? r.approach : fallback.approach,
+    team: r.team?.length ? r.team.map((t) => ({ name: t.name, role: t.role, photo: media(t.photo, t.name) })) : fallback.team,
+  }
+}
+
+export async function getSettings(locale: Locale): Promise<SiteSettings> {
+  const fallback = mockSettings(locale)
+  const r = await strapi<Partial<Omit<SiteSettings, 'ogImage'>> & { ogImage?: RawMedia }>(
+    'site-setting',
+    { locale, 'populate[social]': 'true', 'populate[ogImage]': 'true' },
+    [tags.settings],
+  )
+  if (!r) return fallback
+  return {
+    ...fallback,
+    ...Object.fromEntries(Object.entries(r).filter(([, v]) => v !== null && v !== '' && v !== undefined)),
+    social: r.social?.length ? r.social : fallback.social,
+    ogImage: media(r.ogImage) ?? fallback.ogImage,
+  } as SiteSettings
+}

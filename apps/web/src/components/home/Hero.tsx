@@ -1,0 +1,82 @@
+'use client'
+import Image from 'next/image'
+import { useRef } from 'react'
+import type { Media } from '@/lib/types'
+import { gsap, MOTION_OK, useGSAP } from '../motion/gsap'
+import { onIntroReady } from '../motion/intro'
+import { SplitReveal } from '../motion/Reveal'
+
+type Props = { title: string; subtitle: string; image: Media; scrollLabel: string; locale: string }
+
+export function Hero({ title, subtitle, image, scrollLabel, locale }: Props) {
+  const root = useRef<HTMLElement>(null)
+
+  useGSAP(
+    () => {
+      const q = gsap.utils.selector(root)
+      const mm = gsap.matchMedia()
+      mm.add(MOTION_OK, () => {
+        gsap.set(q('[data-hero-frame]'), { clipPath: 'inset(18% 30% 18% 30%)' })
+        gsap.set(q('[data-hero-img]'), { scale: 1.45 })
+        gsap.set(q('[data-hero-fade]'), { opacity: 0, y: 20 })
+        gsap.set(q('[data-hero-line]'), { scaleX: 0 })
+
+        const off = onIntroReady(() => {
+          gsap.timeline()
+            .to(q('[data-hero-frame]'), { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.8, ease: 'expo.inOut' })
+            .to(q('[data-hero-img]'), { scale: 1.08, duration: 2.6, ease: 'expo.out' }, 0.2)
+            .to(q('[data-hero-line]'), { scaleX: 1, duration: 1.4, stagger: 0.1, ease: 'expo.inOut' }, 0.6)
+            .to(q('[data-hero-fade]'), { opacity: 1, y: 0, duration: 1.2, stagger: 0.08 }, 1.1)
+        })
+
+        // Scroll away: image sinks, title lifts and blurs out
+        gsap.to(q('[data-hero-img]'), {
+          yPercent: 18, ease: 'none',
+          scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true },
+        })
+        gsap.to(q('[data-hero-title]'), {
+          yPercent: -40, opacity: 0, filter: 'blur(8px)', ease: 'none',
+          scrollTrigger: { trigger: root.current, start: 'top top', end: '80% top', scrub: true },
+        })
+        return off
+      })
+    },
+    { scope: root },
+  )
+
+  return (
+    <section ref={root} className="relative h-[100svh] min-h-[640px] overflow-hidden bg-ink">
+      <div data-hero-frame className="absolute inset-0 overflow-hidden">
+        <Image data-hero-img src={image.url} alt={image.alt ?? ''} fill preload sizes="100vw" quality={85} className="object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-b from-ink/50 via-transparent to-ink/85" />
+      </div>
+
+      {/* Art-deco frame lines */}
+      <div className="pointer-events-none absolute inset-4 md:inset-8">
+        <span data-hero-line className="absolute inset-x-0 top-0 h-px origin-left bg-brass/60" />
+        <span data-hero-line className="absolute inset-x-0 bottom-0 h-px origin-right bg-brass/60" />
+      </div>
+
+      <div data-hero-title className="absolute inset-x-0 bottom-[16%] px-5 md:px-10">
+        <p data-hero-fade className="label mb-6 text-brass-light">
+          {subtitle}
+        </p>
+        <SplitReveal as="h1" by="chars" intro delay={0.9} className="font-display text-[19vw] leading-[0.82] tracking-[-0.03em] text-cream md:text-[15vw]">
+          <span lang="en">{title}</span>
+        </SplitReveal>
+      </div>
+
+      <div className="absolute inset-x-0 bottom-0 flex items-end justify-between px-5 pb-8 md:px-10" lang={locale}>
+        <span data-hero-fade className="label text-parchment/70">41.69° N — 44.80° E</span>
+        <span data-hero-fade className="label flex items-center gap-3 text-parchment/70">
+          {scrollLabel}
+          <span className="relative block h-10 w-px overflow-hidden bg-parchment/20">
+            <span className="absolute inset-x-0 top-0 h-1/2 animate-[scrollhint_2s_ease-in-out_infinite] bg-brass" />
+          </span>
+        </span>
+        <span data-hero-fade className="label hidden text-parchment/70 md:inline">Est. 2016</span>
+      </div>
+      <style>{`@keyframes scrollhint{0%{transform:translateY(-100%)}100%{transform:translateY(200%)}}`}</style>
+    </section>
+  )
+}

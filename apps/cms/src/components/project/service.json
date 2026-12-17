@@ -1,0 +1,20 @@
+{
+  "collectionName": "components_project_service",
+  "info": {
+    "displayName": "Service",
+    "icon": "hammer"
+  },
+  "options": {},
+  "attributes": {
+    "service": {
+      "type": "enumeration",
+      "enum": [
+        "architecture",
+        "interior",
+        "renovation",
+        "landscape"
+      ],
+      "required": true
+    }
+  }
+}

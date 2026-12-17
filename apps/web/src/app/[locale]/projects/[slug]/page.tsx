@@ -1,0 +1,95 @@
+import type { Metadata } from 'next'
+import { notFound } from 'next/navigation'
+import { isLocale, locales } from '@/i18n/config'
+import { getDictionary } from '@/i18n/dictionaries'
+import { getProject, getProjects } from '@/lib/strapi'
+import { ProjectCover } from '@/components/project/ProjectCover'
+import { Gallery } from '@/components/project/Gallery'
+import { RichText } from '@/components/project/RichText'
+import { NextProject } from '@/components/project/NextProject'
+import { FadeUp } from '@/components/motion/Extras'
+import { RevealImage } from '@/components/motion/Reveal'
+
+type Props = { params: Promise<{ locale: string; slug: string }> }
+
+export async function generateStaticParams() {
+  const all = await Promise.all(locales.map(async (locale) => (await getProjects(locale)).map((p) => ({ locale, slug: p.slug }))))
+  return all.flat()
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale, slug } = await params
+  if (!isLocale(locale)) return {}
+  const p = await getProject(locale, slug)
+  if (!p) return {}
+  const og = p.seo?.ogImage ?? p.cover
+  return {
+    title: p.seo?.metaTitle || p.title,
+    description: p.seo?.metaDescription || p.shortDescription,
+    alternates: {
+      canonical: `/${locale}/projects/${slug}`,
+      languages: { ka: `/ka/projects/${slug}`, en: `/en/projects/${slug}` },
+    },
+    openGraph: { type: 'article', images: [{ url: og.url, width: og.width, height: og.height, alt: og.alt ?? p.title }] },
+  }
+}
+
+export default async function ProjectPage({ params }: Props) {
+  const { locale, slug } = await params
+  if (!isLocale(locale)) notFound()
+  const dict = getDictionary(locale)
+  const [project, all] = await Promise.all([getProject(locale, slug), getProjects(locale)])
+  if (!project) notFound()
+
+  const index = all.findIndex((p) => p.slug === slug)
+  const next = all[(index + 1) % all.length]
+
+  const specs = [
+    { label: dict.specs.location, value: project.location },
+    { label: dict.specs.year, value: project.year },
+    { label: dict.specs.area, value: project.area ? `${project.area} m²` : null },
+    { label: dict.specs.type, value: dict.types[project.projectType] },
+    { label: dict.specs.services, value: project.services.map((s) => dict.serviceNames[s]).join(', ') },
+  ].filter((s) => s.value)
+
+  const [firstImage, ...restImages] = project.gallery
+
+  return (
+    <article>
+      <ProjectCover
+        cover={project.cover}
+        title={project.title}
+        kicker={`/${String(index + 1).padStart(2, '0')} — ${dict.types[project.projectType]}`}
+      />
+
+      <section className="grid gap-16 px-5 py-28 md:grid-cols-12 md:px-10 md:py-40">
+        {/* Spec sheet, set like the EXIF block of a film photo */}
+        <FadeUp className="md:col-span-4">
+          {specs.map((s) => (
+            <div key={s.label} className="flex items-baseline justify-between gap-6 border-b border-umber py-4">
+              <span className="label text-brass">{s.label}</span>
+              <span className="text-right font-display text-xl text-cream">{s.value}</span>
+            </div>
+          ))}
+        </FadeUp>
+        <div className="md:col-span-7 md:col-start-6">
+          <p className="label mb-8 text-brass">{dict.project.story}</p>
+          <RichText blocks={project.description.length ? project.description : [{ type: 'paragraph', children: [{ type: 'text', text: project.shortDescription }] }]} />
+        </div>
+      </section>
+
+      {firstImage && (
+        <div className="px-5 md:px-10">
+          <RevealImage media={firstImage} sizes="100vw" className="aspect-[16/9] w-full" parallax={18} />
+        </div>
+      )}
+
+      <Gallery images={restImages} label={dict.project.gallery} viewLabel={dict.common.view} />
+      {project.plans.length > 0 && <Gallery images={project.plans} label={dict.project.plans} viewLabel={dict.common.view} />}
+
+      {next && next.slug !== project.slug && (
+        <NextProject project={next} href={`/${locale}/projects/${next.slug}`} label={dict.common.next} viewLabel={dict.common.view} />
+      )}
+    </article>
+  )
+}

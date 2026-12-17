@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_shared_social_link",
+  "info": {
+    "displayName": "Social link",
+    "icon": "link"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "url": {
+      "type": "string",
+      "required": true
+    }
+  }
+}
