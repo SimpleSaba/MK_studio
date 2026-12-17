@@ -82,38 +82,41 @@ async function seedDemo(strapi: Core.Strapi) {
     });
   }
 
-  // Single types
+  // Single types. Like projects: create in Georgian, then add English to the SAME document.
+  // Calling create() once per locale makes two separate documents, and then shared
+  // (non-localized) fields such as images never sync between the languages.
+  // Only the first create() per type makes a new document; after that it's update() with its documentId.
+  const singleTypeIds: Partial<Record<string, string>> = {};
+  const save = async (uid: 'api::homepage.homepage' | 'api::about.about' | 'api::site-setting.site-setting', locale: Lang, data: any) => {
+    const documentId = singleTypeIds[uid];
+    const doc = documentId
+      ? await strapi.documents(uid).update({ documentId, locale, status: 'published', data })
+      : await strapi.documents(uid).create({ locale, status: 'published', data });
+    singleTypeIds[uid] = doc!.documentId;
+  };
+
   for (const locale of ['ka', 'en'] as Lang[]) {
     const d = demo[locale];
-    await strapi.documents('api::homepage.homepage').create({
-      locale, status: 'published',
-      data: {
-        heroTitle: d.homepage.heroTitle,
-        heroSubtitle: d.homepage.heroSubtitle,
-        heroImage: await img(d.homepage.heroImage),
-        statement: d.homepage.statement,
-        services: d.homepage.services,
-      } as any,
+    await save('api::homepage.homepage', locale, {
+      heroTitle: d.homepage.heroTitle,
+      heroSubtitle: d.homepage.heroSubtitle,
+      heroImage: await img(d.homepage.heroImage),
+      statement: d.homepage.statement,
+      services: d.homepage.services,
     });
-    await strapi.documents('api::about.about').create({
-      locale, status: 'published',
-      data: {
-        title: d.about.title,
-        lead: d.about.lead,
-        story: d.about.story,
-        image: await img(d.about.image),
-        approach: d.about.approach,
-        team: d.about.team,
-      } as any,
+    await save('api::about.about', locale, {
+      title: d.about.title,
+      lead: d.about.lead,
+      story: d.about.story,
+      image: await img(d.about.image),
+      approach: d.about.approach,
+      team: d.about.team,
     });
     const s = d.settings;
-    await strapi.documents('api::site-setting.site-setting').create({
-      locale, status: 'published',
-      data: {
-        siteName: s.siteName, phone: s.phone, email: s.email, address: s.address, hours: s.hours,
-        mapUrl: s.mapUrl, latitude: s.latitude, longitude: s.longitude, social: s.social,
-        seoTitle: s.seoTitle, seoDescription: s.seoDescription, ogImage: await img(s.ogImage),
-      } as any,
+    await save('api::site-setting.site-setting', locale, {
+      siteName: s.siteName, phone: s.phone, email: s.email, address: s.address, hours: s.hours,
+      mapUrl: s.mapUrl, latitude: s.latitude, longitude: s.longitude, social: s.social,
+      seoTitle: s.seoTitle, seoDescription: s.seoDescription, ogImage: await img(s.ogImage),
     });
   }
   strapi.log.info(`[seed] Done: ${demo.ka.projects.length} projects in ka + en, homepage, about, settings.`);
