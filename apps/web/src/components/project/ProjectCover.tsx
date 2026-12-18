@@ -35,6 +35,8 @@ export function ProjectCover({ cover, title, kicker }: { cover: Media; title: st
         <Image data-cover-img src={cover.url} alt={cover.alt ?? title} fill preload sizes="100vw" quality={85} className="object-cover" />
         <div data-cover-shade className="absolute inset-0 bg-ink opacity-0" />
         <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent" />
+        {/* Top shade so the fixed header stays readable on bright photos */}
+        <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-ink/75 via-ink/35 to-transparent md:h-48" />
       </div>
       <div data-cover-border className="pointer-events-none absolute inset-[calc(10%-14px)_calc(8%-14px)] border border-brass/50 opacity-0" />
       <div data-cover-title className="absolute inset-x-0 bottom-10 px-5 md:bottom-14 md:px-10">

@@ -32,6 +32,16 @@
   body {
     font-family: var(--font-sans);
     overflow-x: clip;
+    /* Text on the site can't be selected or copied */
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  /* ...but form fields must stay selectable, or typing and editing breaks */
+  input,
+  textarea,
+  [contenteditable='true'] {
+    -webkit-user-select: text;
+    user-select: text;
   }
   ::selection {
     background: var(--color-brass);
@@ -63,7 +73,7 @@ html.lenis body {
 /* Small uppercase label used for specs, like the EXIF lines of a film photo */
 @utility label {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: var(--label-size, 0.72rem);
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }

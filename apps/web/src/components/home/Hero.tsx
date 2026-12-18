@@ -49,6 +49,8 @@ export function Hero({ title, subtitle, image, scrollLabel, locale }: Props) {
       <div data-hero-frame className="absolute inset-0 overflow-hidden">
         <Image data-hero-img src={image.url} alt={image.alt ?? ''} fill preload sizes="100vw" quality={85} className="object-cover" />
         <div className="absolute inset-0 bg-gradient-to-b from-ink/50 via-transparent to-ink/85" />
+        {/* Top shade so the fixed header stays readable on bright photos */}
+        <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-ink/75 via-ink/35 to-transparent md:h-48" />
       </div>
 
       {/* Art-deco frame lines */}
@@ -58,7 +60,11 @@ export function Hero({ title, subtitle, image, scrollLabel, locale }: Props) {
       </div>
 
       <div data-hero-title className="absolute inset-x-0 bottom-[16%] px-5 md:px-10">
-        <p data-hero-fade className="label mb-6 text-brass-light">
+        <p
+          data-hero-fade
+          className="label mb-6 flex items-center gap-3 text-cream [--label-size:0.8rem] [text-shadow:0_1px_12px_rgb(14_11_9/0.7)] md:[--label-size:0.95rem]"
+        >
+          <span aria-hidden className="block h-px w-8 bg-brass-light md:w-12" />
           {subtitle}
         </p>
         <SplitReveal as="h1" by="chars" intro delay={0.9} className="font-display text-[19vw] leading-[0.82] tracking-[-0.03em] text-cream md:text-[15vw]">

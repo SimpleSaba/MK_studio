@@ -49,7 +49,7 @@ export function Featured({ projects, locale, dict }: Props) {
 
   return (
     <section ref={root} className="relative overflow-hidden bg-ink py-24 md:flex md:h-screen md:items-center md:py-0">
-      <div className="absolute left-5 top-8 flex items-center gap-4 md:left-10 md:top-24">
+      <div className="absolute left-5 top-8 flex items-center gap-4 md:left-10 md:top-10">
         <span className="label text-brass">{dict.home.selected}</span>
         <span className="label text-parchment/50">({String(projects.length).padStart(2, '0')})</span>
       </div>

@@ -18,7 +18,7 @@ function Clock({ label }: { label: string }) {
     return () => clearInterval(id)
   }, [])
   return (
-    <span className="label tabular-nums text-parchment/70">
+    <span className="label tabular-nums text-cream/80">
       {label} <span className="text-cream">{time || '--:--:--'}</span> GMT+4
     </span>
   )
@@ -73,9 +73,9 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
 
   return (
     <>
-      <header ref={bar} className="fixed inset-x-0 top-0 z-50 mix-blend-difference">
+      <header ref={bar} className="fixed inset-x-0 top-0 z-50 mix-blend-difference [--label-size:0.8rem] md:[--label-size:0.875rem]">
         <div className="flex items-center justify-between px-5 py-5 md:px-10">
-          <TLink href={`/${locale}`} className="font-display text-2xl italic tracking-tight text-cream" aria-label="MK Studio">
+          <TLink href={`/${locale}`} className="font-display text-[1.75rem] italic md:text-3xl tracking-tight text-cream" aria-label="MK Studio">
             MK <span className="not-italic">Studio</span>
           </TLink>
           <div className="hidden md:block">
@@ -91,7 +91,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
             ))}
             <span className="flex gap-2">
               {locales.map((l) => (
-                <a key={l} href={switchTo(l)} hrefLang={l} className={`label ${l === locale ? 'text-cream' : 'text-cream/40 hover:text-cream'}`}>
+                <a key={l} href={switchTo(l)} hrefLang={l} className={`label ${l === locale ? 'text-cream' : 'text-cream/60 hover:text-cream'}`}>
                   {localeLabels[l]}
                 </a>
               ))}

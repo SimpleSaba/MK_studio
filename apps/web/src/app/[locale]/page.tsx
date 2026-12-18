@@ -5,7 +5,6 @@ import { getHomepage, getProjects, getSettings } from '@/lib/strapi'
 import { siteUrl } from '@/lib/site'
 import { Hero } from '@/components/home/Hero'
 import { Featured } from '@/components/home/Featured'
-import { ProjectIndex } from '@/components/home/ProjectIndex'
 import { Cta } from '@/components/home/Cta'
 import { FadeUp, Marquee } from '@/components/motion/Extras'
 import { RevealImage, ScrubText, SplitReveal } from '@/components/motion/Reveal'
@@ -39,11 +38,14 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <Hero title={home.heroTitle} subtitle={home.heroSubtitle} image={home.heroImage} scrollLabel={dict.common.scroll} locale={locale} />
 
       {/* Statement */}
-      <section className="relative grid gap-12 px-5 py-32 md:grid-cols-12 md:px-10 md:pb-24 md:pt-48">
-        <span className="label text-brass md:col-span-2">(01) — Studio</span>
-        <ScrubText className="font-display text-4xl leading-[1.12] text-cream md:col-span-9 md:text-[4.4vw]">{home.statement}</ScrubText>
+      {/* Text and image share one row on desktop, so there is no empty block under the text */}
+      <section className="relative grid gap-12 px-5 py-16 md:grid-cols-12 md:items-start md:gap-x-8 md:gap-y-0 md:px-10 md:pb-10 md:pt-20">
+        <div className="md:col-span-8">
+          <span className="label mb-8 block text-brass">(01) — Studio</span>
+          <ScrubText className="font-display text-4xl leading-[1.12] text-cream md:text-[3.6vw]">{home.statement}</ScrubText>
+        </div>
         {second && (
-          <RevealImage media={second.cover} sizes="(min-width: 768px) 30vw, 80vw" className="aspect-[3/4] w-3/4 md:col-span-3 md:col-start-10 md:w-full" parallax={16} direction="left" />
+          <RevealImage media={second.cover} sizes="(min-width: 768px) 25vw, 80vw" className="aspect-[3/4] w-3/4 md:col-span-3 md:col-start-10 md:w-full" parallax={16} direction="left" />
         )}
       </section>
 
@@ -74,8 +76,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           ))}
         </FadeUp>
       </section>
-
-      <ProjectIndex projects={projects} locale={locale} dict={dict} />
 
       <Cta locale={locale} dict={dict} />
     </>
