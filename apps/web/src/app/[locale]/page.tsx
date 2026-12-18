@@ -55,9 +55,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       {/* Services */}
       <section className="px-5 py-32 md:px-10">
-        <div className="mb-16 grid md:grid-cols-12">
-          <span className="label text-brass md:col-span-2">(02)</span>
-          <SplitReveal as="h2" className="font-display text-6xl italic text-cream md:col-span-10 md:text-8xl">
+        <div className="mb-16 flex items-start gap-4 md:gap-8">
+          <span className="label mt-2 shrink-0 text-brass md:mt-4">(02)</span>
+          <SplitReveal as="h2" className="font-display text-6xl italic text-cream md:text-8xl">
             {dict.home.services}
           </SplitReveal>
         </div>
