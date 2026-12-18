@@ -3,7 +3,7 @@
  * All names, texts and images are placeholders — replace them in Strapi.
  */
 import type { Locale } from '@/i18n/config'
-import type { About, Block, Homepage, Media, Project, ProjectType, ServiceKey, SiteSettings } from './types'
+import type { About, Block, Homepage, Media, Project, ProjectType, Room, RoomType, ServiceKey, SiteSettings } from './types'
 
 const img = (name: string, alt: string): Media => ({ url: `/images/projects/${name}.jpg`, width: 1600, height: 1040, alt })
 const p = (text: string): Block => ({ type: 'paragraph', children: [{ type: 'text', text }] })
@@ -134,6 +134,23 @@ const seeds: Seed[] = [
   },
 ]
 
+/**
+ * Demo rooms. There are only 4 images per demo project, so rooms borrow from the other projects.
+ * Same logic as demoRooms() in apps/cms/src/index.ts.
+ */
+const ROOM_SETS: Record<ProjectType, RoomType[]> = {
+  house: ['living_room', 'kitchen', 'bedroom'],
+  apartment: ['living_room', 'bedroom', 'bathroom'],
+  interior: ['living_room', 'dining_room', 'bathroom'],
+  commercial: ['dining_room', 'terrace'],
+}
+function demoRooms(index: number, alt: string): Room[] {
+  const pool = seeds.flatMap((s) => ['cover', '1', '2', '3'].map((n) => `${s.slug}-${n}`))
+  let cursor = index * 4
+  const take = (n: number) => Array.from({ length: n }, (_, k) => img(pool[cursor++ % pool.length], `${alt} — ${k + 1}`))
+  return ROOM_SETS[seeds[index].type].map((type, r) => ({ type, title: null, carousel: take(5), more: take(4 + r * 3) }))
+}
+
 export function mockProjects(locale: Locale): Project[] {
   return seeds.map((s, i) => ({
     slug: s.slug,
@@ -148,6 +165,7 @@ export function mockProjects(locale: Locale): Project[] {
     cover: img(`${s.slug}-cover`, s.title[locale]),
     gallery: [1, 2, 3].map((n) => img(`${s.slug}-${n}`, `${s.title[locale]} — ${n}`)),
     plans: [],
+    rooms: demoRooms(i, s.title[locale]),
     featured: s.featured,
     sortOrder: i + 1,
   }))

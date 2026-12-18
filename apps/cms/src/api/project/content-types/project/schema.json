@@ -145,6 +145,16 @@
         }
       }
     },
+    "rooms": {
+      "type": "component",
+      "repeatable": true,
+      "component": "project.room",
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    },
     "featured": {
       "type": "boolean",
       "default": false,

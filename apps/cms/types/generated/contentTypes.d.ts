@@ -691,6 +691,12 @@ export interface ApiProjectProject extends Struct.CollectionTypeSchema {
       }> &
       Schema.Attribute.DefaultTo<'house'>;
     publishedAt: Schema.Attribute.DateTime;
+    rooms: Schema.Attribute.Component<'project.room', true> &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }>;
     seo: Schema.Attribute.Component<'shared.seo', false> &
       Schema.Attribute.SetPluginOptions<{
         i18n: {

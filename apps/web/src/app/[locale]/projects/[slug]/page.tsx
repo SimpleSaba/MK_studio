@@ -5,10 +5,10 @@ import { getDictionary } from '@/i18n/dictionaries'
 import { getProject, getProjects } from '@/lib/strapi'
 import { ProjectCover } from '@/components/project/ProjectCover'
 import { Gallery } from '@/components/project/Gallery'
+import { RoomCarousel } from '@/components/project/RoomCarousel'
 import { RichText } from '@/components/project/RichText'
 import { NextProject } from '@/components/project/NextProject'
 import { FadeUp } from '@/components/motion/Extras'
-import { RevealImage } from '@/components/motion/Reveal'
 
 type Props = { params: Promise<{ locale: string; slug: string }> }
 
@@ -52,7 +52,15 @@ export default async function ProjectPage({ params }: Props) {
     { label: dict.specs.services, value: project.services.map((s) => dict.serviceNames[s]).join(', ') },
   ].filter((s) => s.value)
 
-  const [firstImage, ...restImages] = project.gallery
+  const viewerLabels = { close: dict.project.close, prev: dict.project.prev, next: dict.project.next }
+  const roomLabels = {
+    ...viewerLabels,
+    photos: dict.project.photos,
+    seeAll: dict.project.seeAll,
+    more: dict.project.more,
+    view: dict.common.view,
+    drag: dict.common.drag,
+  }
 
   return (
     <article>
@@ -78,17 +86,35 @@ export default async function ProjectPage({ params }: Props) {
         </div>
       </section>
 
-      {firstImage && (
-        <div className="px-5 md:px-10">
-          <RevealImage media={firstImage} sizes="100vw" className="aspect-[16/9] w-full" parallax={18} />
+      {project.rooms.length > 0 ? (
+        <div>
+          {project.rooms.map((room, i) => (
+            <RoomCarousel
+              key={`${room.type}-${i}`}
+              number={i + 1}
+              title={room.title ?? dict.roomTypes[room.type]}
+              carousel={room.carousel}
+              more={room.more}
+              labels={roomLabels}
+            />
+          ))}
         </div>
+      ) : (
+        // Projects without rooms keep the editorial gallery
+        <Gallery images={project.gallery} label={dict.project.gallery} viewLabel={dict.common.view} viewerLabels={viewerLabels} />
+      )}
+      {project.plans.length > 0 && (
+        <Gallery images={project.plans} label={dict.project.plans} viewLabel={dict.common.view} viewerLabels={viewerLabels} />
       )}
 
-      <Gallery images={restImages} label={dict.project.gallery} viewLabel={dict.common.view} />
-      {project.plans.length > 0 && <Gallery images={project.plans} label={dict.project.plans} viewLabel={dict.common.view} />}
-
       {next && next.slug !== project.slug && (
-        <NextProject project={next} href={`/${locale}/projects/${next.slug}`} label={dict.common.next} viewLabel={dict.common.view} />
+        <NextProject
+          project={next}
+          href={`/${locale}/projects/${next.slug}`}
+          label={dict.common.next}
+          viewLabel={dict.common.view}
+          meta={[`/${String(all.indexOf(next) + 1).padStart(2, '0')}`, dict.types[next.projectType], [next.location, next.year].filter(Boolean).join(', ')].filter(Boolean).join(' — ')}
+        />
       )}
     </article>
   )

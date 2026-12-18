@@ -1,0 +1,53 @@
+{
+  "collectionName": "components_project_rooms",
+  "info": {
+    "displayName": "Room",
+    "icon": "house",
+    "description": "A room of the project: its photos are shown in a carousel with a 'See all photos' viewer"
+  },
+  "options": {},
+  "attributes": {
+    "roomType": {
+      "type": "enumeration",
+      "enum": [
+        "living_room",
+        "kitchen",
+        "dining_room",
+        "bedroom",
+        "kids_room",
+        "bathroom",
+        "hallway",
+        "office",
+        "terrace",
+        "exterior",
+        "other"
+      ],
+      "required": true,
+      "default": "living_room"
+    },
+    "customTitleKa": {
+      "type": "string",
+      "maxLength": 60
+    },
+    "customTitleEn": {
+      "type": "string",
+      "maxLength": 60
+    },
+    "carouselImages": {
+      "type": "media",
+      "multiple": true,
+      "required": true,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "moreImages": {
+      "type": "media",
+      "multiple": true,
+      "required": false,
+      "allowedTypes": [
+        "images"
+      ]
+    }
+  }
+}

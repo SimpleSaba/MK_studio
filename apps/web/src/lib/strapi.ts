@@ -1,7 +1,7 @@
 import 'server-only'
 import type { Locale } from '@/i18n/config'
 import { mockAbout, mockHomepage, mockProjects, mockSettings } from './mock-data'
-import type { About, Block, Homepage, Media, Project, ProjectType, ServiceKey, SiteSettings } from './types'
+import type { About, Block, Homepage, Media, Project, ProjectType, Room, RoomType, ServiceKey, SiteSettings } from './types'
 
 const STRAPI_URL = process.env.STRAPI_URL?.replace(/\/$/, '')
 const TOKEN = process.env.STRAPI_API_TOKEN
@@ -62,14 +62,38 @@ type RawProject = {
   coverImage?: RawMedia
   gallery?: RawMedia[] | null
   plans?: RawMedia[] | null
+  rooms?: RawRoom[] | null
   featured?: boolean | null
   sortOrder?: number | null
   seo?: { metaTitle?: string | null; metaDescription?: string | null; ogImage?: RawMedia } | null
 }
 
+type RawRoom = {
+  roomType: RoomType
+  customTitleKa?: string | null
+  customTitleEn?: string | null
+  carouselImages?: RawMedia[] | null
+  moreImages?: RawMedia[] | null
+}
+
+/** How many photos a room shows in its carousel. Extra carousel photos move to the viewer. */
+export const CAROUSEL_SIZE = 5
+
+function mapRoom(r: RawRoom, locale: Locale, projectTitle: string): Room {
+  const title = (locale === 'ka' ? r.customTitleKa : r.customTitleEn)?.trim() || null
+  const alt = `${projectTitle} — ${title ?? r.roomType.replace('_', ' ')}`
+  const carousel = mediaList(r.carouselImages, alt)
+  return {
+    type: r.roomType,
+    title,
+    carousel: carousel.slice(0, CAROUSEL_SIZE),
+    more: [...carousel.slice(CAROUSEL_SIZE), ...mediaList(r.moreImages, alt)],
+  }
+}
+
 const PLACEHOLDER: Media = { url: '/images/projects/hero.jpg', width: 1600, height: 1040, alt: '' }
 
-function mapProject(r: RawProject): Project {
+function mapProject(r: RawProject, locale: Locale): Project {
   return {
     slug: r.slug,
     title: r.title,
@@ -83,6 +107,7 @@ function mapProject(r: RawProject): Project {
     cover: media(r.coverImage, r.title) ?? PLACEHOLDER,
     gallery: mediaList(r.gallery, r.title),
     plans: mediaList(r.plans, r.title),
+    rooms: (r.rooms ?? []).map((room) => mapRoom(room, locale, r.title)).filter((room) => room.carousel.length > 0),
     featured: !!r.featured,
     sortOrder: r.sortOrder ?? 999,
     seo: r.seo ? { metaTitle: r.seo.metaTitle, metaDescription: r.seo.metaDescription, ogImage: media(r.seo.ogImage) } : null,
@@ -97,6 +122,12 @@ const PROJECT_POPULATE = {
   'populate[seo][populate]': 'ogImage',
 }
 
+/** Rooms hold many images, so they are loaded only for the project page, not for lists. */
+const ROOMS_POPULATE = {
+  'populate[rooms][populate][carouselImages]': 'true',
+  'populate[rooms][populate][moreImages]': 'true',
+}
+
 /* ---------- public API ---------- */
 
 export async function getProjects(locale: Locale): Promise<Project[]> {
@@ -106,17 +137,17 @@ export async function getProjects(locale: Locale): Promise<Project[]> {
     [tags.projects],
   )
   if (!data) return mockProjects(locale)
-  return data.map(mapProject).sort((a, b) => a.sortOrder - b.sortOrder)
+  return data.map((r) => mapProject(r, locale)).sort((a, b) => a.sortOrder - b.sortOrder)
 }
 
 export async function getProject(locale: Locale, slug: string): Promise<Project | null> {
   if (!STRAPI_URL) return mockProjects(locale).find((p) => p.slug === slug) ?? null
   const data = await strapi<RawProject[]>(
     'projects',
-    { locale, 'filters[slug][$eq]': slug, ...PROJECT_POPULATE },
+    { locale, 'filters[slug][$eq]': slug, ...PROJECT_POPULATE, ...ROOMS_POPULATE },
     [tags.projects, tags.project(slug)],
   )
-  return data?.[0] ? mapProject(data[0]) : null
+  return data?.[0] ? mapProject(data[0], locale) : null
 }
 
 export async function getHomepage(locale: Locale): Promise<Homepage> {

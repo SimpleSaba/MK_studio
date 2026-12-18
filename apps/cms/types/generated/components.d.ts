@@ -1,5 +1,44 @@
 import type { Schema, Struct } from '@strapi/strapi';
 
+export interface ProjectRoom extends Struct.ComponentSchema {
+  collectionName: 'components_project_rooms';
+  info: {
+    description: "A room of the project: its photos are shown in a carousel with a 'See all photos' viewer";
+    displayName: 'Room';
+    icon: 'house';
+  };
+  attributes: {
+    carouselImages: Schema.Attribute.Media<'images', true> &
+      Schema.Attribute.Required;
+    customTitleEn: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 60;
+      }>;
+    customTitleKa: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 60;
+      }>;
+    moreImages: Schema.Attribute.Media<'images', true>;
+    roomType: Schema.Attribute.Enumeration<
+      [
+        'living_room',
+        'kitchen',
+        'dining_room',
+        'bedroom',
+        'kids_room',
+        'bathroom',
+        'hallway',
+        'office',
+        'terrace',
+        'exterior',
+        'other',
+      ]
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'living_room'>;
+  };
+}
+
 export interface ProjectService extends Struct.ComponentSchema {
   collectionName: 'components_project_service';
   info: {
@@ -73,6 +112,7 @@ export interface SharedTextItem extends Struct.ComponentSchema {
 declare module '@strapi/strapi' {
   export namespace Public {
     export interface ComponentSchemas {
+      'project.room': ProjectRoom;
       'project.service': ProjectService;
       'shared.seo': SharedSeo;
       'shared.social-link': SharedSocialLink;

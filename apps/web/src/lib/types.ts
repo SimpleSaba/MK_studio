@@ -7,6 +7,18 @@ export type Media = {
 
 export type ProjectType = 'house' | 'apartment' | 'interior' | 'commercial'
 export type ServiceKey = 'architecture' | 'interior' | 'renovation' | 'landscape'
+export type RoomType =
+  | 'living_room' | 'kitchen' | 'dining_room' | 'bedroom' | 'kids_room' | 'bathroom'
+  | 'hallway' | 'office' | 'terrace' | 'exterior' | 'other'
+
+/** A room of a project: up to 5 photos in the carousel, the rest only in the viewer. */
+export type Room = {
+  type: RoomType
+  /** Custom title for the current locale; null means use the room type's name */
+  title: string | null
+  carousel: Media[]
+  more: Media[]
+}
 
 /** Strapi "Blocks" rich text (subset we render). */
 export type TextNode = { type: 'text'; text: string; bold?: boolean; italic?: boolean }
@@ -37,6 +49,7 @@ export type Project = {
   cover: Media
   gallery: Media[]
   plans: Media[]
+  rooms: Room[]
   featured: boolean
   sortOrder: number
   seo?: Seo | null

@@ -21,7 +21,7 @@ async function ensureLocales(strapi: Core.Strapi) {
 }
 
 /* ------------------------------------------------------------------ */
-/* Demo content (SEED_DEMO=true). Runs only when there are no projects. */
+/* Demo content (SEED_DEMO=true). Runs only when there are no projects (plus a rooms backfill, see below). */
 /* ------------------------------------------------------------------ */
 
 const SEED_DIR = path.join(process.cwd(), 'database', 'seed');
@@ -32,6 +32,12 @@ async function uploadImage(strapi: Core.Strapi, url: string, alt: string): Promi
   if (uploaded.has(file)) return uploaded.get(file)!;
   const filepath = path.join(SEED_DIR, 'images', file);
   if (!fs.existsSync(filepath)) return null;
+  // Reuse a file uploaded by an earlier seed run, so the media library gets no duplicates
+  const existing = await strapi.db.query('plugin::upload.file').findOne({ where: { name: file } });
+  if (existing) {
+    uploaded.set(file, existing.id);
+    return existing.id;
+  }
   const [result] = await strapi
     .plugin('upload')
     .service('upload')
@@ -43,10 +49,67 @@ async function uploadImage(strapi: Core.Strapi, url: string, alt: string): Promi
   return result.id;
 }
 
+/**
+ * Demo rooms for a project, built from the demo images of all projects
+ * (there are only 4 images per project, so rooms borrow from the others).
+ */
+const ROOM_SETS: Record<string, string[]> = {
+  house: ['living_room', 'kitchen', 'bedroom'],
+  apartment: ['living_room', 'bedroom', 'bathroom'],
+  interior: ['living_room', 'dining_room', 'bathroom'],
+  commercial: ['dining_room', 'terrace'],
+};
+function demoRooms(projects: { slug: string; projectType: string }[], index: number) {
+  const pool = projects.flatMap((p) => ['cover', '1', '2', '3'].map((n) => `/images/projects/${p.slug}-${n}.jpg`));
+  const types = ROOM_SETS[projects[index].projectType] ?? ROOM_SETS.house;
+  let cursor = index * 4;
+  const take = (n: number) => Array.from({ length: n }, () => pool[cursor++ % pool.length]);
+  return types.map((roomType, r) => ({ roomType, carousel: take(5), more: take(4 + r * 3) }));
+}
+
+/**
+ * For databases seeded before rooms existed: give demo projects that have no rooms
+ * their demo rooms. Projects that already have rooms, or are not demo projects, are not touched.
+ */
+async function backfillDemoRooms(strapi: Core.Strapi) {
+  const demo = JSON.parse(fs.readFileSync(path.join(SEED_DIR, 'demo.json'), 'utf8'));
+  const img = (url: string) => uploadImage(strapi, url, '');
+  const projects = await strapi.documents('api::project.project').findMany({
+    locale: 'ka',
+    status: 'published',
+    populate: { rooms: true },
+  } as any);
+  let filled = 0;
+  for (const project of projects as any[]) {
+    if (project.rooms?.length) continue;
+    const index = demo.ka.projects.findIndex((p: { slug: string }) => p.slug === project.slug);
+    if (index === -1) continue;
+    const rooms = await Promise.all(
+      demoRooms(demo.ka.projects, index).map(async (room) => ({
+        roomType: room.roomType,
+        carouselImages: (await Promise.all(room.carousel.map(img))).filter(Boolean),
+        moreImages: (await Promise.all(room.more.map(img))).filter(Boolean),
+      })),
+    );
+    // rooms are shared by both languages, but each locale is saved and published
+    for (const locale of ['ka', 'en']) {
+      await strapi.documents('api::project.project').update({
+        documentId: project.documentId,
+        locale,
+        status: 'published',
+        data: { rooms } as any,
+      });
+    }
+    filled++;
+  }
+  if (filled) strapi.log.info(`[seed] Added demo rooms to ${filled} existing projects.`);
+}
+
 async function seedDemo(strapi: Core.Strapi) {
   const count = await strapi.documents('api::project.project').count({});
   if (count > 0) {
     strapi.log.info('[seed] Projects already exist, skipping demo content.');
+    await backfillDemoRooms(strapi);
     return;
   }
   const demo = JSON.parse(fs.readFileSync(path.join(SEED_DIR, 'demo.json'), 'utf8'));
@@ -67,6 +130,13 @@ async function seedDemo(strapi: Core.Strapi) {
       sortOrder: ka.sortOrder,
       coverImage: await img(ka.cover),
       gallery: (await Promise.all(ka.gallery.map(img))).filter(Boolean),
+      rooms: await Promise.all(
+        demoRooms(demo.ka.projects, i).map(async (room) => ({
+          roomType: room.roomType,
+          carouselImages: (await Promise.all(room.carousel.map((url) => img({ url })))).filter(Boolean),
+          moreImages: (await Promise.all(room.more.map((url) => img({ url })))).filter(Boolean),
+        })),
+      ),
     };
     const localized = (p: any) => ({ title: p.title, location: p.location, shortDescription: p.shortDescription, description: p.description });
     const doc = await strapi.documents('api::project.project').create({
