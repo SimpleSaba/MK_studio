@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server'
 
 const MAX = { name: 120, contact: 200, message: 5000 }
+const PROJECT_TYPES = ['house', 'apartment', 'interior', 'commercial']
 
 /**
  * Contact form endpoint. Sends the message with Resend when RESEND_API_KEY is set,
@@ -18,9 +19,13 @@ export async function POST(request: NextRequest) {
   const message = String(body.message ?? '').trim().slice(0, MAX.message)
   if (!name || !contact || !message) return NextResponse.json({ ok: false, error: 'Missing fields' }, { status: 400 })
 
+  // Optional answers from the drawing sheet
+  const projectType = PROJECT_TYPES.find((t) => t === body.projectType) ?? 'not specified'
+  const area = typeof body.area === 'number' && body.area >= 40 && body.area <= 600 ? `about ${body.area}${body.area === 600 ? '+' : ''} m²` : 'not specified'
+
   const key = process.env.RESEND_API_KEY
   if (!key) {
-    console.log('[contact] (no RESEND_API_KEY set)', { name, contact, message })
+    console.log('[contact] (no RESEND_API_KEY set)', { name, contact, projectType, area, message })
     return NextResponse.json({ ok: true })
   }
 
@@ -32,7 +37,7 @@ export async function POST(request: NextRequest) {
       to: process.env.CONTACT_TO_EMAIL,
       reply_to: contact.includes('@') ? contact : undefined,
       subject: `New enquiry from ${name}`,
-      text: `Name: ${name}\nContact: ${contact}\n\n${message}`,
+      text: `Name: ${name}\nContact: ${contact}\nProject type: ${projectType}\nArea: ${area}\n\n${message}`,
     }),
   })
   if (!res.ok) {

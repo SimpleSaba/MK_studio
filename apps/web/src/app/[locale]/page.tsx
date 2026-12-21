@@ -19,15 +19,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'ProfessionalService',
+    '@type': 'Organization',
     name: settings.siteName,
     url: `${siteUrl}/${locale}`,
     telephone: settings.phone,
     email: settings.email,
-    address: { '@type': 'PostalAddress', streetAddress: settings.address, addressLocality: 'Tbilisi', addressCountry: 'GE' },
-    ...(settings.latitude && settings.longitude
-      ? { geo: { '@type': 'GeoCoordinates', latitude: settings.latitude, longitude: settings.longitude } }
-      : {}),
+    // No street address or map position: the studio has no office to visit
+    address: { '@type': 'PostalAddress', addressLocality: 'Tbilisi', addressCountry: 'GE' },
     sameAs: settings.social.map((s) => s.url),
   }
 

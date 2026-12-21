@@ -242,11 +242,7 @@ export function mockSettings(locale: Locale): SiteSettings {
     siteName: 'MK Studio',
     phone: '+995 555 00 00 00',
     email: 'hello@mkstudio.ge',
-    address: en ? '12 Example Street, Tbilisi' : 'მაგალითის ქ. 12, თბილისი',
     hours: en ? 'Mon–Fri, 10:00–19:00' : 'ორშ–პარ, 10:00–19:00',
-    mapUrl: 'https://maps.google.com/?q=Tbilisi',
-    latitude: 41.6938,
-    longitude: 44.8015,
     social: [
       { label: 'Instagram', url: 'https://instagram.com/' },
       { label: 'Facebook', url: 'https://facebook.com/' },

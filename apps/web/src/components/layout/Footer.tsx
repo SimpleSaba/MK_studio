@@ -3,28 +3,38 @@ import type { Dictionary } from '@/i18n/dictionaries'
 import type { SiteSettings } from '@/lib/types'
 import { BackToTop } from './BackToTop'
 import { SplitReveal } from '../motion/Reveal'
+import { SocialIcon } from '../SocialIcon'
 
 export function Footer({ locale, dict, settings }: { locale: Locale; dict: Dictionary; settings: SiteSettings }) {
   return (
     <footer className="relative overflow-hidden bg-espresso px-5 pb-8 pt-24 md:px-10">
       <div className="grid gap-12 md:grid-cols-4">
         <div className="space-y-2">
-          <p className="label text-brass">{dict.contact.address}</p>
-          <p className="text-parchment">{settings.address}</p>
-          <p className="text-parchment/60">{settings.hours}</p>
+          <p className="label text-brass">{dict.contact.hours}</p>
+          <p className="text-parchment">{settings.hours}</p>
         </div>
         <div className="space-y-2">
           <p className="label text-brass">{dict.contact.kicker}</p>
           <a href={`mailto:${settings.email}`} className="block text-parchment hover:text-cream">{settings.email}</a>
           <a href={`tel:${settings.phone.replace(/\s/g, '')}`} className="block text-parchment hover:text-cream">{settings.phone}</a>
         </div>
-        <div className="space-y-2">
+        <div>
           <p className="label text-brass">{dict.contact.social}</p>
-          {settings.social.map((s) => (
-            <a key={s.url} href={s.url} target="_blank" rel="noreferrer" className="block text-parchment hover:text-cream">
-              {s.label} ↗
-            </a>
-          ))}
+          {/* 44px rows for touch; the small negative margin keeps the first line level with the other columns */}
+          <div className="-mt-0.5 flex flex-col items-start">
+            {settings.social.map((s) => (
+              <a
+                key={s.url}
+                href={s.url}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex min-h-11 items-center gap-3 text-parchment hover:text-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass-light"
+              >
+                <SocialIcon link={s} />
+                <span>{s.label} <span aria-hidden="true">↗</span></span>
+              </a>
+            ))}
+          </div>
         </div>
         <div className="flex md:justify-end">
           <BackToTop label={dict.common.backToTop} />
