@@ -1,5 +1,15 @@
 @import 'tailwindcss';
 
+/* Noto Sans Georgian 400 with capital (Mtavruli) shapes on the normal Georgian letters.
+   Needed because Chromium's text-transform: uppercase leaves Georgian unchanged. */
+@font-face {
+  font-family: 'MK Georgian Caps';
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/mk-georgian-caps-400.woff2') format('woff2');
+  unicode-range: U+10D0-10FF, U+1C90-1CBF;
+}
+
 /* ---------- Design tokens: retro luxury ---------- */
 @theme {
   --color-ink: #0e0b09;
@@ -14,7 +24,7 @@
 
   --font-display: 'Bodoni Moda Variable', 'Noto Serif Georgian Variable', 'Didot', serif;
   --font-sans: 'Instrument Sans Variable', 'Noto Sans Georgian Variable', system-ui, sans-serif;
-  --font-mono: 'DM Mono', 'Noto Sans Georgian Variable', ui-monospace, monospace;
+  --font-mono: 'DM Mono', 'MK Georgian Caps', 'Noto Sans Georgian Variable', ui-monospace, monospace;
 
   --ease-expo: cubic-bezier(0.19, 1, 0.22, 1);
   --ease-film: cubic-bezier(0.76, 0, 0.24, 1);
@@ -111,6 +121,13 @@ html.lenis body {
 }
 
 @layer components {
+  /* Light Georgian matches Bodoni's thin strokes (Bodoni starts at 400, so Latin does not change).
+     Noto Serif Georgian has no italic: keep it upright instead of a browser-slanted fake. */
+  :lang(ka) .font-display {
+    font-weight: 300;
+    font-synthesis-style: none;
+  }
+
   /* SplitText line masks: extra room so ascenders/descenders (and Georgian letters) are not cut */
   .sl-mask {
     padding: 0.12em 0 0.18em;
@@ -154,9 +171,10 @@ html.lenis body {
   }
 }
 
-/* Georgian (Mkhedruli) has tall ascenders and descenders: give display type more line height */
+/* Georgian (Mkhedruli) has tall ascenders and descenders: never go below 1.16, but keep looser leading-* classes.
+   Unlayered on purpose, so it beats tight leading-* utilities. */
 :lang(ka) .font-display {
-  line-height: 1.12;
+  line-height: max(1.16, var(--tw-leading, 1.16));
 }
 
 /* Hide the native cursor only when our custom cursor is running (fine pointers) */

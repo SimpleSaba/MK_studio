@@ -29,7 +29,7 @@ export default async function AboutPage({ params }: Props) {
     <>
       <section className="px-5 pb-20 pt-40 md:px-10 md:pt-52">
         <p className="label mb-8 text-brass">{dict.about.title}</p>
-        <SplitReveal as="h1" by="words" intro stagger={0.06} className="max-w-6xl font-display text-6xl leading-[0.95] text-cream md:text-[7vw]">
+        <SplitReveal as="h1" by="words" intro stagger={0.06} className="max-w-6xl font-display text-6xl in-[:lang(ka)]:max-md:text-[12.5vw] leading-[0.95] text-cream md:text-[7vw]">
           {about.title}
         </SplitReveal>
       </section>

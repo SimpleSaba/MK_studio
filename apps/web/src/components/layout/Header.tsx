@@ -107,8 +107,8 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
       <div ref={menu} className="invisible fixed inset-0 z-40 flex flex-col justify-between bg-oxblood px-6 pb-10 pt-28 md:hidden">
         <nav className="flex flex-col gap-2">
           {links.map((l, i) => (
-            <span key={l.href} className="overflow-hidden">
-              <TLink data-menu-link href={l.href} className="flex items-baseline gap-4 font-display text-6xl text-cream">
+            <span key={l.href} className="-mb-2 overflow-hidden pb-2">
+              <TLink data-menu-link href={l.href} className="flex items-baseline gap-4 font-display text-6xl in-[:lang(ka)]:max-md:text-[13vw] text-cream">
                 <span className="label text-brass-light">0{i + 1}</span>
                 {l.label}
               </TLink>
