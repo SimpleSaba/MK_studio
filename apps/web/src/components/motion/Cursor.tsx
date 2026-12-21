@@ -19,10 +19,10 @@ export function Cursor() {
     if (!fine || reduce) return
     document.documentElement.classList.add('has-cursor')
 
-    const dx = gsap.quickTo(dot.current, 'x', { duration: 0.12, ease: 'power3' })
-    const dy = gsap.quickTo(dot.current, 'y', { duration: 0.12, ease: 'power3' })
-    const rx = gsap.quickTo(ring.current, 'x', { duration: 0.55, ease: 'power3' })
-    const ry = gsap.quickTo(ring.current, 'y', { duration: 0.55, ease: 'power3' })
+    const dx = gsap.quickTo(dot.current, 'x', { duration: 0.02, ease: 'power3' })
+    const dy = gsap.quickTo(dot.current, 'y', { duration: 0.02, ease: 'power3' })
+    const rx = gsap.quickTo(ring.current, 'x', { duration: 0.08, ease: 'power3' })
+    const ry = gsap.quickTo(ring.current, 'y', { duration: 0.08, ease: 'power3' })
     let label = ''
 
     const move = (e: PointerEvent) => {
