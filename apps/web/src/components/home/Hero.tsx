@@ -5,10 +5,11 @@ import type { Media } from '@/lib/types'
 import { gsap, MOTION_OK, useGSAP } from '../motion/gsap'
 import { onIntroReady } from '../motion/intro'
 import { SplitReveal } from '../motion/Reveal'
+import { TLink } from '../motion/Transition'
 
-type Props = { title: string; subtitle: string; image: Media; scrollLabel: string; locale: string }
+type Props = { title: string; subtitle: string; image: Media; scrollLabel: string; projectsLabel: string; locale: string }
 
-export function Hero({ title, subtitle, image, scrollLabel, locale }: Props) {
+export function Hero({ title, subtitle, image, scrollLabel, projectsLabel, locale }: Props) {
   const root = useRef<HTMLElement>(null)
 
   useGSAP(
@@ -71,6 +72,15 @@ export function Hero({ title, subtitle, image, scrollLabel, locale }: Props) {
           <span aria-hidden className="block h-px w-8 shrink-0 bg-brass-light md:w-12" />
           {subtitle}
         </p>
+        <div data-hero-fade className="mt-6 md:absolute md:bottom-0 md:right-10 md:mt-0">
+          <TLink
+            href={`/${locale}/projects`}
+            className="group label inline-flex min-h-12 items-center gap-3 rounded-full border border-brass-light/70 bg-ink/60 px-6 text-cream transition-colors duration-500 hover:border-brass hover:bg-brass hover:text-ink"
+          >
+            {projectsLabel}
+            <span aria-hidden="true" className="transition-transform duration-500 ease-expo group-hover:translate-x-1">→</span>
+          </TLink>
+        </div>
       </div>
 
       <div className="absolute inset-x-0 bottom-0 flex items-end justify-between px-5 pb-8 md:px-10" lang={locale}>

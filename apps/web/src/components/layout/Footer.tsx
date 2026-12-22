@@ -9,14 +9,28 @@ import { SocialIcon } from '../SocialIcon'
 export function Footer({ locale, dict, settings }: { locale: Locale; dict: Dictionary; settings: SiteSettings }) {
   return (
     <footer className="relative overflow-hidden bg-espresso px-5 pb-8 pt-24 md:px-10">
-      <div className="grid gap-12 md:grid-cols-4">
+      <div className="grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-5">
+        <nav aria-label={dict.nav.pages}>
+          <p className="label text-brass">{dict.nav.pages}</p>
+          <div className="-mt-0.5 flex flex-col items-start">
+            {[
+              { href: `/${locale}/projects`, label: dict.nav.projects },
+              { href: `/${locale}/about`, label: dict.nav.about },
+              { href: `/${locale}/contact`, label: dict.nav.contact },
+            ].map((l) => (
+              <TLink key={l.href} href={l.href} className="inline-flex min-h-11 items-center text-parchment hover:text-cream">
+                {l.label}
+              </TLink>
+            ))}
+          </div>
+        </nav>
         <div className="space-y-2">
           <p className="label text-brass">{dict.contact.hours}</p>
           <p className="text-parchment">{settings.hours}</p>
         </div>
         <div className="space-y-2">
           <p className="label text-brass">{dict.contact.kicker}</p>
-          <a href={`mailto:${settings.email}`} className="block text-parchment hover:text-cream">{settings.email}</a>
+          <a href={`mailto:${settings.email}`} className="block text-parchment [overflow-wrap:anywhere] hover:text-cream">{settings.email}</a>
           <a href={`tel:${settings.phone.replace(/\s/g, '')}`} className="block text-parchment hover:text-cream">{settings.phone}</a>
         </div>
         <div>
@@ -37,7 +51,7 @@ export function Footer({ locale, dict, settings }: { locale: Locale; dict: Dicti
             ))}
           </div>
         </div>
-        <div className="flex md:justify-end">
+        <div className="col-span-2 flex justify-end md:col-span-1">
           <BackToTop label={dict.common.backToTop} />
         </div>
       </div>

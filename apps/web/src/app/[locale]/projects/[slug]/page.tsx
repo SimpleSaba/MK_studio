@@ -48,7 +48,7 @@ export default async function ProjectPage({ params }: Props) {
   const specs = [
     { label: dict.specs.location, value: project.location },
     { label: dict.specs.year, value: project.year },
-    { label: dict.specs.area, value: project.area ? `${project.area} m²` : null },
+    { label: dict.specs.area, value: project.area ? `${project.area} ${dict.contact.form.sqm}` : null },
     { label: dict.specs.type, value: dict.types[project.projectType] },
     { label: dict.specs.services, value: project.services.map((s) => dict.serviceNames[s]).join(', ') },
   ].filter((s) => s.value)
@@ -116,6 +116,7 @@ export default async function ProjectPage({ params }: Props) {
           href={`/${locale}/projects/${next.slug}`}
           label={dict.common.next}
           viewLabel={dict.common.view}
+          all={{ href: `/${locale}/projects`, label: dict.common.allProjects }}
           meta={[`/${String(all.indexOf(next) + 1).padStart(2, '0')}`, dict.types[next.projectType], [next.location, next.year].filter(Boolean).join(', ')].filter(Boolean).join(' — ')}
         />
       )}

@@ -13,13 +13,15 @@ type Props = {
   viewLabel: string
   /** e.g. "/02 — House · Tbilisi, 2024" */
   meta: string
+  /** Way back to the full list */
+  all: { href: string; label: string }
 }
 
 /**
  * End of a project page: a brass rule and a "Next project →" heading mark a new section,
  * then the next project's photo sits in a rounded frame (like a mounted print) and opens up as you scroll.
  */
-export function NextProject({ project, href, label, viewLabel, meta }: Props) {
+export function NextProject({ project, href, label, viewLabel, meta, all }: Props) {
   const root = useRef<HTMLElement>(null)
   useGSAP(
     () => {
@@ -54,7 +56,12 @@ export function NextProject({ project, href, label, viewLabel, meta }: Props) {
             </span>
           </Magnetic>
         </TLink>
-        <span className="label pb-1 text-parchment/85">{meta}</span>
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-2">
+          <span className="label text-parchment/85">{meta}</span>
+          <TLink href={all.href} className="label inline-flex min-h-11 items-center border-b border-brass/60 text-cream transition-colors hover:border-brass-light hover:text-brass-light">
+            {all.label}
+          </TLink>
+        </div>
       </div>
 
       {/* Mounted photo: thin brass mount around a rounded image */}

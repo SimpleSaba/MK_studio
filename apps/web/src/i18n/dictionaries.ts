@@ -1,7 +1,7 @@
 import type { Locale } from './config'
 
 const en = {
-  nav: { projects: 'Projects', about: 'Studio', contact: 'Contact', menu: 'Menu', close: 'Close' },
+  nav: { projects: 'Projects', about: 'Studio', contact: 'Contact', menu: 'Menu', close: 'Close', pages: 'Pages', skip: 'Skip to content' },
   common: {
     viewProject: 'View project',
     allProjects: 'All projects',
@@ -86,6 +86,9 @@ const en = {
       size: 'Area',
       stamp: 'Received',
       hint: 'This sheet draws itself from your answers. It is only a playful sketch; the real design starts when we talk.',
+      nameError: 'Please write your name.',
+      contactError: 'Please write a phone number or an email we can reply to.',
+      messageError: 'Please write a few words about your project.',
       submit: 'Send message',
       sending: 'Sending…',
       success: 'Thank you. We will reply within two working days.',
@@ -99,7 +102,7 @@ const en = {
 export type Dictionary = typeof en
 
 const ka: Dictionary = {
-  nav: { projects: 'პროექტები', about: 'სტუდია', contact: 'კონტაქტი', menu: 'მენიუ', close: 'დახურვა' },
+  nav: { projects: 'პროექტები', about: 'სტუდია', contact: 'კონტაქტი', menu: 'მენიუ', close: 'დახურვა', pages: 'გვერდები', skip: 'მთავარ შინაარსზე გადასვლა' },
   common: {
     viewProject: 'პროექტის ნახვა',
     allProjects: 'ყველა პროექტი',
@@ -184,6 +187,9 @@ const ka: Dictionary = {
       size: 'ფართი',
       stamp: 'მიღებულია',
       hint: 'ეს ნახაზი თქვენი პასუხებით იხატება. ეს მხოლოდ სახალისო ესკიზია, ნამდვილი პროექტი საუბრით იწყება.',
+      nameError: 'გთხოვთ, დაწეროთ თქვენი სახელი.',
+      contactError: 'გთხოვთ, მიუთითოთ სწორი ტელეფონი ან ელფოსტა.',
+      messageError: 'გთხოვთ, მოკლედ მოგვიყვეთ პროექტის შესახებ.',
       submit: 'გაგზავნა',
       sending: 'იგზავნება…',
       success: 'გმადლობთ. ორი სამუშაო დღის განმავლობაში გიპასუხებთ.',

@@ -61,6 +61,11 @@
     color: inherit;
     text-decoration: none;
   }
+  /* One visible keyboard focus style for every link and button */
+  :focus-visible {
+    outline: 2px solid var(--color-brass-light);
+    outline-offset: 4px;
+  }
 }
 
 /* Lenis smooth scroll */
@@ -112,8 +117,8 @@ html.lenis body {
   pointer-events: none;
   position: fixed;
   inset: 0;
-  z-index: 59;
-  background: radial-gradient(ellipse at center, transparent 55%, rgb(0 0 0 / 0.45) 100%);
+  z-index: 39; /* under the menu and header, so it never dims their text */
+  background: radial-gradient(ellipse at center, transparent 62%, rgb(0 0 0 / 0.3) 100%);
 }
 @keyframes grain {
   0% { transform: translate(0, 0); }

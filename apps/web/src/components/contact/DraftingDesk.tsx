@@ -10,6 +10,15 @@ import { Drawing } from './Drawing'
 
 type Status = 'idle' | 'sending' | 'sent' | 'error'
 
+type Field = 'name' | 'contact' | 'message'
+const FIELDS: Field[] = ['name', 'contact', 'message']
+
+/** An email address, or a phone number with at least 6 digits */
+function isReachable(value: string) {
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return true
+  return /^[\d\s()+.-]+$/.test(value) && value.replace(/\D/g, '').length >= 6
+}
+
 const TYPES: ProjectType[] = ['house', 'apartment', 'interior', 'commercial']
 const AREA = { min: 40, max: 600, step: 10, start: 180 }
 /** Message length at which every window is lit */
@@ -33,6 +42,7 @@ export function DraftingDesk({ dict, types, children }: Props) {
   const [area, setArea] = useState<number | null>(null)
   const [name, setName] = useState('')
   const [message, setMessage] = useState('')
+  const [errors, setErrors] = useState<Partial<Record<Field, string>>>({})
 
   // Links from project pages preselect the building type: /contact?type=apartment
   useEffect(() => {
@@ -123,8 +133,24 @@ export function DraftingDesk({ dict, types, children }: Props) {
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     if (status === 'sending') return
+    const el = e.currentTarget
+    const data = Object.fromEntries(new FormData(el))
+    const text = (f: Field) => String(data[f] ?? '').trim()
+    const found: typeof errors = {}
+    if (!text('name')) found.name = form.nameError
+    if (!isReachable(text('contact'))) found.contact = form.contactError
+    if (!text('message')) found.message = form.messageError
+    setErrors(found)
+    const first = FIELDS.find((f) => found[f])
+    if (first) {
+      const input = el.querySelector<HTMLElement>(`[name="${first}"]`)
+      input?.focus({ preventScroll: true })
+      // Middle of the screen, so the message under the field is visible too
+      if (input && lenis) lenis.scrollTo(input, { offset: -window.innerHeight / 2.5, force: true })
+      else input?.scrollIntoView({ block: 'center' })
+      return
+    }
     setStatus('sending')
-    const data = Object.fromEntries(new FormData(e.currentTarget))
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
@@ -139,13 +165,19 @@ export function DraftingDesk({ dict, types, children }: Props) {
     }
   }
 
-  const field = 'peer w-full border-b border-parchment/30 bg-transparent pb-3 pt-9 font-display text-2xl text-cream outline-none transition-colors focus:border-brass'
+  // The message goes away as soon as the visitor starts fixing the field
+  const clear = (f: Field) => errors[f] && setErrors((prev) => ({ ...prev, [f]: undefined }))
+  const invalid = (f: Field) => ({ 'aria-invalid': !!errors[f], 'aria-describedby': errors[f] ? `${f}-error` : undefined })
+  const problem = (f: Field) =>
+    errors[f] && <p id={`${f}-error`} className="mt-3 text-brass-light"><span aria-hidden="true">↑ </span>{errors[f]}</p>
+
+  const field = 'peer w-full border-b border-parchment/30 bg-transparent pb-3 pt-9 font-display text-2xl text-cream outline-none transition-colors focus:border-brass aria-[invalid=true]:border-brass-light'
   // Georgian capitals are wide: tighter tracking keeps the longest label on one line on phones
   const label = 'label pointer-events-none absolute left-0 top-0 text-parchment/85 transition-colors peer-focus:text-brass in-[:lang(ka)]:max-sm:tracking-[0.04em]'
   const question = 'label mb-5 text-parchment/85'
 
   return (
-    <form onSubmit={submit} className="grid gap-x-16 gap-y-12 lg:grid-cols-12 lg:grid-rows-[auto_1fr]">
+    <form onSubmit={submit} noValidate className="grid gap-x-16 gap-y-12 lg:grid-cols-12 lg:grid-rows-[auto_1fr]">
       <div className="lg:col-span-5">
         {children}
         {!sent && (
@@ -230,26 +262,37 @@ export function DraftingDesk({ dict, types, children }: Props) {
           <p className="font-display text-3xl italic leading-snug text-brass-light md:text-4xl">{form.success}</p>
         ) : (
           <div className="space-y-10">
-            <label className="relative block">
-              <input name="name" required maxLength={120} autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} className={field} />
-              <span className={label}><span className="text-brass">03</span> — {form.name}</span>
-            </label>
-            <label className="relative block">
-              <input name="contact" required maxLength={200} autoComplete="email" className={field} />
-              <span className={label}><span className="text-brass">04</span> — {form.contact}</span>
-            </label>
-            <label className="relative block">
-              <textarea
-                name="message" required maxLength={5000} rows={4} value={message}
-                onChange={(e) => {
-                  setMessage(e.target.value)
-                  // Keep the wheel for the field only when its text overflows; otherwise the page scrolls
-                  e.target.toggleAttribute('data-lenis-prevent', e.target.scrollHeight > e.target.clientHeight + 1)
-                }}
-                className={`${field} resize-none`}
-              />
-              <span className={label}><span className="text-brass">05</span> — {form.message}</span>
-            </label>
+            <div>
+              <label className="relative block">
+                <input name="name" required maxLength={120} autoComplete="name" value={name} onChange={(e) => { setName(e.target.value); clear('name') }} {...invalid('name')} className={field} />
+                <span className={label}><span className="text-brass">03</span> — {form.name}</span>
+              </label>
+              {problem('name')}
+            </div>
+            <div>
+              <label className="relative block">
+                <input name="contact" required maxLength={200} autoComplete="email" onChange={() => clear('contact')} {...invalid('contact')} className={field} />
+                <span className={label}><span className="text-brass">04</span> — {form.contact}</span>
+              </label>
+              {problem('contact')}
+            </div>
+            <div>
+              <label className="relative block">
+                <textarea
+                  name="message" required maxLength={5000} rows={4} value={message}
+                  onChange={(e) => {
+                    setMessage(e.target.value)
+                    clear('message')
+                    // Keep the wheel for the field only when its text overflows; otherwise the page scrolls
+                    e.target.toggleAttribute('data-lenis-prevent', e.target.scrollHeight > e.target.clientHeight + 1)
+                  }}
+                  {...invalid('message')}
+                  className={`${field} resize-none`}
+                />
+                <span className={label}><span className="text-brass">05</span> — {form.message}</span>
+              </label>
+              {problem('message')}
+            </div>
             {/* Honeypot: real people never see or fill this */}
             <input name="company" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
             <div className="flex items-center gap-8">

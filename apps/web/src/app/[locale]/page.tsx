@@ -33,7 +33,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <Hero title={home.heroTitle} subtitle={home.heroSubtitle} image={home.heroImage} scrollLabel={dict.common.scroll} locale={locale} />
+      <Hero title={home.heroTitle} subtitle={home.heroSubtitle} image={home.heroImage} scrollLabel={dict.common.scroll} projectsLabel={dict.common.seeAll} locale={locale} />
 
       {/* Statement */}
       {/* Text and image share one row on desktop, so there is no empty block under the text */}

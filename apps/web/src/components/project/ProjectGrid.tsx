@@ -169,7 +169,8 @@ export function ProjectGrid({ projects, locale, dict }: { projects: Project[]; l
                   </div>
                   {/* Spec line, like the EXIF caption of a film photo */}
                   <p className="label mt-2 text-brass-light">
-                    {[p.location, p.year, p.area ? `${p.area} m²` : null].filter(Boolean).join('  ·  ')}
+                    {[p.location, p.year].filter(Boolean).join('  ·  ')}
+                    {p.area ? <>  ·  {p.area} <span className="normal-case">{dict.contact.form.sqm}</span></> : null}
                   </p>
                 </div>
               </div>

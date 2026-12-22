@@ -24,8 +24,15 @@ export function Cursor() {
     const rx = gsap.quickTo(ring.current, 'x', { duration: 0.08, ease: 'power3' })
     const ry = gsap.quickTo(ring.current, 'y', { duration: 0.08, ease: 'power3' })
     let label = ''
+    let shown = false
 
     const move = (e: PointerEvent) => {
+      if (!shown) {
+        // First move: appear at the pointer instead of flying in from the corner
+        shown = true
+        gsap.set([dot.current, ring.current], { x: e.clientX, y: e.clientY })
+        gsap.to([dot.current, ring.current], { opacity: 1, duration: 0.3 })
+      }
       dx(e.clientX); dy(e.clientY); rx(e.clientX); ry(e.clientY)
       const target = (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-cursor], a, button')
       const next = target?.dataset.cursor ?? (target ? '·' : '')
@@ -44,7 +51,7 @@ export function Cursor() {
       gsap.to(dot.current, { scale: big ? 0 : 1, duration: 0.3 })
     }
     const leave = () => gsap.to([dot.current, ring.current], { opacity: 0, duration: 0.3 })
-    const enter = () => gsap.to([dot.current, ring.current], { opacity: 1, duration: 0.3 })
+    const enter = () => shown && gsap.to([dot.current, ring.current], { opacity: 1, duration: 0.3 })
     const down = () => gsap.to(ring.current, { scale: 0.85, duration: 0.2 })
     const up = () => gsap.to(ring.current, { scale: 1, duration: 0.4 })
 
@@ -72,10 +79,10 @@ export function Cursor() {
 
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[90] hidden [@media(hover:hover)_and_(pointer:fine)]:block">
-      <div ref={ring} className="absolute left-0 top-0 flex h-[34px] w-[34px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-cream/50">
+      <div ref={ring} className="absolute left-0 top-0 flex h-[34px] w-[34px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-cream/50 opacity-0">
         <span ref={text} className="label text-[0.65rem] text-ink" />
       </div>
-      <div ref={dot} className="absolute left-0 top-0 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brass" />
+      <div ref={dot} className="absolute left-0 top-0 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brass opacity-0" />
     </div>
   )
 }
