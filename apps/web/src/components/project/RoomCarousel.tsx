@@ -146,7 +146,7 @@ export function RoomCarousel({ number, title, carousel, more, labels }: Props) {
               {title}
             </SplitReveal>
           </div>
-          <span className="label shrink-0 pb-2 text-parchment/60">
+          <span className="label shrink-0 pb-2 text-parchment/80">
             {pad(all.length)} {labels.photos}
           </span>
         </div>
@@ -239,7 +239,7 @@ export function RoomCarousel({ number, title, carousel, more, labels }: Props) {
             →
           </button>
         </div>
-        <span className="label tabular-nums text-parchment/70">
+        <span className="label tabular-nums text-parchment/85">
           <span className="text-cream">{pad(Math.min(current + 1, carousel.length))}</span> / {pad(carousel.length)}
         </span>
         <span className="relative h-px flex-1 bg-umber">

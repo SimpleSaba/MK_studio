@@ -34,6 +34,12 @@ export function DraftingDesk({ dict, types, children }: Props) {
   const [name, setName] = useState('')
   const [message, setMessage] = useState('')
 
+  // Links from project pages preselect the building type: /contact?type=apartment
+  useEffect(() => {
+    const wanted = TYPES.find((t) => t === new URLSearchParams(window.location.search).get('type'))
+    if (wanted) setType(wanted)
+  }, [])
+
   const lenis = useLenis()
   const scene = useRef<HTMLDivElement>(null)
   const sheet = useRef<HTMLDivElement>(null)
@@ -135,8 +141,8 @@ export function DraftingDesk({ dict, types, children }: Props) {
 
   const field = 'peer w-full border-b border-parchment/30 bg-transparent pb-3 pt-9 font-display text-2xl text-cream outline-none transition-colors focus:border-brass'
   // Georgian capitals are wide: tighter tracking keeps the longest label on one line on phones
-  const label = 'label pointer-events-none absolute left-0 top-0 text-parchment/70 transition-colors peer-focus:text-brass in-[:lang(ka)]:max-sm:tracking-[0.04em]'
-  const question = 'label mb-5 text-parchment/70'
+  const label = 'label pointer-events-none absolute left-0 top-0 text-parchment/85 transition-colors peer-focus:text-brass in-[:lang(ka)]:max-sm:tracking-[0.04em]'
+  const question = 'label mb-5 text-parchment/85'
 
   return (
     <form onSubmit={submit} className="grid gap-x-16 gap-y-12 lg:grid-cols-12 lg:grid-rows-[auto_1fr]">
@@ -159,7 +165,7 @@ export function DraftingDesk({ dict, types, children }: Props) {
 
             <div className="mt-10">
               <div className="flex items-end justify-between gap-4">
-                <label htmlFor="area" className="label text-parchment/70"><span className="text-brass">02</span> — {form.area}</label>
+                <label htmlFor="area" className="label text-parchment/85"><span className="text-brass">02</span> — {form.area}</label>
                 <output htmlFor="area" className={`font-display text-4xl tabular-nums transition-colors ${area ? 'text-cream' : 'text-cream/40'}`}>
                   {shownArea}{shownArea === AREA.max && '+'} <span className="text-xl">{form.sqm}</span>
                 </output>
@@ -201,7 +207,7 @@ export function DraftingDesk({ dict, types, children }: Props) {
                   { k: form.size, v: area ? `${area}${area === AREA.max ? '+' : ''} ${form.sqm}` : '—' },
                 ].map((c) => (
                   <div key={c.k} className="min-w-0 px-3 py-2.5 md:px-4">
-                    <dt className="label text-ink/65 [--label-size:0.65rem]">{c.k}</dt>
+                    <dt className="label text-ink/65 [--label-size:0.72rem]">{c.k}</dt>
                     <dd className="mt-1 truncate font-display text-lg italic leading-normal md:text-2xl">{c.v}</dd>
                   </div>
                 ))}

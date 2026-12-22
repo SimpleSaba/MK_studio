@@ -2,6 +2,7 @@ import type { Locale } from '@/i18n/config'
 import type { Dictionary } from '@/i18n/dictionaries'
 import type { SiteSettings } from '@/lib/types'
 import { BackToTop } from './BackToTop'
+import { TLink } from '../motion/Transition'
 import { SplitReveal } from '../motion/Reveal'
 import { SocialIcon } from '../SocialIcon'
 
@@ -46,9 +47,11 @@ export function Footer({ locale, dict, settings }: { locale: Locale; dict: Dicti
       </SplitReveal>
 
       <div className="rule mt-8" />
-      <div className="mt-6 flex flex-col justify-between gap-2 text-parchment/50 md:flex-row">
+      <div className="mt-6 flex flex-col justify-between gap-2 text-parchment/80 md:flex-row">
         <span className="label">© {new Date().getFullYear()} {settings.siteName} — {dict.footer.rights}</span>
-        <span className="label" lang={locale}>{dict.home.ctaKicker}</span>
+        <TLink href={`/${locale}/contact`} className="label inline-flex min-h-11 items-center text-cream transition-colors hover:text-brass-light md:min-h-0">
+          {dict.home.ctaKicker} <span aria-hidden="true" className="ml-2">→</span>
+        </TLink>
       </div>
     </footer>
   )

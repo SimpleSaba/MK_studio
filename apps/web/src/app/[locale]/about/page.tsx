@@ -5,6 +5,7 @@ import { isLocale } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
 import { getAbout } from '@/lib/strapi'
 import { RichText } from '@/components/project/RichText'
+import { Cta } from '@/components/home/Cta'
 import { FadeUp } from '@/components/motion/Extras'
 import { RevealImage, SplitReveal } from '@/components/motion/Reveal'
 
@@ -75,11 +76,13 @@ export default async function AboutPage({ params }: Props) {
                 <span className="absolute inset-3 border border-brass/30" />
               </div>
               <h3 className="font-display text-2xl text-cream">{m.name}</h3>
-              <p className="label mt-1 text-parchment/60">{m.role}</p>
+              <p className="label mt-1 text-parchment/80">{m.role}</p>
             </div>
           ))}
         </FadeUp>
       </section>
+
+      <Cta locale={locale} dict={dict} />
     </>
   )
 }

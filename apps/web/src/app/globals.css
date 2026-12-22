@@ -83,9 +83,13 @@ html.lenis body {
 /* Small uppercase label used for specs, like the EXIF lines of a film photo */
 @utility label {
   font-family: var(--font-mono);
-  font-size: var(--label-size, 0.72rem);
-  letter-spacing: 0.14em;
+  font-size: var(--label-size, 0.8125rem);
+  letter-spacing: 0.1em;
   text-transform: uppercase;
+  /* Georgian capitals are wide: loose tracking makes them slow to read */
+  &:where(:lang(ka)) {
+    letter-spacing: 0.05em;
+  }
 }
 
 /* Hairline rule with brass tone */

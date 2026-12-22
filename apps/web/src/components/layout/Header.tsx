@@ -28,6 +28,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const pathname = usePathname()
   const lenis = useLenis()
   const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   const bar = useRef<HTMLElement>(null)
   const menu = useRef<HTMLDivElement>(null)
 
@@ -52,6 +53,14 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
     return () => lenis.off('scroll', onScroll)
   }, [lenis])
 
+  // Dark background once the page is scrolled, so the menu is readable on any photo or colour.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
   useEffect(() => setOpen(false), [pathname])
 
   useGSAP(
@@ -73,18 +82,30 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
 
   return (
     <>
-      <header ref={bar} className="fixed inset-x-0 top-0 z-50 mix-blend-difference [--label-size:0.8rem] md:[--label-size:0.875rem]">
-        <div className="flex items-center justify-between px-5 py-5 md:px-10">
-          <TLink href={`/${locale}`} className="font-display text-[1.75rem] italic md:text-3xl tracking-tight text-cream" aria-label="MK Studio">
+      <header ref={bar} className="fixed inset-x-0 top-0 z-50 [--label-size:0.8rem] md:[--label-size:0.875rem]">
+        <div
+          aria-hidden="true"
+          className={`absolute inset-0 border-b border-brass/25 bg-ink/95 transition-opacity duration-500 ${scrolled && !open ? 'opacity-100' : 'opacity-0'}`}
+        />
+        <div className="relative flex items-center justify-between px-5 py-5 md:px-10">
+          <TLink href={`/${locale}`} className="whitespace-nowrap font-display text-[1.75rem] italic md:text-3xl tracking-tight text-cream" aria-label="MK Studio">
             MK <span className="not-italic">Studio</span>
           </TLink>
-          <div className="hidden md:block">
+          <div className="hidden lg:block">
             <Clock label={dict.common.localTime} />
           </div>
           <nav className="hidden items-center gap-8 md:flex">
             {links.map((l) => (
               <Magnetic key={l.href}>
-                <TLink href={l.href} className={`label text-cream transition-opacity hover:opacity-60 ${pathname.startsWith(l.href) ? 'line-through decoration-brass' : ''}`}>
+                <TLink
+                  href={l.href}
+                  aria-current={pathname.startsWith(l.href) ? 'page' : undefined}
+                  className={`label relative block ${
+                    l.href.endsWith('/contact')
+                      ? 'rounded-full border border-brass px-5 py-2 text-cream transition-colors hover:bg-brass hover:text-ink aria-[current]:bg-brass aria-[current]:text-ink'
+                      : 'py-2 text-cream transition-opacity after:absolute after:inset-x-0 after:bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-brass-light after:transition-transform after:duration-500 hover:after:scale-x-100 aria-[current]:after:scale-x-100'
+                  }`}
+                >
                   {l.label}
                 </TLink>
               </Magnetic>

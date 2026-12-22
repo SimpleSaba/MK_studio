@@ -54,7 +54,7 @@ export function NextProject({ project, href, label, viewLabel, meta }: Props) {
             </span>
           </Magnetic>
         </TLink>
-        <span className="label pb-1 text-parchment/70">{meta}</span>
+        <span className="label pb-1 text-parchment/85">{meta}</span>
       </div>
 
       {/* Mounted photo: thin brass mount around a rounded image */}

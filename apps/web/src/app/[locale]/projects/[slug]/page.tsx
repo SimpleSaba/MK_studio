@@ -8,6 +8,7 @@ import { Gallery } from '@/components/project/Gallery'
 import { RoomCarousel } from '@/components/project/RoomCarousel'
 import { RichText } from '@/components/project/RichText'
 import { NextProject } from '@/components/project/NextProject'
+import { Cta } from '@/components/home/Cta'
 import { FadeUp } from '@/components/motion/Extras'
 
 type Props = { params: Promise<{ locale: string; slug: string }> }
@@ -106,6 +107,8 @@ export default async function ProjectPage({ params }: Props) {
       {project.plans.length > 0 && (
         <Gallery images={project.plans} label={dict.project.plans} viewLabel={dict.common.view} viewerLabels={viewerLabels} />
       )}
+
+      <Cta locale={locale} dict={dict} kicker={dict.home.ctaSimilar} projectType={project.projectType} />
 
       {next && next.slug !== project.slug && (
         <NextProject
