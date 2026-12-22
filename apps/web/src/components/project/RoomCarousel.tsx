@@ -139,14 +139,14 @@ export function RoomCarousel({ number, title, carousel, more, labels }: Props) {
     <section ref={root} className="py-16 md:py-24">
       {/* Title row */}
       <div className="px-5 md:px-10">
-        <div className="flex items-end justify-between gap-6 pb-6">
+        <div className="flex items-end justify-between gap-6 pb-6 in-[:lang(ka)]:max-md:flex-wrap in-[:lang(ka)]:max-md:gap-y-2">
           <div className="flex items-start gap-4 md:gap-8">
             <span className="label mt-2 shrink-0 text-brass md:mt-4">({pad(number)})</span>
-            <SplitReveal as="h3" className="font-display text-5xl italic leading-[1.05] text-cream md:text-7xl">
+            <SplitReveal as="h3" className="font-display text-5xl in-[:lang(ka)]:max-md:text-[11vw] italic leading-[1.05] text-cream md:text-7xl">
               {title}
             </SplitReveal>
           </div>
-          <span className="label shrink-0 pb-2 text-parchment/60">
+          <span className="label shrink-0 pb-2 text-parchment/80">
             {pad(all.length)} {labels.photos}
           </span>
         </div>
@@ -239,7 +239,7 @@ export function RoomCarousel({ number, title, carousel, more, labels }: Props) {
             →
           </button>
         </div>
-        <span className="label tabular-nums text-parchment/70">
+        <span className="label tabular-nums text-parchment/85">
           <span className="text-cream">{pad(Math.min(current + 1, carousel.length))}</span> / {pad(carousel.length)}
         </span>
         <span className="relative h-px flex-1 bg-umber">

@@ -1,5 +1,15 @@
 @import 'tailwindcss';
 
+/* Noto Sans Georgian 400 with capital (Mtavruli) shapes on the normal Georgian letters.
+   Needed because Chromium's text-transform: uppercase leaves Georgian unchanged. */
+@font-face {
+  font-family: 'MK Georgian Caps';
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/mk-georgian-caps-400.woff2') format('woff2');
+  unicode-range: U+10D0-10FF, U+1C90-1CBF;
+}
+
 /* ---------- Design tokens: retro luxury ---------- */
 @theme {
   --color-ink: #0e0b09;
@@ -14,7 +24,7 @@
 
   --font-display: 'Bodoni Moda Variable', 'Noto Serif Georgian Variable', 'Didot', serif;
   --font-sans: 'Instrument Sans Variable', 'Noto Sans Georgian Variable', system-ui, sans-serif;
-  --font-mono: 'DM Mono', 'Noto Sans Georgian Variable', ui-monospace, monospace;
+  --font-mono: 'DM Mono', 'MK Georgian Caps', 'Noto Sans Georgian Variable', ui-monospace, monospace;
 
   --ease-expo: cubic-bezier(0.19, 1, 0.22, 1);
   --ease-film: cubic-bezier(0.76, 0, 0.24, 1);
@@ -51,6 +61,11 @@
     color: inherit;
     text-decoration: none;
   }
+  /* One visible keyboard focus style for every link and button */
+  :focus-visible {
+    outline: 2px solid var(--color-brass-light);
+    outline-offset: 4px;
+  }
 }
 
 /* Lenis smooth scroll */
@@ -73,9 +88,13 @@ html.lenis body {
 /* Small uppercase label used for specs, like the EXIF lines of a film photo */
 @utility label {
   font-family: var(--font-mono);
-  font-size: var(--label-size, 0.72rem);
-  letter-spacing: 0.14em;
+  font-size: var(--label-size, 0.8125rem);
+  letter-spacing: 0.1em;
   text-transform: uppercase;
+  /* Georgian capitals are wide: loose tracking makes them slow to read */
+  &:where(:lang(ka)) {
+    letter-spacing: 0.05em;
+  }
 }
 
 /* Hairline rule with brass tone */
@@ -98,8 +117,8 @@ html.lenis body {
   pointer-events: none;
   position: fixed;
   inset: 0;
-  z-index: 59;
-  background: radial-gradient(ellipse at center, transparent 55%, rgb(0 0 0 / 0.45) 100%);
+  z-index: 39; /* under the menu and header, so it never dims their text */
+  background: radial-gradient(ellipse at center, transparent 62%, rgb(0 0 0 / 0.3) 100%);
 }
 @keyframes grain {
   0% { transform: translate(0, 0); }
@@ -111,6 +130,13 @@ html.lenis body {
 }
 
 @layer components {
+  /* Light Georgian matches Bodoni's thin strokes (Bodoni starts at 400, so Latin does not change).
+     Noto Serif Georgian has no italic: keep it upright instead of a browser-slanted fake. */
+  :lang(ka) .font-display {
+    font-weight: 300;
+    font-synthesis-style: none;
+  }
+
   /* SplitText line masks: extra room so ascenders/descenders (and Georgian letters) are not cut */
   .sl-mask {
     padding: 0.12em 0 0.18em;
@@ -122,11 +148,42 @@ html.lenis body {
     overflow: hidden;
     position: relative;
   }
+
+  /* Range slider styled like a scale ruler (contact page) */
+  .range {
+    appearance: none;
+    display: block;
+    width: 100%;
+    height: 44px;
+    background:
+      linear-gradient(var(--color-brass), var(--color-brass)) center / 100% 1px no-repeat,
+      repeating-linear-gradient(90deg, color-mix(in oklab, var(--color-brass) 55%, transparent) 0 1px, transparent 1px 5%) center / 100% 13px no-repeat;
+    cursor: grab;
+  }
+  .range::-webkit-slider-thumb {
+    appearance: none;
+    width: 16px;
+    height: 36px;
+    background: var(--color-cream);
+    border: 0;
+  }
+  .range::-moz-range-thumb {
+    width: 16px;
+    height: 36px;
+    background: var(--color-cream);
+    border: 0;
+    border-radius: 0;
+  }
+  .range:focus-visible {
+    outline: 2px solid var(--color-brass);
+    outline-offset: 4px;
+  }
 }
 
-/* Georgian (Mkhedruli) has tall ascenders and descenders: give display type more line height */
+/* Georgian (Mkhedruli) has tall ascenders and descenders: never go below 1.16, but keep looser leading-* classes.
+   Unlayered on purpose, so it beats tight leading-* utilities. */
 :lang(ka) .font-display {
-  line-height: 1.12;
+  line-height: max(1.16, var(--tw-leading, 1.16));
 }
 
 /* Hide the native cursor only when our custom cursor is running (fine pointers) */

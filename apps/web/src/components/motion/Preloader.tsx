@@ -55,7 +55,7 @@ export function Preloader({ label }: { label: string }) {
           <path d="M76 8v64M112 8L76 44l36 28" stroke="currentColor" strokeWidth="1.5" strokeDasharray="200" strokeDashoffset="200" fill="transparent" />
         </svg>
         <div className="flex w-56 items-center gap-4">
-          <span className="label text-parchment/70">{label}</span>
+          <span className="label text-parchment/85">{label}</span>
           <span className="h-px flex-1 bg-umber">
             <span data-bar className="block h-px origin-left scale-x-0 bg-brass" />
           </span>

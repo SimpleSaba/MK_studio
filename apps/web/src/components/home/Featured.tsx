@@ -4,6 +4,7 @@ import { useRef } from 'react'
 import type { Dictionary } from '@/i18n/dictionaries'
 import type { Project } from '@/lib/types'
 import { gsap, useGSAP } from '../motion/gsap'
+import { useLenis } from '../motion/SmoothScroll'
 import { TLink } from '../motion/Transition'
 
 type Props = { projects: Project[]; locale: string; dict: Dictionary }
@@ -12,6 +13,7 @@ type Props = { projects: Project[]; locale: string; dict: Dictionary }
 export function Featured({ projects, locale, dict }: Props) {
   const root = useRef<HTMLElement>(null)
   const track = useRef<HTMLDivElement>(null)
+  const lenis = useLenis()
 
   useGSAP(
     () => {
@@ -38,28 +40,44 @@ export function Featured({ projects, locale, dict }: Props) {
             scrollTrigger: { trigger: img.parentElement, containerAnimation: tween, start: 'left right', end: 'right left', scrub: true },
           })
         })
+        // Tab key: slide the focused card into view (the browser can't do it inside a pinned track)
+        const focus = (e: FocusEvent) => {
+          const card = e.target as HTMLElement
+          const st = tween.scrollTrigger
+          if (!st || !card.matches(':focus-visible')) return
+          root.current!.scrollLeft = 0
+          const box = card.getBoundingClientRect()
+          const left = box.left - track.current!.getBoundingClientRect().left
+          const x = gsap.utils.clamp(0, distance(), left - (window.innerWidth - box.width) / 2)
+          const y = st.start + x
+          if (lenis) lenis.scrollTo(y, { force: true })
+          else window.scrollTo(0, y)
+        }
+        const el = track.current!
+        el.addEventListener('focusin', focus)
         gsap.fromTo(q('[data-progress]'), { scaleX: 0 }, {
           scaleX: 1, ease: 'none',
           scrollTrigger: { trigger: root.current, start: 'top top', end: () => `+=${distance()}`, scrub: true },
         })
+        return () => el.removeEventListener('focusin', focus)
       })
     },
-    { scope: root },
+    { scope: root, dependencies: [lenis], revertOnUpdate: true },
   )
 
   return (
     <section ref={root} className="relative overflow-hidden bg-ink py-24 md:flex md:h-screen md:items-center md:py-0">
       <div className="absolute left-5 top-8 flex items-center gap-4 md:left-10 md:top-10">
         <span className="label text-brass">{dict.home.selected}</span>
-        <span className="label text-parchment/50">({String(projects.length).padStart(2, '0')})</span>
+        <span className="label text-parchment/80">({String(projects.length).padStart(2, '0')})</span>
       </div>
 
       <div ref={track} className="mt-12 flex flex-col gap-16 px-5 md:mt-0 md:w-max md:flex-row md:items-center md:gap-[6vw] md:px-[10vw]">
         {projects.map((p, i) => (
-          <TLink key={p.slug} href={`/${locale}/projects/${p.slug}`} className="group block md:w-[46vw]" data-cursor={dict.common.view}>
+          <TLink key={p.slug} href={`/${locale}/projects/${p.slug}`} className="group block md:w-[min(46vw,74svh)]" data-cursor={dict.common.view}>
             <div className="mb-4 flex items-baseline justify-between">
               <span className="font-display text-5xl italic text-brass md:text-6xl">/{String(i + 1).padStart(2, '0')}</span>
-              <span className="label text-parchment/60">{p.location} — {p.year}</span>
+              <span className="label text-parchment/80">{p.location} — {p.year}</span>
             </div>
             <div data-transition-image className={`relative overflow-hidden ${i % 2 ? 'aspect-[4/5] md:aspect-[4/3]' : 'aspect-[4/5] md:aspect-[16/10]'}`}>
               <Image

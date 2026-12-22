@@ -56,9 +56,15 @@ export default async function LocaleLayout({ children, params }: { children: Rea
       <body>
         <SmoothScroll>
           <TransitionProvider>
+            <a
+              href="#main"
+              className="label fixed left-4 top-4 z-[75] -translate-y-24 bg-cream px-5 py-3 text-ink focus:translate-y-0"
+            >
+              {dict.nav.skip}
+            </a>
             <Preloader label={dict.common.loading} />
-            <Header locale={locale} dict={dict} />
-            <main>{children}</main>
+            <Header locale={locale} dict={dict} phone={settings.phone} email={settings.email} />
+            <main id="main" tabIndex={-1} className="outline-none">{children}</main>
             <Footer locale={locale} dict={dict} settings={settings} />
             <Cursor />
           </TransitionProvider>

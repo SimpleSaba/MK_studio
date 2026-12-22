@@ -46,20 +46,20 @@ export function ProjectIndex({ projects, locale, dict }: { projects: Project[]; 
     <section ref={root} className="relative bg-cream px-5 py-28 text-ink md:px-10" onPointerLeave={() => setActive(null)}>
       <div className="mb-14 flex items-end justify-between">
         <h2 className="font-display text-6xl italic md:text-8xl">{dict.home.index}</h2>
-        <span className="label text-umber/70">{String(projects.length).padStart(2, '0')} {dict.projects.count}</span>
+        <span className="label text-umber/85">{String(projects.length).padStart(2, '0')} {dict.projects.count}</span>
       </div>
 
       <ul className="border-t border-ink/25">
         {projects.map((p, i) => (
           <li key={p.slug} className="border-b border-ink/25" onPointerEnter={() => setActive(i)}>
             <TLink href={`/${locale}/projects/${p.slug}`} className="group grid grid-cols-12 items-baseline gap-4 py-6 md:py-8" data-cursor={dict.common.view}>
-              <span className="label col-span-2 text-umber/60 md:col-span-1">{String(i + 1).padStart(2, '0')}</span>
+              <span className="label col-span-2 text-umber/80 md:col-span-1">{String(i + 1).padStart(2, '0')}</span>
               <span className="col-span-10 font-display text-3xl leading-none transition-[transform,color] duration-700 ease-[var(--ease-expo)] group-hover:translate-x-4 group-hover:italic group-hover:text-oxblood md:col-span-6 md:text-6xl">
                 {p.title}
               </span>
-              <span className="label col-span-6 col-start-3 text-umber/70 md:col-span-2 md:col-start-auto">{dict.types[p.projectType]}</span>
-              <span className="label col-span-2 text-umber/70 md:col-span-2">{p.location}</span>
-              <span className="label col-span-2 text-right text-umber/70 md:col-span-1">{p.year}</span>
+              <span className="label col-span-6 col-start-3 text-umber/85 md:col-span-2 md:col-start-auto">{dict.types[p.projectType]}</span>
+              <span className="label col-span-2 text-umber/85 md:col-span-2">{p.location}</span>
+              <span className="label col-span-2 text-right text-umber/85 md:col-span-1">{p.year}</span>
             </TLink>
           </li>
         ))}

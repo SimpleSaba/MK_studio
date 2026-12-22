@@ -83,11 +83,7 @@ export type SiteSettings = {
   siteName: string
   phone: string
   email: string
-  address: string
   hours: string
-  mapUrl?: string | null
-  latitude?: number | null
-  longitude?: number | null
   social: SocialLink[]
   seoTitle: string
   seoDescription: string

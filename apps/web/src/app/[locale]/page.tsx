@@ -19,15 +19,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'ProfessionalService',
+    '@type': 'Organization',
     name: settings.siteName,
     url: `${siteUrl}/${locale}`,
     telephone: settings.phone,
     email: settings.email,
-    address: { '@type': 'PostalAddress', streetAddress: settings.address, addressLocality: 'Tbilisi', addressCountry: 'GE' },
-    ...(settings.latitude && settings.longitude
-      ? { geo: { '@type': 'GeoCoordinates', latitude: settings.latitude, longitude: settings.longitude } }
-      : {}),
+    // No street address or map position: the studio has no office to visit
+    address: { '@type': 'PostalAddress', addressLocality: 'Tbilisi', addressCountry: 'GE' },
     sameAs: settings.social.map((s) => s.url),
   }
 
@@ -35,7 +33,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <Hero title={home.heroTitle} subtitle={home.heroSubtitle} image={home.heroImage} scrollLabel={dict.common.scroll} locale={locale} />
+      <Hero title={home.heroTitle} subtitle={home.heroSubtitle} image={home.heroImage} scrollLabel={dict.common.scroll} projectsLabel={dict.common.seeAll} locale={locale} />
 
       {/* Statement */}
       {/* Text and image share one row on desktop, so there is no empty block under the text */}
@@ -57,7 +55,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <section className="px-5 py-32 md:px-10">
         <div className="mb-16 flex items-start gap-4 md:gap-8">
           <span className="label mt-2 shrink-0 text-brass md:mt-4">(02)</span>
-          <SplitReveal as="h2" className="font-display text-6xl italic text-cream md:text-8xl">
+          <SplitReveal as="h2" className="font-display text-6xl in-[:lang(ka)]:max-md:text-[13vw] italic text-cream md:text-8xl">
             {dict.home.services}
           </SplitReveal>
         </div>
