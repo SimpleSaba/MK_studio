@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react'
 import { gsap } from './gsap'
 
 /**
- * Custom cursor: a brass dot plus a ring that grows into a labelled disc
+ * Custom cursor: a sand dot plus a ring that grows into a labelled disc
  * over elements with data-cursor="View" (or any label). Fine pointers only.
  */
 export function Cursor() {
@@ -24,6 +24,7 @@ export function Cursor() {
     const rx = gsap.quickTo(ring.current, 'x', { duration: 0.08, ease: 'power3' })
     const ry = gsap.quickTo(ring.current, 'y', { duration: 0.08, ease: 'power3' })
     let label = ''
+    let light = false
     let shown = false
 
     const move = (e: PointerEvent) => {
@@ -34,21 +35,24 @@ export function Cursor() {
         gsap.to([dot.current, ring.current], { opacity: 1, duration: 0.3 })
       }
       dx(e.clientX); dy(e.clientY); rx(e.clientX); ry(e.clientY)
+      // Dark cursor on the light sections, but not on a dark button inside them
+      const onLight = !!(e.target as HTMLElement | null)?.closest('.plaster, .bg-umber')?.matches('.plaster')
       const target = (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-cursor], a, button')
       const next = target?.dataset.cursor ?? (target ? '·' : '')
-      if (next === label) return
+      if (next === label && onLight === light) return
+      light = onLight
       label = next
       const big = label && label !== '·'
       if (text.current) text.current.textContent = big ? label : ''
       gsap.to(ring.current, {
         width: big ? 104 : label ? 54 : 34,
         height: big ? 104 : label ? 54 : 34,
-        backgroundColor: big ? 'rgba(184,148,90,0.92)' : 'rgba(184,148,90,0)',
-        borderColor: big ? 'rgba(184,148,90,0)' : 'rgba(239,230,212,0.5)',
+        backgroundColor: big ? 'rgba(191,166,143,0.94)' : 'rgba(191,166,143,0)',
+        borderColor: big ? 'rgba(191,166,143,0)' : light ? 'rgba(24,18,16,0.6)' : 'rgba(238,231,222,0.5)',
         duration: 0.5,
         ease: 'expo.out',
       })
-      gsap.to(dot.current, { scale: big ? 0 : 1, duration: 0.3 })
+      gsap.to(dot.current, { scale: big ? 0 : 1, backgroundColor: light ? '#181210' : '#bfa68f', duration: 0.3 })
     }
     const leave = () => gsap.to([dot.current, ring.current], { opacity: 0, duration: 0.3 })
     const enter = () => shown && gsap.to([dot.current, ring.current], { opacity: 1, duration: 0.3 })
@@ -73,7 +77,7 @@ export function Cursor() {
   // Reset the label after navigation
   useEffect(() => {
     if (text.current) text.current.textContent = ''
-    gsap.set(ring.current, { width: 34, height: 34, backgroundColor: 'rgba(184,148,90,0)', borderColor: 'rgba(239,230,212,0.5)' })
+    gsap.set(ring.current, { width: 34, height: 34, backgroundColor: 'rgba(191,166,143,0)', borderColor: 'rgba(238,231,222,0.5)' })
     gsap.set(dot.current, { scale: 1 })
   }, [pathname])
 

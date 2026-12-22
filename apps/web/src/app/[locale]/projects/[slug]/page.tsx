@@ -75,9 +75,9 @@ export default async function ProjectPage({ params }: Props) {
         {/* Spec sheet, set like the EXIF block of a film photo */}
         <FadeUp className="md:col-span-4">
           {specs.map((s) => (
-            <div key={s.label} className="flex items-baseline justify-between gap-6 border-b border-umber py-4">
+            <div key={s.label} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-umber py-4">
               <span className="label text-brass">{s.label}</span>
-              <span className="text-right font-display text-xl text-cream">{s.value}</span>
+              <span className="ml-auto min-w-0 text-right font-display text-xl text-cream">{s.value}</span>
             </div>
           ))}
         </FadeUp>

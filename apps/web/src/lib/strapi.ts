@@ -1,7 +1,8 @@
 import 'server-only'
 import type { Locale } from '@/i18n/config'
 import { mockAbout, mockHomepage, mockProjects, mockSettings } from './mock-data'
-import type { About, Block, Homepage, Media, Project, ProjectType, Room, RoomType, ServiceKey, SiteSettings } from './types'
+import { mockPeople } from './mock-people'
+import type { About, Achievement, Block, Homepage, Media, Person, Project, ProjectType, Room, RoomType, ServiceKey, SiteSettings } from './types'
 
 const STRAPI_URL = process.env.STRAPI_URL?.replace(/\/$/, '')
 const TOKEN = process.env.STRAPI_API_TOKEN
@@ -12,6 +13,7 @@ export const tags = {
   project: (slug: string) => `project:${slug}`,
   homepage: 'homepage',
   about: 'about',
+  people: 'people',
   settings: 'site-setting',
 }
 
@@ -153,15 +155,16 @@ export async function getProject(locale: Locale, slug: string): Promise<Project 
 export async function getHomepage(locale: Locale): Promise<Homepage> {
   const fallback = mockHomepage(locale)
   const r = await strapi<{
-    heroTitle?: string; heroSubtitle?: string; heroImage?: RawMedia; statement?: string
+    heroTitle?: string; heroSubtitle?: string; heroImage?: RawMedia; statement?: string; roomImage?: RawMedia
     services?: { title: string; text: string }[]
-  }>('homepage', { locale, 'populate[heroImage]': 'true', 'populate[services]': 'true' }, [tags.homepage])
+  }>('homepage', { locale, 'populate[heroImage]': 'true', 'populate[roomImage]': 'true', 'populate[services]': 'true' }, [tags.homepage])
   if (!r) return fallback
   return {
     heroTitle: r.heroTitle || fallback.heroTitle,
     heroSubtitle: r.heroSubtitle || fallback.heroSubtitle,
     heroImage: media(r.heroImage, r.heroTitle) ?? fallback.heroImage,
     statement: r.statement || fallback.statement,
+    roomImage: media(r.roomImage),
     services: r.services?.length ? r.services : fallback.services,
   }
 }
@@ -171,10 +174,9 @@ export async function getAbout(locale: Locale): Promise<About> {
   const r = await strapi<{
     title?: string; lead?: string; story?: Block[]; image?: RawMedia
     approach?: { title: string; text: string }[]
-    team?: { name: string; role: string; photo?: RawMedia }[]
   }>(
     'about',
-    { locale, 'populate[image]': 'true', 'populate[approach]': 'true', 'populate[team][populate]': 'photo' },
+    { locale, 'populate[image]': 'true', 'populate[approach]': 'true' },
     [tags.about],
   )
   if (!r) return fallback
@@ -184,8 +186,46 @@ export async function getAbout(locale: Locale): Promise<About> {
     story: r.story?.length ? r.story : fallback.story,
     image: media(r.image) ?? fallback.image,
     approach: r.approach?.length ? r.approach : fallback.approach,
-    team: r.team?.length ? r.team.map((t) => ({ name: t.name, role: t.role, photo: media(t.photo, t.name) })) : fallback.team,
   }
+}
+
+type RawPerson = Pick<Person, 'slug' | 'name'> &
+  Partial<{ [K in 'role' | 'focus' | 'education' | 'languages' | 'quote' | 'joinedYear' | 'sortOrder' | 'bio']: Person[K] | null }> & {
+    photo?: RawMedia
+    achievements?: (Pick<Achievement, 'type' | 'year' | 'title'> & { organisation?: string | null; url?: string | null })[] | null
+  }
+
+function mapPerson(r: RawPerson): Person {
+  return {
+    slug: r.slug,
+    name: r.name,
+    role: r.role ?? '',
+    photo: media(r.photo, r.name),
+    joinedYear: r.joinedYear ?? null,
+    focus: r.focus ?? '',
+    education: r.education ?? '',
+    languages: r.languages ?? '',
+    quote: r.quote ?? '',
+    bio: r.bio ?? [],
+    achievements: (r.achievements ?? [])
+      .map((a) => ({ type: a.type, year: a.year, title: a.title, organisation: a.organisation ?? '', url: a.url || null }))
+      .sort((a, b) => b.year - a.year),
+    sortOrder: r.sortOrder ?? 999,
+  }
+}
+
+export async function getPeople(locale: Locale): Promise<Person[]> {
+  const data = await strapi<RawPerson[]>(
+    'people',
+    { locale, sort: 'sortOrder:asc,name:asc', 'pagination[pageSize]': '100', 'populate[photo]': 'true', 'populate[achievements]': 'true' },
+    [tags.people],
+  )
+  return data ? data.map(mapPerson) : mockPeople(locale)
+}
+
+/** The team is small, so one person is read from the (cached) full list. */
+export async function getPerson(locale: Locale, slug: string): Promise<Person | null> {
+  return (await getPeople(locale)).find((p) => p.slug === slug) ?? null
 }
 
 export async function getSettings(locale: Locale): Promise<SiteSettings> {

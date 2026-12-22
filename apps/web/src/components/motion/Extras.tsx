@@ -65,7 +65,7 @@ export function Marquee({ items, className }: { items: string[]; className?: str
       {items.map((item, i) => (
         <span key={i} className="flex items-center">
           <span className="px-8 font-display text-[12vw] leading-none italic md:text-[7.5vw]">{item}</span>
-          <span className="text-[3vw] text-brass">✦</span>
+          <span className="text-[3vw]">✦</span>
         </span>
       ))}
     </div>

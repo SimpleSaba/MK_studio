@@ -7,6 +7,7 @@ I'm building it like a real client project. Full MVP plan: https://claude.ai/art
 
 - **MVP (now):** public portfolio site only. The team adds projects, images and texts themselves in Strapi.
 - **Phase 2 (later, not now):** internal admin / task management panel for employees, with invite-only login and Admin/Employee roles. Planned inside the same Next.js app under `/admin`. It gets no decorative animation; it should stay calm and fast.
+- The studio is two people, both founders and architect-designers. There are no other employees, so do not write about a "team" or "staff" on the public site.
 - All content is placeholder for now (company name "MK Studio", invented texts, generated images). Real content comes later through Strapi.
 
 ## Stack and structure
@@ -21,14 +22,15 @@ apps/cms   Strapi 5, i18n (ka + en), Postgres in prod / SQLite locally, Cloudina
 - Data layer: `apps/web/src/lib/strapi.ts`. If `STRAPI_URL` is not set, the site uses demo content from `src/lib/mock-data.ts`.
 - Fetches are cached with tags. Strapi webhook → `POST /api/revalidate` (header `x-revalidate-secret`) → `revalidateTag(tag, 'max')`.
 - Next 16 notes: `params` is a Promise; `next/image` uses `preload` (not `priority`); local-IP images need `images.dangerouslyAllowLocalIP` (dev only). Docs ship in `node_modules/next/dist/docs`.
-- Strapi content types: Project (collection), Homepage, About, Site settings (single types), with components in `src/components`. Slug, type, year, area, images, featured and sortOrder are shared across locales; texts are localized.
+- Strapi content types: Project and Person (collections), Homepage, About, Site settings (single types), with components in `src/components`. Slug, type, year, area, images, featured and sortOrder are shared across locales; texts are localized.
 - `SEED_DEMO=true` in `apps/cms/.env` imports demo content on first start (see `apps/cms/src/index.ts`).
 
 ## Design direction: retro luxury
 
-- Colors (`globals.css` @theme): ink `#0e0b09`, espresso, cream `#efe6d4`, parchment, brass `#b8945a`, oxblood `#6e1f1c`, sage.
+- Colors (`globals.css` @theme) come from the studio's logo and business cards: umber `#3e322c` (card brown) and plaster `#beb3a7`. Page background is the much deeper ink `#181210`; do not use the mid-brown as the page background (tried and rejected: muddy). `brass` is now a soft sand, `oxblood` a leather brown; no gold or red.
+- `.plaster` (light, textured) and `.plaster-dark` are the two card sides. Pages alternate dark and plaster sections and end with the plaster CTA + dark plaster footer. The homepage stays light after the hero (the owner's rule: do not "switch the lights off", and no dark band between light sections). One exception, their own idea: `Services` is an evening room, `.plaster-night` with yellow street light (`Sunlight tone="night"`); dark works there because the light is the subject. The owner loves the window light on the wall: `Sunlight` carries it through the plaster sections, `held` for long ones. Plain pale walls and simple cards were rejected as too simple. Projects hang as framed pictures from a rail (`Featured`), `Room` is the one section that is not plaster (an arched window opens into a full-screen photo; keep it that way, because plaster everywhere felt "raw" and the same; photo from the Homepage field `roomImage`, else `public/images/room.jpg`, an AI-made mood image with the real logo placed in it; not a studio project), and services are drawn on a sheet (`home/Services`, sketches in `services/ServiceDrawing`, chosen by the service title). The logo is `components/Logo.tsx`.
 - Fonts via @fontsource (no Google Fonts requests): Bodoni Moda (display, with automatic fallback to Noto Serif Georgian for Georgian letters), Instrument Sans + Noto Sans Georgian (body), DM Mono (labels).
-- Film grain + vignette, thin brass Art Deco lines, spec labels styled like EXIF photo metadata.
+- Film grain + vignette, thin sand Art Deco lines, spec labels styled like EXIF photo metadata.
 - Georgian letters are tall: give display text enough line height (see the `:lang(ka) .font-display` rule) and keep the SplitText mask padding (`.sl-mask`).
 
 ## Animation rules

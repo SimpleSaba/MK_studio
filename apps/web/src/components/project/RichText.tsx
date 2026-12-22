@@ -19,9 +19,9 @@ function Inline({ nodes }: { nodes: InlineNode[] }) {
   )
 }
 
-/** Renders Strapi "Blocks" rich text. The first paragraph is set larger as a lead. */
-export function RichText({ blocks, className = '' }: { blocks: Block[]; className?: string }) {
-  let firstParagraph = true
+/** Renders Strapi "Blocks" rich text. The first paragraph is set larger as a lead, unless `lead` is false. */
+export function RichText({ blocks, className = '', lead: hasLead = true }: { blocks: Block[]; className?: string; lead?: boolean }) {
+  let firstParagraph = hasLead
   return (
     <div className={`space-y-6 text-lg leading-relaxed text-parchment/85 ${className}`}>
       {blocks.map((b, i) => {

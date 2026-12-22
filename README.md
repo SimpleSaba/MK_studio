@@ -33,7 +33,7 @@ npm run develop      # http://localhost:1337/admin
 ```
 
 1. Create your admin account in the browser the first time you open the admin panel.
-2. On the first start with `SEED_DEMO=true`, Strapi adds the `ka` and `en` locales and imports 8 demo projects, the homepage, about and settings in both languages, with images. Set `SEED_DEMO=false` afterwards.
+2. On the first start with `SEED_DEMO=true`, Strapi adds the `ka` and `en` locales and imports 8 demo projects, 4 demo team members, the homepage, about and settings in both languages, with images. Set `SEED_DEMO=false` afterwards.
 3. Create a read-only API token in **Settings → API Tokens → Create new API Token**, with type **Read-only** and duration **Unlimited**.
 
 ## 3. Connect the website to Strapi
@@ -57,7 +57,7 @@ In Strapi, go to **Settings → Webhooks → Create new webhook**:
 - Header: `x-revalidate-secret` = the same `REVALIDATE_SECRET`
 - Events: Entry create, update, delete, publish and unpublish
 
-When an editor publishes, the route refreshes only the cache tags that changed (`projects`, `project:<slug>`, `homepage`, `about`, `site-setting`). As a safety net, pages also refresh once a day.
+When an editor publishes, the route refreshes only the cache tags that changed (`projects`, `project:<slug>`, `homepage`, `about`, `people`, `site-setting`). As a safety net, pages also refresh once a day.
 
 ---
 
@@ -67,7 +67,8 @@ When an editor publishes, the route refreshes only the cache tags that changed (
 | --- | --- | --- |
 | Project | Collection | `title`, `location`, `shortDescription`, `description` and `seo` are translated. `slug`, type, year, area, services, images, `featured` and `sortOrder` are shared by both languages. |
 | Homepage | Single | Hero title, subtitle and image, the statement, and services (title + text) |
-| About | Single | Title, lead, story (rich text), image, approach steps, team members |
+| About | Single | Title, lead, story (rich text), image, approach steps |
+| Person | Collection | A team member with a page at `/people/<slug>`. Name, role, quote, bio, focus, education, languages and achievements are translated. `slug`, photo, joined year and `sortOrder` are shared. Empty fields are hidden on the site. |
 | Site settings | Single | Phone, email, address, hours, map coordinates, social links, default SEO |
 
 Editors should use the built-in **Editor** role (Settings → Administration panel → Users → Invite new user), not Super Admin.

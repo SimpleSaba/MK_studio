@@ -62,10 +62,38 @@ export type Homepage = {
   heroSubtitle: string
   heroImage: Media
   statement: string
+  /** Full-screen photo in the middle of the homepage. Empty: /images/room.jpg is used. */
+  roomImage?: Media | null
   services: Service[]
 }
 
-export type TeamMember = { name: string; role: string; photo?: Media | null }
+export type AchievementType = 'award' | 'publication' | 'certificate' | 'talk'
+
+export type Achievement = {
+  type: AchievementType
+  year: number
+  title: string
+  organisation: string
+  /** Link to the source, so clients can check it */
+  url: string | null
+}
+
+export type Person = {
+  slug: string
+  name: string
+  role: string
+  photo: Media | null
+  joinedYear: number | null
+  focus: string
+  education: string
+  languages: string
+  quote: string
+  bio: Block[]
+  /** Newest first */
+  achievements: Achievement[]
+  sortOrder: number
+}
+
 export type Step = { title: string; text: string }
 
 export type About = {
@@ -74,7 +102,6 @@ export type About = {
   story: Block[]
   image: Media
   approach: Step[]
-  team: TeamMember[]
 }
 
 export type SocialLink = { label: string; url: string }

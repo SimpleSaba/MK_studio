@@ -220,19 +220,6 @@ export function mockAbout(locale: Locale): About {
           { title: 'დეტალი', text: 'ყოველი შეერთება, სახელური და ნათურა იხაზება, სანამ აშენდება.' },
           { title: 'მშენებლობა', text: 'ობიექტზე ვრჩებით, სანამ ბოლო ნათურა არ აინთება.' },
         ],
-    team: en
-      ? [
-          { name: 'Mariam K.', role: 'Founder, architect' },
-          { name: 'Nino B.', role: 'Interior designer' },
-          { name: 'Giorgi T.', role: 'Architect' },
-          { name: 'Ana L.', role: 'Project manager' },
-        ]
-      : [
-          { name: 'მარიამ კ.', role: 'დამფუძნებელი, არქიტექტორი' },
-          { name: 'ნინო ბ.', role: 'ინტერიერის დიზაინერი' },
-          { name: 'გიორგი თ.', role: 'არქიტექტორი' },
-          { name: 'ანა ლ.', role: 'პროექტის მენეჯერი' },
-        ],
   }
 }
 

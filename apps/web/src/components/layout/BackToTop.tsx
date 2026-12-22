@@ -8,10 +8,10 @@ export function BackToTop({ label }: { label: string }) {
     <Magnetic>
       <button
         onClick={() => (lenis ? lenis.scrollTo(0, { duration: 2.2 }) : window.scrollTo({ top: 0, behavior: 'smooth' }))}
-        className="flex h-28 w-28 p-3 items-center justify-center rounded-full border border-brass/60 text-center label text-cream transition-colors hover:bg-brass hover:text-ink"
+        className="group label inline-flex min-h-11 items-center gap-3 text-cream transition-colors hover:text-brass-light"
       >
-        ↑<br />
         {label}
+        <span aria-hidden="true" className="grid size-9 place-items-center rounded-full border border-brass/60 transition-colors group-hover:bg-brass group-hover:text-ink">↑</span>
       </button>
     </Magnetic>
   )
