@@ -129,7 +129,7 @@ export function ProjectGrid({ projects, locale, dict }: { projects: Project[]; l
       {/* Stays on screen while scrolling; one swipeable row on phones */}
       <div
         ref={bar}
-        className="pointer-events-none sticky top-[12px] z-30 -mx-5 mb-8 flex gap-2 overflow-x-auto bg-ink px-5 py-2 shadow-[0_-12px_0_var(--color-ink),0_10px_18px_var(--color-ink)] [scrollbar-width:none] md:-mx-10 md:mb-10 md:flex-wrap md:gap-3 md:px-10"
+        className="pointer-events-none sticky top-[12px] z-30 -mx-5 mb-8 flex gap-2 overflow-x-auto px-5 py-2 [scrollbar-width:none] md:mx-0 md:mb-10 md:flex-wrap md:gap-3 md:px-0"
         role="group"
         aria-label={dict.projects.filter}
       >
