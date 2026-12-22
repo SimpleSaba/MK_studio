@@ -139,7 +139,7 @@ export function RoomCarousel({ number, title, carousel, more, labels }: Props) {
     <section ref={root} className="py-16 md:py-24">
       {/* Title row */}
       <div className="px-5 md:px-10">
-        <div className="flex items-end justify-between gap-6 pb-6 in-[:lang(ka)]:max-md:flex-wrap in-[:lang(ka)]:max-md:gap-y-2">
+        <div className="flex items-end justify-between gap-6 pb-6 max-md:flex-col max-md:items-start max-md:gap-2">
           <div className="flex items-start gap-4 md:gap-8">
             <span className="label mt-2 shrink-0 text-brass md:mt-4">({pad(number)})</span>
             <SplitReveal as="h3" className="font-display text-5xl in-[:lang(ka)]:max-md:text-[11vw] italic leading-[1.05] text-cream md:text-7xl">

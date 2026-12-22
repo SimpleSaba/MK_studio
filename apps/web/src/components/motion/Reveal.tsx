@@ -72,8 +72,8 @@ export function ScrubText({ children, className }: { children: string; className
         const split = SplitText.create(ref.current!, { type: 'words' })
         gsap.fromTo(
           split.words,
-          { opacity: 0.14 },
-          { opacity: 1, ease: 'none', stagger: 0.1, scrollTrigger: { trigger: ref.current, start: 'top 80%', end: 'bottom 45%', scrub: true } },
+          { opacity: 0.4 },
+          { opacity: 1, ease: 'none', stagger: 0.1, scrollTrigger: { trigger: ref.current, start: 'top 80%', end: 'bottom 65%', scrub: true } },
         )
         return () => split.revert()
       })

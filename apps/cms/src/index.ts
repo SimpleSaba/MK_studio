@@ -105,6 +105,40 @@ async function backfillDemoRooms(strapi: Core.Strapi) {
   if (filled) strapi.log.info(`[seed] Added demo rooms to ${filled} existing projects.`);
 }
 
+/** Demo team. Checked separately from projects, so databases seeded before people existed get them too. */
+async function seedPeople(strapi: Core.Strapi) {
+  if ((await strapi.documents('api::person.person').count({})) > 0) return;
+  const demo = JSON.parse(fs.readFileSync(path.join(SEED_DIR, 'demo.json'), 'utf8'));
+  // Only the fields of the content type: the demo file also has the website's empty photo and url values
+  const data = (person: any) => ({
+    name: person.name,
+    slug: person.slug,
+    role: person.role,
+    quote: person.quote,
+    bio: person.bio,
+    focus: person.focus,
+    joinedYear: person.joinedYear,
+    education: person.education,
+    languages: person.languages,
+    sortOrder: person.sortOrder,
+    achievements: person.achievements.map((a: any) => ({ type: a.type, year: a.year, title: a.title, organisation: a.organisation })),
+  });
+  for (let i = 0; i < demo.ka.people.length; i++) {
+    const doc = await strapi.documents('api::person.person').create({
+      locale: 'ka',
+      status: 'published',
+      data: data(demo.ka.people[i]) as any,
+    });
+    await strapi.documents('api::person.person').update({
+      documentId: doc.documentId,
+      locale: 'en',
+      status: 'published',
+      data: data(demo.en.people[i]) as any,
+    });
+  }
+  strapi.log.info(`[seed] Added ${demo.ka.people.length} demo people.`);
+}
+
 async function seedDemo(strapi: Core.Strapi) {
   const count = await strapi.documents('api::project.project').count({});
   if (count > 0) {
@@ -180,7 +214,6 @@ async function seedDemo(strapi: Core.Strapi) {
       story: d.about.story,
       image: await img(d.about.image),
       approach: d.about.approach,
-      team: d.about.team,
     });
     const s = d.settings;
     await save('api::site-setting.site-setting', locale, {
@@ -200,6 +233,7 @@ export default {
     if (process.env.SEED_DEMO === 'true') {
       try {
         await seedDemo(strapi);
+        await seedPeople(strapi);
       } catch (error) {
         strapi.log.error('[seed] Failed to import demo content');
         strapi.log.error(error);

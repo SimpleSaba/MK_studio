@@ -6,8 +6,11 @@ import { siteUrl } from '@/lib/site'
 import { Hero } from '@/components/home/Hero'
 import { Featured } from '@/components/home/Featured'
 import { Cta } from '@/components/home/Cta'
-import { FadeUp, Marquee } from '@/components/motion/Extras'
-import { RevealImage, ScrubText, SplitReveal } from '@/components/motion/Reveal'
+import { Divider } from '@/components/home/Divider'
+import { Room } from '@/components/home/Room'
+import { Services } from '@/components/home/Services'
+import { RevealImage, ScrubText } from '@/components/motion/Reveal'
+import { Sunlight } from '@/components/motion/Sunlight'
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
@@ -37,44 +40,30 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       {/* Statement */}
       {/* Text and image share one row on desktop, so there is no empty block under the text */}
-      <section className="relative grid gap-12 px-5 py-16 md:grid-cols-12 md:items-start md:gap-x-8 md:gap-y-0 md:px-10 md:pb-10 md:pt-20">
-        <div className="md:col-span-8">
-          <span className="label mb-8 block text-brass">(01) — Studio</span>
-          <ScrubText className="font-display text-4xl leading-[1.12] text-cream md:text-[3.6vw]">{home.statement}</ScrubText>
+      <section className="plaster relative grid overflow-hidden gap-12 px-5 py-20 md:grid-cols-12 md:items-start md:gap-x-8 md:gap-y-0 md:px-10 md:py-28">
+        <Sunlight />
+        <div className="relative md:col-span-8">
+          <span className="label mb-8 block text-umber">(01) — {dict.nav.about}</span>
+          <ScrubText className="font-display text-4xl leading-[1.12] text-umber md:text-[3.6vw]">{home.statement}</ScrubText>
         </div>
         {second && (
           <RevealImage media={second.cover} sizes="(min-width: 768px) 25vw, 80vw" className="aspect-[3/4] w-3/4 md:col-span-3 md:col-start-10 md:w-full" parallax={16} direction="left" />
         )}
       </section>
 
+      <Divider />
       {featured.length > 0 && <Featured projects={featured} locale={locale} dict={dict} />}
 
-      <Marquee items={projects.map((p) => p.title)} className="border-y border-umber bg-ink py-10 text-cream/90" />
+      {/* An AI-made mood image is used until the team uploads a room photo. Its right side has no MK letters to cut. */}
+      <Room image={home.roomImage ?? { url: '/images/room.jpg', width: 2560, height: 1440, alt: '' }} names={projects.map((p) => p.title)} focus={home.roomImage ? 'center' : 'right'} />
 
-      {/* Services */}
-      <section className="px-5 py-32 md:px-10">
-        <div className="mb-16 flex items-start gap-4 md:gap-8">
-          <span className="label mt-2 shrink-0 text-brass md:mt-4">(02)</span>
-          <SplitReveal as="h2" className="font-display text-6xl in-[:lang(ka)]:max-md:text-[13vw] italic text-cream md:text-8xl">
-            {dict.home.services}
-          </SplitReveal>
-        </div>
-        <FadeUp className="grid gap-px bg-umber md:grid-cols-4">
-          {home.services.map((s, i) => (
-            <article key={s.title} className="group relative overflow-hidden bg-ink p-8 md:min-h-[340px]">
-              <span className="absolute inset-0 origin-bottom scale-y-0 bg-espresso transition-transform duration-700 ease-[var(--ease-expo)] group-hover:scale-y-100" />
-              <div className="relative flex h-full flex-col justify-between gap-12">
-                <span className="font-display text-6xl italic text-brass">{['I', 'II', 'III', 'IV', 'V', 'VI'][i]}</span>
-                <div>
-                  <h3 className="mb-3 font-display text-3xl text-cream">{s.title}</h3>
-                  <p className="text-parchment/70">{s.text}</p>
-                </div>
-              </div>
-            </article>
-          ))}
-        </FadeUp>
-      </section>
+      {/* Evening: a dark room with yellow light from the street */}
+      <div className="plaster-night relative overflow-clip">
+        <Sunlight held="scroll" tone="night" className="left-[10%] md:left-[31%]" />
+        <Services title={dict.home.services} services={home.services} unit={dict.contact.form.metre} />
+      </div>
 
+      <Divider seal />
       <Cta locale={locale} dict={dict} />
     </>
   )

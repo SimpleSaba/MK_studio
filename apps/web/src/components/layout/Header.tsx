@@ -6,6 +6,7 @@ import type { Dictionary } from '@/i18n/dictionaries'
 import { gsap, useGSAP } from '../motion/gsap'
 import { useLenis } from '../motion/SmoothScroll'
 import { TLink } from '../motion/Transition'
+import { Logo } from '../Logo'
 import { Magnetic } from '../motion/Extras'
 
 function Clock({ label }: { label: string }) {
@@ -41,6 +42,8 @@ export function Header({ locale, dict, phone, email }: Props) {
     { href: `/${locale}/about`, label: dict.nav.about },
     { href: `/${locale}/contact`, label: dict.nav.contact },
   ]
+  // The founders' profiles are opened from the Studio page, so they belong to it in the menu
+  const isCurrent = (href: string) => pathname.startsWith(href) || (href.endsWith('/about') && pathname.startsWith(`/${locale}/people/`))
   const switchTo = (l: Locale) => pathname.replace(/^\/(ka|en)(?=\/|$)/, `/${l}`)
 
   // Hide the bar while scrolling down, show it when scrolling up.
@@ -127,23 +130,23 @@ export function Header({ locale, dict, phone, email }: Props) {
           aria-hidden="true"
           className={`absolute inset-0 border-b border-brass/25 bg-ink/95 transition-opacity duration-500 ${scrolled && !open ? 'opacity-100' : 'opacity-0'}`}
         />
-        <div className="relative flex items-center justify-between px-5 py-5 md:px-10">
-          <TLink href={`/${locale}`} onClick={() => closeIfHere(`/${locale}`)} className="whitespace-nowrap font-display text-[1.75rem] italic md:text-3xl tracking-tight text-cream" aria-label="MK Studio">
-            MK <span className="not-italic">Studio</span>
+        <div className="relative flex items-center justify-between px-5 py-5 md:px-10 min-[1400px]:grid min-[1400px]:grid-cols-[1fr_auto_1fr] min-[1400px]:gap-6">
+          <TLink href={`/${locale}`} onClick={() => closeIfHere(`/${locale}`)} className="-my-1.5 justify-self-start py-1.5 text-cream transition-colors duration-500 hover:text-brass-light" aria-label="MK Studio">
+            <Logo className="h-8 w-auto md:h-10" />
           </TLink>
-          <div className="hidden lg:block">
+          <div className="hidden min-[1400px]:block">
             <Clock label={dict.common.localTime} />
           </div>
-          <nav className="hidden items-center gap-8 md:flex">
+          <nav className="-my-0.5 hidden items-center gap-8 justify-self-end md:flex">
             {links.map((l) => (
               <Magnetic key={l.href}>
                 <TLink
                   href={l.href}
-                  aria-current={pathname.startsWith(l.href) ? 'page' : undefined}
-                  className={`label relative block ${
+                  aria-current={isCurrent(l.href) ? 'page' : undefined}
+                  className={`label relative inline-flex min-h-11 items-center ${
                     l.href.endsWith('/contact')
                       ? 'rounded-full border border-brass px-5 py-2 text-cream transition-colors hover:bg-brass hover:text-ink aria-[current]:bg-brass aria-[current]:text-ink'
-                      : 'py-2 text-cream transition-opacity after:absolute after:inset-x-0 after:bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-brass-light after:transition-transform after:duration-500 hover:after:scale-x-100 aria-[current]:after:scale-x-100'
+                      : 'py-2 text-cream transition-opacity after:absolute after:inset-x-0 after:bottom-1.5 after:h-px after:origin-left after:scale-x-0 after:bg-brass-light after:transition-transform after:duration-500 hover:after:scale-x-100 aria-[current]:after:scale-x-100'
                   }`}
                 >
                   {l.label}
@@ -165,11 +168,11 @@ export function Header({ locale, dict, phone, email }: Props) {
       </header>
 
       {/* Mobile menu */}
-      <div ref={menu} id="mobile-menu" className="invisible fixed inset-0 z-40 flex flex-col justify-between gap-10 overflow-y-auto bg-oxblood px-6 pb-10 pt-28 md:hidden">
+      <div ref={menu} id="mobile-menu" className="invisible fixed inset-0 z-40 flex flex-col justify-between gap-10 overflow-y-auto plaster-dark px-6 pb-10 pt-28 md:hidden">
         <nav className="flex flex-col gap-2">
           {links.map((l, i) => (
             <span key={l.href} className="-mb-2 overflow-hidden pb-2">
-              <TLink data-menu-link href={l.href} onClick={() => closeIfHere(l.href)} aria-current={pathname.startsWith(l.href) ? 'page' : undefined} className="flex items-baseline gap-4 font-display text-6xl in-[:lang(ka)]:max-md:text-[13vw] text-cream aria-[current]:italic aria-[current]:text-brass-light">
+              <TLink data-menu-link href={l.href} onClick={() => closeIfHere(l.href)} aria-current={isCurrent(l.href) ? 'page' : undefined} className="flex items-baseline gap-4 font-display text-6xl in-[:lang(ka)]:max-md:text-[13vw] text-cream aria-[current]:italic aria-[current]:text-brass-light">
                 <span className="label not-italic text-brass-light">0{i + 1}</span>
                 {l.label}
               </TLink>
@@ -181,9 +184,9 @@ export function Header({ locale, dict, phone, email }: Props) {
             <a href={`tel:${phone.replace(/\s/g, '')}`} className="inline-flex min-h-11 items-center">{phone}</a>
             <a href={`mailto:${email}`} className="inline-flex min-h-11 items-center">{email}</a>
           </div>
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-y-2">
             <Clock label={dict.common.localTime} />
-            <span className="-mr-3 flex">
+            <span className="-mr-3 flex max-[359px]:-ml-3">
               {locales.map((l) => (
                 <a key={l} href={switchTo(l)} hrefLang={l} onClick={(e) => keepQuery(e, l)} aria-current={l === locale ? 'true' : undefined} className={`label inline-flex min-h-11 items-center px-3 ${l === locale ? 'text-cream' : 'text-cream/70'}`}>
                   {localeLabels[l]}

@@ -169,9 +169,9 @@ export function DraftingDesk({ dict, types, children }: Props) {
   const clear = (f: Field) => errors[f] && setErrors((prev) => ({ ...prev, [f]: undefined }))
   const invalid = (f: Field) => ({ 'aria-invalid': !!errors[f], 'aria-describedby': errors[f] ? `${f}-error` : undefined })
   const problem = (f: Field) =>
-    errors[f] && <p id={`${f}-error`} className="mt-3 text-brass-light"><span aria-hidden="true">↑ </span>{errors[f]}</p>
+    errors[f] && <p id={`${f}-error`} className="mt-3 text-alert"><span aria-hidden="true">↑ </span>{errors[f]}</p>
 
-  const field = 'peer w-full border-b border-parchment/30 bg-transparent pb-3 pt-9 font-display text-2xl text-cream outline-none transition-colors focus:border-brass aria-[invalid=true]:border-brass-light'
+  const field = 'peer w-full border-b border-line bg-transparent pb-3 pt-9 font-display text-2xl text-cream outline-none transition-colors focus:border-brass aria-[invalid=true]:border-alert aria-[invalid=true]:shadow-[0_1px_0_var(--color-alert)]'
   // Georgian capitals are wide: tighter tracking keeps the longest label on one line on phones
   const label = 'label pointer-events-none absolute left-0 top-0 text-parchment/85 transition-colors peer-focus:text-brass in-[:lang(ka)]:max-sm:tracking-[0.04em]'
   const question = 'label mb-5 text-parchment/85'
@@ -184,12 +184,12 @@ export function DraftingDesk({ dict, types, children }: Props) {
           <>
             <fieldset className="mt-12">
               <legend className={question}><span className="text-brass">01</span> — {form.type}</legend>
-              <div className="grid grid-cols-2 border-l border-t border-umber">
+              <div className="grid grid-cols-2 border-l border-t border-line">
                 {TYPES.map((t) => (
-                  <label key={t} data-cursor="·" className="group relative cursor-pointer overflow-hidden border-b border-r border-umber px-3 py-5 md:px-4 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-brass">
+                  <label key={t} data-cursor="·" className="group relative cursor-pointer overflow-hidden border-b border-r border-line px-3 py-5 md:px-4 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-brass">
                     <input type="radio" name="projectType" value={t} checked={type === t} onChange={() => setType(t)} className="sr-only" />
                     <span className="absolute inset-0 bg-brass transition-[clip-path] duration-700 ease-expo [clip-path:inset(100%_0%_0%_0%)] group-has-[:checked]:[clip-path:inset(0%_0%_0%_0%)] motion-reduce:transition-none" />
-                    <span className="relative block font-display text-xl text-cream transition-colors duration-300 group-has-[:checked]:text-ink sm:text-2xl xl:text-3xl">{types[t]}</span>
+                    <span className="relative block font-display text-xl text-cream in-[:lang(ka)]:max-sm:text-[4.8vw] transition-colors duration-300 group-has-[:checked]:text-ink sm:text-2xl xl:text-3xl">{types[t]}</span>
                   </label>
                 ))}
               </div>
@@ -198,7 +198,7 @@ export function DraftingDesk({ dict, types, children }: Props) {
             <div className="mt-10">
               <div className="flex items-end justify-between gap-4">
                 <label htmlFor="area" className="label text-parchment/85"><span className="text-brass">02</span> — {form.area}</label>
-                <output htmlFor="area" className={`font-display text-4xl tabular-nums transition-colors ${area ? 'text-cream' : 'text-cream/40'}`}>
+                <output htmlFor="area" className={`shrink-0 whitespace-nowrap font-display text-4xl tabular-nums transition-colors ${area ? 'text-cream' : 'text-cream/40'}`}>
                   {shownArea}{shownArea === AREA.max && '+'} <span className="text-xl">{form.sqm}</span>
                 </output>
               </div>
@@ -216,13 +216,13 @@ export function DraftingDesk({ dict, types, children }: Props) {
       {/* The sheet */}
       <div className="lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1">
         <div ref={scene} className="lg:sticky lg:top-24">
-          <div ref={sheet} className="relative bg-cream p-2.5 text-ink shadow-[0_40px_90px_-20px_rgb(0_0_0/0.9)] md:p-4">
+          <div ref={sheet} className="relative bg-cream p-2.5 text-ink shadow-[0_40px_90px_-20px_rgb(0_0_0/0.5)] md:p-4">
             <div className="border border-ink/70">
               <div className="flex justify-between border-b border-ink/30 px-3 py-2 md:px-4">
                 <span className="label" lang="en">MK Studio</span>
                 <span className="label">{form.sheet}</span>
               </div>
-              <div className="relative overflow-hidden bg-[linear-gradient(rgb(14_11_9/0.07)_1px,transparent_1px),linear-gradient(90deg,rgb(14_11_9/0.07)_1px,transparent_1px)] bg-[size:20px_20px] py-3">
+              <div className="relative overflow-hidden bg-[linear-gradient(rgb(24_18_16/0.07)_1px,transparent_1px),linear-gradient(90deg,rgb(24_18_16/0.07)_1px,transparent_1px)] bg-[size:20px_20px] py-3">
                 <div ref={plot}>
                   <Drawing type={shownType} area={shownArea} light={light} name={name} unit={form.metre} />
                 </div>
@@ -253,7 +253,7 @@ export function DraftingDesk({ dict, types, children }: Props) {
               </div>
             )}
           </div>
-          <p className="mt-5 text-sm text-parchment/70">{form.hint}</p>
+          <p className="relative mt-5 text-balance text-sm text-parchment/85">{form.hint}</p>
         </div>
       </div>
 
@@ -305,7 +305,7 @@ export function DraftingDesk({ dict, types, children }: Props) {
                   {status === 'sending' ? form.sending : form.submit}
                 </button>
               </Magnetic>
-              {status === 'error' && <p className="text-parchment">{form.error}</p>}
+              {status === 'error' && <p className="text-alert">{form.error}</p>}
             </div>
           </div>
         )}

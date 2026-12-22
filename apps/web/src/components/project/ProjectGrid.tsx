@@ -10,7 +10,7 @@ import { TLink } from '../motion/Transition'
 type Filter = 'all' | ProjectType
 
 /** Where the sticky filter sits: under the header, or near the screen top while the header is hidden. */
-const EDGE = 12 // same as `top-3` on the filter bar
+const EDGE = 12 // same as `top-[12px]` on the filter bar
 function barTop() {
   const header = document.querySelector('header')?.getBoundingClientRect().bottom ?? 0
   return Math.max(EDGE, header + 4)
@@ -129,7 +129,7 @@ export function ProjectGrid({ projects, locale, dict }: { projects: Project[]; l
       {/* Stays on screen while scrolling; one swipeable row on phones */}
       <div
         ref={bar}
-        className="pointer-events-none sticky top-3 z-30 -mx-5 mb-8 flex gap-2 overflow-x-auto px-5 py-2 [scrollbar-width:none] md:mx-0 md:mb-10 md:flex-wrap md:gap-3 md:px-0"
+        className="pointer-events-none sticky top-[12px] z-30 -mx-5 mb-8 flex gap-2 overflow-x-auto bg-ink px-5 py-2 shadow-[0_-12px_0_var(--color-ink),0_10px_18px_var(--color-ink)] [scrollbar-width:none] md:-mx-10 md:mb-10 md:flex-wrap md:gap-3 md:px-10"
         role="group"
         aria-label={dict.projects.filter}
       >
@@ -152,7 +152,7 @@ export function ProjectGrid({ projects, locale, dict }: { projects: Project[]; l
         {visible.map((p) => (
           <div key={p.slug} data-card data-flip-id={p.slug}>
             <TLink href={`/${locale}/projects/${p.slug}`} className="group block" data-cursor={dict.common.view}>
-              <div data-transition-image data-card-frame className="relative aspect-[4/5] overflow-hidden md:aspect-[4/3]">
+              <div data-transition-image data-card-frame className="relative aspect-[4/5] overflow-hidden md:landscape:aspect-[4/3]">
                 <Image
                   src={p.cover.url}
                   alt={p.cover.alt ?? p.title}
@@ -161,16 +161,18 @@ export function ProjectGrid({ projects, locale, dict }: { projects: Project[]; l
                   className="object-cover transition-transform duration-[1.6s] ease-[var(--ease-expo)] group-hover:scale-105"
                 />
                 {/* Dark gradient so the text stays readable on bright photos */}
-                <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-ink/85 via-ink/50 to-transparent" />
+                <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-ink/90 via-ink/60 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-5 md:p-7">
-                  <div className="flex items-baseline justify-between gap-6">
-                    <h2 className="font-display text-3xl text-cream transition-[font-style] md:text-4xl group-hover:italic">{p.title}</h2>
-                    <span className="label shrink-0 text-parchment/80">{dict.types[p.projectType]}</span>
-                  </div>
+                  <h2 className="font-display text-3xl text-cream transition-[font-style] md:text-4xl group-hover:italic">{p.title}</h2>
                   {/* Spec line, like the EXIF caption of a film photo */}
-                  <p className="label mt-2 text-brass-light">
-                    {[p.location, p.year].filter(Boolean).join('  ·  ')}
-                    {p.area ? <>  ·  {p.area} <span className="normal-case">{dict.contact.form.sqm}</span></> : null}
+                  <p className="label mt-2 flex flex-wrap gap-x-6 text-brass-light">
+                    <span>{[dict.types[p.projectType], p.location].filter(Boolean).join(' · ')}</span>
+                    {/* Never split: "150" and "m²" stay on one line */}
+                    <span className="whitespace-nowrap">
+                      {p.year}
+                      {p.year && p.area ? ' · ' : null}
+                      {p.area ? <>{p.area} <span className="normal-case">{dict.contact.form.sqm}</span></> : null}
+                    </span>
                   </p>
                 </div>
               </div>

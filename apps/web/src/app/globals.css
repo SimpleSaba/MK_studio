@@ -10,16 +10,24 @@
   unicode-range: U+10D0-10FF, U+1C90-1CBF;
 }
 
-/* ---------- Design tokens: retro luxury ---------- */
+/* ---------- Design tokens: from the studio's logo and business cards ----------
+   The cards use two colours: dark brown (#3e322c) and plaster (#beb3a7).
+   Pages sit on a much deeper version of the brown, so photos and text keep strong contrast.
+   "brass" is now a soft sand and "oxblood" the leather brown of the homepage cover. */
 @theme {
-  --color-ink: #0e0b09;
-  --color-espresso: #1a1310;
-  --color-umber: #2b201a;
-  --color-cream: #efe6d4;
-  --color-parchment: #d8c9ad;
-  --color-brass: #b8945a;
-  --color-brass-light: #d9bd85;
-  --color-oxblood: #6e1f1c;
+  --color-ink: #181210;
+  --color-espresso: #261d19;
+  --color-umber: #3e322c;
+  --color-plaster: #beb3a7;
+  --color-cream: #eee7de;
+  --color-parchment: #cdc2b6;
+  --color-brass: #bfa68f;
+  --color-brass-light: #dcc9b6;
+  --color-oxblood: #62331f;
+  /* Borders of form controls: 3.4:1 on ink (umber lines are only decoration) */
+  --color-line: #7a675a;
+  /* Form errors on dark */
+  --color-alert: #e39a78;
   --color-sage: #6b725c;
 
   --font-display: 'Bodoni Moda Variable', 'Noto Serif Georgian Variable', 'Didot', serif;
@@ -103,6 +111,28 @@ html.lenis body {
   background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--color-brass) 70%, transparent), transparent);
 }
 
+/* Headlights of a passing car cross the evening wall, then a long pause */
+@keyframes headlights {
+  0% { transform: translateX(-60vw) skewX(18deg); opacity: 0; }
+  6% { opacity: 1; }
+  22% { opacity: 1; }
+  28%, 100% { transform: translateX(130vw) skewX(18deg); opacity: 0; }
+}
+/* A sketch is drawn from left to right, with the pen at the edge (homepage services) */
+@keyframes plot {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes plot-pen {
+  from { transform: translateX(-103%); }
+  to { transform: none; }
+}
+
+/* Very large monitors: small text grows with the big titles */
+@media (min-width: 2200px) {
+  html { font-size: 120%; }
+}
+
 /* ---------- Film grain + vignette over the whole page ---------- */
 .grain {
   pointer-events: none;
@@ -118,7 +148,7 @@ html.lenis body {
   position: fixed;
   inset: 0;
   z-index: 39; /* under the menu and header, so it never dims their text */
-  background: radial-gradient(ellipse at center, transparent 62%, rgb(0 0 0 / 0.3) 100%);
+  background: radial-gradient(ellipse at center, transparent 62%, rgb(24 18 16 / 0.12) 100%);
 }
 @keyframes grain {
   0% { transform: translate(0, 0); }
@@ -141,6 +171,27 @@ html.lenis body {
   .sl-mask {
     padding: 0.12em 0 0.18em;
     margin: -0.12em 0 -0.18em;
+  }
+
+  /* The two sides of the business card: light plaster and dark plaster */
+  .plaster {
+    background: var(--color-plaster) url('/images/plaster.jpg') center / cover;
+    color: var(--color-ink);
+  }
+  /* The wall in the evening, with only the street lamp outside */
+  .plaster-night {
+    background:
+      linear-gradient(rgb(29 20 15 / 0.93), rgb(29 20 15 / 0.93)),
+      var(--color-plaster) url('/images/plaster.jpg') center / cover;
+    color: var(--color-cream);
+  }
+  .plaster :focus-visible {
+    outline-color: var(--color-ink);
+  }
+  .plaster-dark {
+    background:
+      linear-gradient(rgb(50 39 34 / 0.94), rgb(50 39 34 / 0.94)),
+      var(--color-umber) url('/images/plaster.jpg') center / cover;
   }
 
   /* Images that reveal with a clip-path wipe */

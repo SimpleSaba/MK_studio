@@ -31,6 +31,9 @@ export async function POST(request: NextRequest) {
     case 'about':
       tag(tags.about)
       break
+    case 'person':
+      tag(tags.people)
+      break
     case 'site-setting':
       tag(tags.settings)
       break

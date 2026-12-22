@@ -255,7 +255,7 @@ export function Drawing({ type, area, light, name, unit }: Props) {
         {[X(dim.from), X(dim.to)].map((x, i) => (
           <path key={i} d={`M${x} ${dimY - 9}V${dimY + 9}M${x - 5} ${dimY + 5}L${x + 5} ${dimY - 5}`} />
         ))}
-        <text x={(X(dim.from) + X(dim.to)) / 2} y={dimY + 19} textAnchor="middle" fontSize={13} stroke="none" className="fill-oxblood font-mono">
+        <text x={(X(dim.from) + X(dim.to)) / 2} y={dimY + 19} textAnchor="middle" fontSize={13} stroke="none" className="fill-oxblood font-mono max-sm:text-[22px]">
           ≈ {(dim.to - dim.from).toFixed(1)}{' '}
           {/* The mono font draws Georgian as capitals, which is wrong for a unit */}
           <tspan className="in-[:lang(ka)]:font-sans">{unit}</tspan>
@@ -266,7 +266,7 @@ export function Drawing({ type, area, light, name, unit }: Props) {
       {[0, ...levels].map((l) => (
         <g key={l} strokeWidth={0.7}>
           <path d={`M540 ${Y(l)}H592M551 ${Y(l)}l-4 -6h8z`} />
-          <text x={592} y={Y(l) - 4} textAnchor="end" fontSize={10} stroke="none" className="fill-ink font-mono">
+          <text x={592} y={Y(l) - 4} textAnchor="end" fontSize={10} stroke="none" className="fill-ink font-mono max-sm:hidden">
             {l ? `+${l.toFixed(2)}` : '±0.00'}
           </text>
         </g>

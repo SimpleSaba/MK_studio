@@ -5,6 +5,7 @@ import {
   createContext, useCallback, useContext, useEffect, useRef,
   type AnchorHTMLAttributes, type MouseEvent, type ReactNode,
 } from 'react'
+import { Logo } from '../Logo'
 import { gsap } from './gsap'
 
 type Navigate = (href: string, from?: HTMLElement | null) => void
@@ -94,10 +95,10 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
       <div
         ref={curtain}
         aria-hidden="true"
-        className="invisible fixed inset-0 z-[70] flex items-center justify-center bg-espresso"
+        className="invisible fixed inset-0 z-[70] flex items-center justify-center plaster-dark"
       >
         <span className="absolute inset-x-0 top-0 h-px bg-brass" />
-        <span className="font-display text-5xl italic text-brass md:text-7xl">MK</span>
+        <Logo className="w-28 text-plaster md:w-40" />
       </div>
     </TransitionContext.Provider>
   )

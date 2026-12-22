@@ -61,16 +61,6 @@
           "localized": true
         }
       }
-    },
-    "team": {
-      "type": "component",
-      "repeatable": true,
-      "component": "shared.team-member",
-      "pluginOptions": {
-        "i18n": {
-          "localized": true
-        }
-      }
     }
   }
 }

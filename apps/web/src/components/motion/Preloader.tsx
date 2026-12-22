@@ -1,5 +1,6 @@
 'use client'
 import { useRef, useState } from 'react'
+import { LOGO_PATHS, LOGO_VIEWBOX } from '../Logo'
 import { gsap, useGSAP } from './gsap'
 import { markIntroReady } from './intro'
 
@@ -31,7 +32,7 @@ export function Preloader({ label }: { label: string }) {
       tl.to('[data-mono] path', { strokeDashoffset: 0, duration: 1.1, stagger: 0.12 }, 0)
         .to(counter, { v: 100, duration: 1.1, ease: 'power2.inOut', onUpdate: () => (num.textContent = String(Math.round(counter.v)).padStart(3, '0')) }, 0)
         .to('[data-bar]', { scaleX: 1, duration: 1.1 }, 0)
-        .to('[data-mono] path', { fill: 'var(--color-brass)', duration: 0.3 }, 0.95)
+        .to('[data-mono] path', { fill: 'var(--color-plaster)', duration: 0.3 }, 0.95)
         .to('[data-content]', { opacity: 0, y: -12, duration: 0.35 }, 1.25)
         .add(() => markIntroReady(), 1.35)
         .to('[data-shutter="top"]', { yPercent: -100, duration: 0.9, ease: 'expo.inOut' }, 1.3)
@@ -48,11 +49,10 @@ export function Preloader({ label }: { label: string }) {
       <div data-shutter="top" className="absolute inset-x-0 top-0 h-1/2 bg-ink" />
       <div data-shutter="bottom" className="absolute inset-x-0 bottom-0 h-1/2 bg-ink" />
       <div data-content className="absolute inset-0 flex flex-col items-center justify-center gap-8">
-        <svg data-mono viewBox="0 0 120 80" className="w-28 text-brass" fill="none">
-          {/* M */}
-          <path d="M8 72V8l26 40L60 8v64" stroke="currentColor" strokeWidth="1.5" strokeDasharray="260" strokeDashoffset="260" fill="transparent" />
-          {/* K */}
-          <path d="M76 8v64M112 8L76 44l36 28" stroke="currentColor" strokeWidth="1.5" strokeDasharray="200" strokeDashoffset="200" fill="transparent" />
+        <svg data-mono viewBox={LOGO_VIEWBOX} className="w-36 overflow-visible text-plaster" fill="none">
+          {LOGO_PATHS.map((d) => (
+            <path key={d} d={d} pathLength={1} stroke="currentColor" strokeWidth="5" strokeDasharray="1" strokeDashoffset="1" fill="transparent" />
+          ))}
         </svg>
         <div className="flex w-56 items-center gap-4">
           <span className="label text-parchment/85">{label}</span>

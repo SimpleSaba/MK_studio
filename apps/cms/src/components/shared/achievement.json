@@ -1,0 +1,39 @@
+{
+  "collectionName": "components_shared_achievement",
+  "info": {
+    "displayName": "Achievement",
+    "icon": "medal",
+    "description": "Award, publication, certificate or talk"
+  },
+  "options": {},
+  "attributes": {
+    "type": {
+      "type": "enumeration",
+      "enum": [
+        "award",
+        "publication",
+        "certificate",
+        "talk"
+      ],
+      "required": true,
+      "default": "award"
+    },
+    "year": {
+      "type": "integer",
+      "required": true,
+      "min": 1950,
+      "max": 2100
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "organisation": {
+      "type": "string"
+    },
+    "url": {
+      "type": "string",
+      "regex": "^https?://.+"
+    }
+  }
+}
