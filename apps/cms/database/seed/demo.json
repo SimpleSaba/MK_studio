@@ -537,24 +537,6 @@
           "title": "Build",
           "text": "We stay on site until the last light is switched on."
         }
-      ],
-      "team": [
-        {
-          "name": "Mariam K.",
-          "role": "Founder, architect"
-        },
-        {
-          "name": "Nino B.",
-          "role": "Interior designer"
-        },
-        {
-          "name": "Giorgi T.",
-          "role": "Architect"
-        },
-        {
-          "name": "Ana L.",
-          "role": "Project manager"
-        }
       ]
     },
     "settings": {
@@ -588,7 +570,112 @@
         "height": 1040,
         "alt": "MK Studio"
       }
-    }
+    },
+    "people": [
+      {
+        "slug": "mariam-k",
+        "name": "Mariam K.",
+        "role": "Founder, architect-designer",
+        "photo": null,
+        "joinedYear": 2016,
+        "focus": "Private houses",
+        "education": "Master of Architecture",
+        "languages": "Georgian, English",
+        "quote": "A good house is quiet. You notice the light before you notice the walls.",
+        "bio": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "We founded the studio together. I draw the houses and stay with every project from the first conversation to the last day on site."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "At the first meeting I ask how your day goes: where you drink coffee, who wakes up first, what you never have space for. The plan of the house starts from those answers."
+              }
+            ]
+          }
+        ],
+        "achievements": [
+          {
+            "type": "award",
+            "year": 2025,
+            "title": "House of the Year, winner",
+            "organisation": "Demo Architecture Awards",
+            "url": null
+          },
+          {
+            "type": "talk",
+            "year": 2023,
+            "title": "Building on a slope",
+            "organisation": "Demo Design Conference",
+            "url": null
+          },
+          {
+            "type": "publication",
+            "year": 2021,
+            "title": "Ten small studios to watch",
+            "organisation": "Demo Magazine",
+            "url": null
+          }
+        ],
+        "sortOrder": 10
+      },
+      {
+        "slug": "ana-g",
+        "name": "Ana G.",
+        "role": "Founder, architect-designer",
+        "photo": null,
+        "joinedYear": 2016,
+        "focus": "Interiors, materials, light",
+        "education": "Master of Architecture",
+        "languages": "Georgian, English, Italian",
+        "quote": "Touch the material first. The colour can wait.",
+        "bio": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "We founded the studio together. I choose the materials, furniture and light that turn a finished building into a home."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "You will see and touch real samples before we decide anything. I also plan the lighting for morning, evening and night, because one room is really three."
+              }
+            ]
+          }
+        ],
+        "achievements": [
+          {
+            "type": "award",
+            "year": 2024,
+            "title": "Best apartment interior, shortlist",
+            "organisation": "Demo Interior Awards",
+            "url": null
+          },
+          {
+            "type": "certificate",
+            "year": 2022,
+            "title": "Lighting design for homes",
+            "organisation": "Demo Design School",
+            "url": null
+          }
+        ],
+        "sortOrder": 20
+      }
+    ]
   },
   "ka": {
     "projects": [
@@ -1128,24 +1215,6 @@
           "title": "მშენებლობა",
           "text": "ობიექტზე ვრჩებით, სანამ ბოლო ნათურა არ აინთება."
         }
-      ],
-      "team": [
-        {
-          "name": "მარიამ კ.",
-          "role": "დამფუძნებელი, არქიტექტორი"
-        },
-        {
-          "name": "ნინო ბ.",
-          "role": "ინტერიერის დიზაინერი"
-        },
-        {
-          "name": "გიორგი თ.",
-          "role": "არქიტექტორი"
-        },
-        {
-          "name": "ანა ლ.",
-          "role": "პროექტის მენეჯერი"
-        }
       ]
     },
     "settings": {
@@ -1179,6 +1248,111 @@
         "height": 1040,
         "alt": "MK Studio"
       }
-    }
+    },
+    "people": [
+      {
+        "slug": "mariam-k",
+        "name": "მარიამ კ.",
+        "role": "დამფუძნებელი, არქიტექტორ-დიზაინერი",
+        "photo": null,
+        "joinedYear": 2016,
+        "focus": "კერძო სახლები",
+        "education": "არქიტექტურის მაგისტრი",
+        "languages": "ქართული, ინგლისური",
+        "quote": "კარგი სახლი მშვიდია. ჯერ სინათლეს ამჩნევ, კედლებს კი მერე.",
+        "bio": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "სტუდია ერთად დავაარსეთ. მე სახლებს ვხაზავ და ყველა პროექტს პირველი საუბრიდან ობიექტზე ბოლო დღემდე მივყვები."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "პირველ შეხვედრაზე გეკითხებით, როგორ გადის თქვენი დღე: სად სვამთ ყავას, ვინ იღვიძებს პირველი, რისთვის არასოდეს გყოფნით ადგილი. სახლის გეგმა სწორედ ამ პასუხებით იწყება."
+              }
+            ]
+          }
+        ],
+        "achievements": [
+          {
+            "type": "award",
+            "year": 2025,
+            "title": "წლის სახლი, გამარჯვებული",
+            "organisation": "სადემონსტრაციო არქიტექტურული ჯილდო",
+            "url": null
+          },
+          {
+            "type": "talk",
+            "year": 2023,
+            "title": "მშენებლობა ფერდობზე",
+            "organisation": "სადემონსტრაციო დიზაინის კონფერენცია",
+            "url": null
+          },
+          {
+            "type": "publication",
+            "year": 2021,
+            "title": "ათი პატარა სტუდია, რომელსაც უნდა დააკვირდეთ",
+            "organisation": "სადემონსტრაციო ჟურნალი",
+            "url": null
+          }
+        ],
+        "sortOrder": 10
+      },
+      {
+        "slug": "ana-g",
+        "name": "ანა გ.",
+        "role": "დამფუძნებელი, არქიტექტორ-დიზაინერი",
+        "photo": null,
+        "joinedYear": 2016,
+        "focus": "ინტერიერი, მასალები, განათება",
+        "education": "არქიტექტურის მაგისტრი",
+        "languages": "ქართული, ინგლისური, იტალიური",
+        "quote": "ჯერ მასალას შეეხეთ. ფერი მოიცდის.",
+        "bio": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "სტუდია ერთად დავაარსეთ. მე ვარჩევ მასალებს, ავეჯსა და განათებას, რომლებიც დასრულებულ შენობას სახლად აქცევს."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "სანამ რამეს გადავწყვეტთ, ნამდვილ ნიმუშებს ნახავთ და ხელით შეეხებით. განათებას ცალ-ცალკე ვგეგმავ დილისთვის, საღამოსა და ღამისთვის, რადგან ერთი ოთახი სინამდვილეში სამია."
+              }
+            ]
+          }
+        ],
+        "achievements": [
+          {
+            "type": "award",
+            "year": 2024,
+            "title": "ბინის საუკეთესო ინტერიერი, ფინალისტი",
+            "organisation": "სადემონსტრაციო ინტერიერის ჯილდო",
+            "url": null
+          },
+          {
+            "type": "certificate",
+            "year": 2022,
+            "title": "საცხოვრებელი სივრცის განათების დიზაინი",
+            "organisation": "სადემონსტრაციო დიზაინის სკოლა",
+            "url": null
+          }
+        ],
+        "sortOrder": 20
+      }
+    ]
   }
 }

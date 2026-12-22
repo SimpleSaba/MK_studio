@@ -53,6 +53,34 @@ export interface ProjectService extends Struct.ComponentSchema {
   };
 }
 
+export interface SharedAchievement extends Struct.ComponentSchema {
+  collectionName: 'components_shared_achievement';
+  info: {
+    description: 'Award, publication, certificate or talk';
+    displayName: 'Achievement';
+    icon: 'medal';
+  };
+  attributes: {
+    organisation: Schema.Attribute.String;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+    type: Schema.Attribute.Enumeration<
+      ['award', 'publication', 'certificate', 'talk']
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'award'>;
+    url: Schema.Attribute.String;
+    year: Schema.Attribute.Integer &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 2100;
+          min: 1950;
+        },
+        number
+      >;
+  };
+}
+
 export interface SharedSeo extends Struct.ComponentSchema {
   collectionName: 'components_shared_seo';
   info: {
@@ -84,19 +112,6 @@ export interface SharedSocialLink extends Struct.ComponentSchema {
   };
 }
 
-export interface SharedTeamMember extends Struct.ComponentSchema {
-  collectionName: 'components_shared_team_member';
-  info: {
-    displayName: 'Team member';
-    icon: 'user';
-  };
-  attributes: {
-    name: Schema.Attribute.String & Schema.Attribute.Required;
-    photo: Schema.Attribute.Media<'images'>;
-    role: Schema.Attribute.String;
-  };
-}
-
 export interface SharedTextItem extends Struct.ComponentSchema {
   collectionName: 'components_shared_text_item';
   info: {
@@ -114,9 +129,9 @@ declare module '@strapi/strapi' {
     export interface ComponentSchemas {
       'project.room': ProjectRoom;
       'project.service': ProjectService;
+      'shared.achievement': SharedAchievement;
       'shared.seo': SharedSeo;
       'shared.social-link': SharedSocialLink;
-      'shared.team-member': SharedTeamMember;
       'shared.text-item': SharedTextItem;
     }
   }
