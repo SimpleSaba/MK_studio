@@ -5,6 +5,7 @@ import { getDictionary } from '@/i18n/dictionaries'
 import { getProject, getProjects } from '@/lib/strapi'
 import { ProjectCover } from '@/components/project/ProjectCover'
 import { Gallery } from '@/components/project/Gallery'
+import { NightWall } from '@/components/project/NightWall'
 import { RoomCarousel } from '@/components/project/RoomCarousel'
 import { RichText } from '@/components/project/RichText'
 import { NextProject } from '@/components/project/NextProject'
@@ -65,48 +66,55 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <article>
-      <ProjectCover
-        cover={project.cover}
-        title={project.title}
-        kicker={`/${String(index + 1).padStart(2, '0')} — ${dict.types[project.projectType]}`}
-      />
+      {/* The story and the rooms hang on a dark wall, lit by the colours of the photos.
+          Lighter small text than on flat dark, so it stays readable in the light. */}
+      <div className="relative isolate bg-ink [--color-brass:var(--color-brass-light)] [--color-parchment:#fff] [--color-umber:#6b5a4f]">
+        <NightWall slug={project.slug} photos={[project.cover, ...project.rooms.map((r) => r.carousel[0])].filter(Boolean).map((m) => m.url)} />
+        <ProjectCover
+          cover={project.cover}
+          title={project.title}
+          kicker={`/${String(index + 1).padStart(2, '0')} — ${dict.types[project.projectType]}`}
+          facts={[project.location, project.year, project.area ? `${project.area} ${dict.contact.form.sqm}` : null].filter(Boolean).map(String)}
+        />
 
-      <section className="grid gap-16 px-5 py-28 md:grid-cols-12 md:px-10 md:py-40">
-        {/* Spec sheet, set like the EXIF block of a film photo */}
-        <FadeUp className="md:col-span-4">
-          {specs.map((s) => (
-            <div key={s.label} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-umber py-4">
-              <span className="label text-brass">{s.label}</span>
-              <span className="ml-auto min-w-0 text-right font-display text-xl text-cream">{s.value}</span>
-            </div>
-          ))}
-        </FadeUp>
-        <div className="md:col-span-7 md:col-start-6">
-          <p className="label mb-8 text-brass">{dict.project.story}</p>
-          <RichText blocks={project.description.length ? project.description : [{ type: 'paragraph', children: [{ type: 'text', text: project.shortDescription }] }]} />
-        </div>
-      </section>
+        <section className="grid gap-16 px-5 pb-16 pt-14 md:grid-cols-12 md:px-10 md:pb-24 md:pt-20">
+          {/* Spec sheet, set like the EXIF block of a film photo */}
+          <FadeUp className="md:col-span-4">
+            {specs.map((s) => (
+              <div key={s.label} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-umber py-4">
+                <span className="label text-brass">{s.label}</span>
+                <span className="ml-auto min-w-0 text-right font-display text-xl text-cream">{s.value}</span>
+              </div>
+            ))}
+          </FadeUp>
+          <div className="md:col-span-7 md:col-start-6">
+            <p className="label mb-8 text-brass">{dict.project.story}</p>
+            <RichText blocks={project.description.length ? project.description : [{ type: 'paragraph', children: [{ type: 'text', text: project.shortDescription }] }]} />
+          </div>
+        </section>
 
-      {project.rooms.length > 0 ? (
-        <div>
-          {project.rooms.map((room, i) => (
-            <RoomCarousel
-              key={`${room.type}-${i}`}
-              number={i + 1}
-              title={room.title ?? dict.roomTypes[room.type]}
-              carousel={room.carousel}
-              more={room.more}
-              labels={roomLabels}
-            />
-          ))}
-        </div>
-      ) : (
-        // Projects without rooms keep the editorial gallery
-        <Gallery images={project.gallery} label={dict.project.gallery} viewLabel={dict.common.view} viewerLabels={viewerLabels} />
-      )}
-      {project.plans.length > 0 && (
-        <Gallery images={project.plans} label={dict.project.plans} viewLabel={dict.common.view} viewerLabels={viewerLabels} />
-      )}
+        {project.rooms.length > 0 ? (
+          <div>
+            {project.rooms.map((room, i) => (
+              <RoomCarousel
+                key={`${room.type}-${i}`}
+                number={i + 1}
+                title={room.title ?? dict.roomTypes[room.type]}
+                carousel={room.carousel}
+                more={room.more}
+                labels={roomLabels}
+              />
+            ))}
+          </div>
+        ) : (
+          // Projects without rooms keep the editorial gallery
+          <Gallery images={project.gallery} label={dict.project.gallery} viewLabel={dict.common.view} viewerLabels={viewerLabels} />
+        )}
+        {project.plans.length > 0 && (
+          <Gallery images={project.plans} label={dict.project.plans} viewLabel={dict.common.view} viewerLabels={viewerLabels} />
+        )}
+
+      </div>
 
       <Cta locale={locale} dict={dict} kicker={dict.home.ctaSimilar} projectType={project.projectType} />
 

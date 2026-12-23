@@ -174,7 +174,7 @@ export function RoomCarousel({ number, title, carousel, more, labels }: Props) {
             onClick={() => setOpen(i)}
             data-cursor={labels.view}
             aria-label={`${title} — ${i + 1} / ${all.length}`}
-            className={`group ${slideClass} ${shapes[i % shapes.length]}`}
+            className={`group shadow-[0_24px_40px_-18px_rgb(24_18_16/0.55)] ${slideClass} ${shapes[i % shapes.length]}`}
           >
             <Image
               src={img.url}

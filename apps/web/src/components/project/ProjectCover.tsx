@@ -7,9 +7,9 @@ import { SplitReveal } from '../motion/Reveal'
 
 /**
  * Full-screen cover that matches the expanding image from the page transition.
- * Scrolling shrinks it into a framed photograph while the title lifts away.
+ * Scrolling shrinks it into a picture that hangs on the wall behind it, while the title lifts away.
  */
-export function ProjectCover({ cover, title, kicker }: { cover: Media; title: string; kicker: string }) {
+export function ProjectCover({ cover, title, kicker, facts }: { cover: Media; title: string; kicker: string; facts: string[] }) {
   const root = useRef<HTMLElement>(null)
   useGSAP(
     () => {
@@ -17,7 +17,7 @@ export function ProjectCover({ cover, title, kicker }: { cover: Media; title: st
       const mm = gsap.matchMedia()
       mm.add(MOTION_OK, () => {
         const tl = gsap.timeline({
-          scrollTrigger: { trigger: root.current, start: 'top top', end: '+=100%', scrub: true, pin: true },
+          scrollTrigger: { trigger: root.current, start: 'top top', end: '+=45%', scrub: true, pin: true },
         })
         tl.to(q('[data-cover-frame]'), { clipPath: 'inset(10% 8% 10% 8%)', ease: 'none' }, 0)
           .to(q('[data-cover-img]'), { scale: 1.25, ease: 'none' }, 0)
@@ -29,7 +29,7 @@ export function ProjectCover({ cover, title, kicker }: { cover: Media; title: st
   )
 
   return (
-    <section ref={root} className="relative h-[100svh] overflow-hidden bg-ink">
+    <section ref={root} className="relative h-[100svh] overflow-hidden">
       <div data-cover-frame className="absolute inset-0 overflow-hidden" style={{ clipPath: 'inset(0% 0% 0% 0%)' }}>
         <Image data-cover-img src={cover.url} alt={cover.alt ?? title} fill preload sizes="100vw" quality={85} className="object-cover" />
         <div className="absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-ink/85 via-ink/45 to-transparent" />
@@ -42,6 +42,11 @@ export function ProjectCover({ cover, title, kicker }: { cover: Media; title: st
         <SplitReveal as="h1" by="chars" intro delay={0.15} stagger={0.025} className="max-w-6xl font-display text-[13vw] leading-[0.88] tracking-[-0.02em] text-cream md:text-[8.5vw]">
           {title}
         </SplitReveal>
+        {facts.length > 0 && (
+          <p className="label mt-6 flex flex-wrap gap-x-8 gap-y-1 text-cream md:mt-8 md:[--label-size:0.9375rem]">
+            {facts.map((f) => <span key={f} className="normal-case">{f}</span>)}
+          </p>
+        )}
       </div>
     </section>
   )
