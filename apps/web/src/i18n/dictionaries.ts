@@ -58,7 +58,18 @@ const en = {
     exterior: 'Exterior',
     other: 'Other spaces',
   },
-  about: { title: 'The studio', approach: 'Approach', team: 'Founders', process: 'Process' },
+  about: {
+    title: 'The studio',
+    approach: 'Approach',
+    team: 'Founders',
+    process: 'Process',
+    nextStep: 'Next step',
+    prevStep: 'Previous step',
+    skip: 'Skip',
+    // What a client might say, written on the empty wall of the room (RoomStory)
+    wishes: ['“A big window to the garden”', '“Warm light in the evening”', '“A corner for reading”', '“A place for our books”'],
+    materials: { oak: 'Oak', brass: 'Brass', linen: 'Linen' },
+  },
   person: {
     focus: 'Focus',
     joined: 'Studio founded',
@@ -170,7 +181,17 @@ const ka: Dictionary = {
     exterior: 'ექსტერიერი',
     other: 'სხვა სივრცეები',
   },
-  about: { title: 'სტუდია', approach: 'მიდგომა', team: 'დამფუძნებლები', process: 'პროცესი' },
+  about: {
+    title: 'სტუდია',
+    approach: 'მიდგომა',
+    team: 'დამფუძნებლები',
+    process: 'პროცესი',
+    nextStep: 'შემდეგი ეტაპი',
+    prevStep: 'წინა ეტაპი',
+    skip: 'გამოტოვება',
+    wishes: ['„დიდი ფანჯარა ბაღისკენ“', '„თბილი შუქი საღამოს“', '„კუთხე საკითხავად“', '„ადგილი ჩვენი წიგნებისთვის“'],
+    materials: { oak: 'მუხა', brass: 'თითბერი', linen: 'სელი' },
+  },
   person: {
     focus: 'მიმართულება',
     joined: 'სტუდიის დაარსება',
@@ -198,7 +219,7 @@ const ka: Dictionary = {
     form: {
       name: 'თქვენი სახელი',
       contact: 'ტელეფონი ან ელფოსტა',
-      message: 'მოგვიყევით თქვენი პროექტის შესახებ',
+      message: 'თქვენი პროექტის შესახებ',
       type: 'რას ვხატავთ?',
       area: 'სავარაუდო ფართი',
       sqm: 'მ²',

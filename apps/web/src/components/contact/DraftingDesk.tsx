@@ -173,23 +173,23 @@ export function DraftingDesk({ dict, types, children }: Props) {
 
   const field = 'peer w-full border-b border-line bg-transparent pb-3 pt-9 font-display text-2xl text-cream outline-none transition-colors focus:border-brass aria-[invalid=true]:border-alert aria-[invalid=true]:shadow-[0_1px_0_var(--color-alert)]'
   // Georgian capitals are wide: tighter tracking keeps the longest label on one line on phones
-  const label = 'label pointer-events-none absolute left-0 top-0 text-parchment/85 transition-colors peer-focus:text-brass in-[:lang(ka)]:max-sm:tracking-[0.04em]'
-  const question = 'label mb-5 text-parchment/85'
+  const label = 'label pointer-events-none absolute left-0 top-0 text-cream transition-colors peer-focus:text-brass-light in-[:lang(ka)]:max-sm:tracking-[0.04em]'
+  const question = 'label mb-5 text-cream'
 
   return (
-    <form onSubmit={submit} noValidate className="grid gap-x-16 gap-y-12 lg:grid-cols-12 lg:grid-rows-[auto_1fr]">
+    <form onSubmit={submit} noValidate className="grid gap-x-16 gap-y-12 md:[--label-size:0.9375rem] lg:grid-cols-12 lg:grid-rows-[auto_1fr]">
       <div className="lg:col-span-5">
         {children}
         {!sent && (
           <>
             <fieldset className="mt-12">
-              <legend className={question}><span className="text-brass">01</span> — {form.type}</legend>
+              <legend className={question}><span className="text-brass-light">01</span> — {form.type}</legend>
               <div className="grid grid-cols-2 border-l border-t border-line">
                 {TYPES.map((t) => (
                   <label key={t} data-cursor="·" className="group relative cursor-pointer overflow-hidden border-b border-r border-line px-3 py-5 md:px-4 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-brass">
                     <input type="radio" name="projectType" value={t} checked={type === t} onChange={() => setType(t)} className="sr-only" />
                     <span className="absolute inset-0 bg-brass transition-[clip-path] duration-700 ease-expo [clip-path:inset(100%_0%_0%_0%)] group-has-[:checked]:[clip-path:inset(0%_0%_0%_0%)] motion-reduce:transition-none" />
-                    <span className="relative block font-display text-xl text-cream in-[:lang(ka)]:max-sm:text-[4.8vw] transition-colors duration-300 group-has-[:checked]:text-ink sm:text-2xl xl:text-3xl">{types[t]}</span>
+                    <span className="relative block font-display text-xl text-cream in-[:lang(ka)]:max-sm:text-[4.8vw] transition-colors duration-300 group-has-[:checked]:text-ink sm:text-2xl lg:max-xl:in-[:lang(ka)]:text-xl xl:text-3xl">{types[t]}</span>
                   </label>
                 ))}
               </div>
@@ -197,8 +197,8 @@ export function DraftingDesk({ dict, types, children }: Props) {
 
             <div className="mt-10">
               <div className="flex items-end justify-between gap-4">
-                <label htmlFor="area" className="label text-parchment/85"><span className="text-brass">02</span> — {form.area}</label>
-                <output htmlFor="area" className={`shrink-0 whitespace-nowrap font-display text-4xl tabular-nums transition-colors ${area ? 'text-cream' : 'text-cream/40'}`}>
+                <label htmlFor="area" className="label text-cream"><span className="text-brass-light">02</span> — {form.area}</label>
+                <output htmlFor="area" className={`shrink-0 whitespace-nowrap font-display text-4xl tabular-nums transition-colors ${area ? 'text-cream' : 'text-cream/65'}`}>
                   {shownArea}{shownArea === AREA.max && '+'} <span className="text-xl">{form.sqm}</span>
                 </output>
               </div>
@@ -216,7 +216,7 @@ export function DraftingDesk({ dict, types, children }: Props) {
       {/* The sheet */}
       <div className="lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1">
         <div ref={scene} className="lg:sticky lg:top-24">
-          <div ref={sheet} className="relative bg-cream p-2.5 text-ink shadow-[0_40px_90px_-20px_rgb(0_0_0/0.5)] md:p-4">
+          <div ref={sheet} data-on-mat className="relative bg-cream p-2.5 text-ink shadow-[0_40px_90px_-20px_rgb(0_0_0/0.5)] md:p-4">
             <div className="border border-ink/70">
               <div className="flex justify-between border-b border-ink/30 px-3 py-2 md:px-4">
                 <span className="label" lang="en">MK Studio</span>
@@ -253,7 +253,7 @@ export function DraftingDesk({ dict, types, children }: Props) {
               </div>
             )}
           </div>
-          <p className="relative mt-5 text-balance text-sm text-parchment/85">{form.hint}</p>
+          <p className="relative mt-5 text-balance text-cream/90">{form.hint}</p>
         </div>
       </div>
 
@@ -265,14 +265,14 @@ export function DraftingDesk({ dict, types, children }: Props) {
             <div>
               <label className="relative block">
                 <input name="name" required maxLength={120} autoComplete="name" value={name} onChange={(e) => { setName(e.target.value); clear('name') }} {...invalid('name')} className={field} />
-                <span className={label}><span className="text-brass">03</span> — {form.name}</span>
+                <span className={label}><span className="text-brass-light">03</span> — {form.name}</span>
               </label>
               {problem('name')}
             </div>
             <div>
               <label className="relative block">
                 <input name="contact" required maxLength={200} autoComplete="email" onChange={() => clear('contact')} {...invalid('contact')} className={field} />
-                <span className={label}><span className="text-brass">04</span> — {form.contact}</span>
+                <span className={label}><span className="text-brass-light">04</span> — {form.contact}</span>
               </label>
               {problem('contact')}
             </div>
@@ -289,7 +289,7 @@ export function DraftingDesk({ dict, types, children }: Props) {
                   {...invalid('message')}
                   className={`${field} resize-none`}
                 />
-                <span className={label}><span className="text-brass">05</span> — {form.message}</span>
+                <span className={label}><span className="text-brass-light">05</span> — {form.message}</span>
               </label>
               {problem('message')}
             </div>

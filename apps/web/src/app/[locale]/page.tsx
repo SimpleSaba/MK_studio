@@ -7,7 +7,6 @@ import { Hero } from '@/components/home/Hero'
 import { Featured } from '@/components/home/Featured'
 import { Cta } from '@/components/home/Cta'
 import { Divider } from '@/components/home/Divider'
-import { Room } from '@/components/home/Room'
 import { Services } from '@/components/home/Services'
 import { RevealImage, ScrubText } from '@/components/motion/Reveal'
 import { Sunlight } from '@/components/motion/Sunlight'
@@ -54,9 +53,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <Divider />
       {featured.length > 0 && <Featured projects={featured} locale={locale} dict={dict} />}
 
-      {/* An AI-made mood image is used until the team uploads a room photo. Its right side has no MK letters to cut. */}
-      <Room image={home.roomImage ?? { url: '/images/room.jpg', width: 2560, height: 1440, alt: '' }} names={projects.map((p) => p.title)} focus={home.roomImage ? 'center' : 'right'} />
-
+      <Divider seal />
       {/* Evening: a dark room with yellow light from the street */}
       <div className="plaster-night relative overflow-clip">
         <Sunlight held="scroll" tone="night" className="left-[10%] md:left-[31%]" />

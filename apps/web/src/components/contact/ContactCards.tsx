@@ -51,7 +51,7 @@ export function ContactCards({ settings: s, dict }: { settings: SiteSettings; di
 
       <FadeUp className="grid gap-5 md:grid-cols-2 md:gap-6">
         {cards.map((c) => (
-          <div key={c.label} className="flex min-w-0 flex-col border border-brass/30 bg-umber p-6 md:p-8 lg:p-10">
+          <div key={c.label} data-on-mat className="flex min-w-0 flex-col border border-brass/30 bg-umber p-6 md:p-8 lg:p-10">
             <h3 className="label text-brass">{c.label}</h3>
             <p className="mt-4 font-display text-2xl leading-snug text-cream [overflow-wrap:anywhere] lg:text-4xl">{c.value}</p>
             <p className="mb-8 mt-2 text-parchment">{c.note}</p>

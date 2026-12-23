@@ -46,6 +46,15 @@ export function ProjectGrid({ projects, locale, dict }: { projects: Project[]; l
     if (type && types.includes(type)) setFilter(type)
   }, [types])
 
+  // Phones: the filter is a swipeable row, so bring the chosen button into view
+  useLayoutEffect(() => {
+    const row = bar.current
+    const button = row?.querySelector<HTMLElement>('[aria-pressed="true"]')
+    if (!row || !button) return
+    const smooth = flipState.current && window.matchMedia(MOTION_OK).matches
+    row.scrollTo({ left: button.offsetLeft - (row.clientWidth - button.offsetWidth) / 2, behavior: smooth ? 'smooth' : 'instant' })
+  }, [filter])
+
   // Animate cards from their old positions to their new ones (and fade in/out the rest).
   useGSAP(
     () => {

@@ -166,6 +166,10 @@ html.lenis body {
     font-weight: 300;
     font-synthesis-style: none;
   }
+  /* Small sizes need the normal weight: thin strokes get lost, and digits and Latin (400) look bold next to them */
+  :lang(ka) .font-display:is(.text-lg, .text-xl, .text-2xl, .text-3xl):not([class*='text-5xl'], [class*='text-6xl'], [class*='text-7xl']) {
+    font-weight: 400;
+  }
 
   /* SplitText line masks: extra room so ascenders/descenders (and Georgian letters) are not cut */
   .sl-mask {
