@@ -46,7 +46,7 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
         pending.current = 'image'
         gsap.to(clone, {
           left: 0, top: 0, width: window.innerWidth, height: window.innerHeight,
-          duration: 1, ease: 'expo.inOut',
+          duration: 0.8, ease: 'expo.inOut',
           onComplete: () => router.push(href),
         })
         return
@@ -56,7 +56,7 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
       gsap.fromTo(
         curtain.current,
         { yPercent: 100, visibility: 'visible' },
-        { yPercent: 0, duration: 0.75, ease: 'expo.inOut', onComplete: () => router.push(href) },
+        { yPercent: 0, duration: 0.5, ease: 'power3.inOut', onComplete: () => router.push(href) },
       )
     },
     [router],
@@ -74,7 +74,7 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
     const id = window.setTimeout(() => {
       if (kind === 'curtain') {
         gsap.to(curtain.current, {
-          yPercent: -100, duration: 0.85, ease: 'expo.inOut',
+          yPercent: -100, duration: 0.6, ease: 'power3.inOut',
           onComplete: () => { gsap.set(curtain.current, { visibility: 'hidden' }); busy.current = false },
         })
       } else {

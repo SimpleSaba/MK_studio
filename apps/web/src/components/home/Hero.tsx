@@ -32,13 +32,13 @@ export function Hero({ title, subtitle, image, scrollLabel, projectsLabel, local
             .to(q('[data-hero-fade]'), { opacity: 1, y: 0, duration: 1.2, stagger: 0.08 }, 1.1)
         })
 
-        // Scroll away: image sinks, title lifts and blurs out
+        // Scroll away: image sinks, title lifts and fades out
         gsap.to(q('[data-hero-img]'), {
           yPercent: 18, ease: 'none',
           scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true },
         })
         gsap.to(q('[data-hero-title]'), {
-          yPercent: -40, opacity: 0, filter: 'blur(8px)', ease: 'none',
+          yPercent: -40, opacity: 0, ease: 'none',
           scrollTrigger: { trigger: root.current, start: 'top top', end: '80% top', scrub: true },
         })
         return off
@@ -60,7 +60,7 @@ export function Hero({ title, subtitle, image, scrollLabel, projectsLabel, local
           preload
           // The photo is cropped by height, so it is drawn wider than the screen
           sizes="(orientation: portrait) 215vw, max(100vw, 179vh)"
-          quality={85}
+          quality={75}
           className="object-cover"
         />
         {/* Dark only at the bottom and behind the text, so the room keeps its daylight */}

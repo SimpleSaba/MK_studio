@@ -1,8 +1,11 @@
 'use client'
+import dynamic from 'next/dynamic'
 import { useState } from 'react'
 import type { Media } from '@/lib/types'
 import { RevealImage } from '../motion/Reveal'
-import { ImageViewer } from './ImageViewer'
+
+/** Loaded when a photo is opened */
+const ImageViewer = dynamic(() => import('./ImageViewer').then((m) => m.ImageViewer), { ssr: false })
 
 type Props = { images: Media[]; label: string; viewLabel: string; viewerLabels: { close: string; prev: string; next: string } }
 

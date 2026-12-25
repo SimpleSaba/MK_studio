@@ -89,7 +89,7 @@ export function Featured({ projects, locale, dict }: Props) {
     <section ref={root} className="plaster relative overflow-clip motion-reduce:md:overflow-x-auto py-24 md:h-screen md:min-h-[640px] md:py-0">
       <Sunlight held="pinned" className="left-[14%] md:left-[29%]" />
       <div className="absolute left-5 top-8 flex items-center gap-4 md:left-10 md:top-6">
-        <span className="label text-ink">{dict.home.selected}</span>
+        <h2 className="label text-ink">{dict.home.selected}</h2>
         <span className="label text-ink">({String(projects.length).padStart(2, '0')})</span>
       </div>
       {/* The picture rail */}

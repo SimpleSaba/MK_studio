@@ -24,7 +24,7 @@ void main() {
 
   // The photos light the wall: one big pool from above, one from below, both drift while you scroll
   vec2 s = vec2(screen.x / wide, screen.y);
-  float t = uTravel * .55 + uTime * .02;
+  float t = uTravel * .55;
   vec2 one = s - vec2(.86 + .1 * sin(t), .80 + .16 * cos(t * 1.3));
   vec2 two = s - vec2(.10 + .1 * cos(t * .8), .14 + .14 * sin(t * 1.1));
   float glow = .95 * exp(-dot(one, one) * 4.2) + .8 * exp(-dot(two, two) * 4.8);

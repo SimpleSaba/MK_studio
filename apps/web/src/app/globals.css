@@ -137,7 +137,8 @@ html.lenis body {
 .grain {
   pointer-events: none;
   position: fixed;
-  inset: -50%;
+  /* Just enough for the 10% it moves: a larger layer only costs graphics memory */
+  inset: -13%;
   z-index: 60;
   opacity: 0.09;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -179,14 +180,14 @@ html.lenis body {
 
   /* The two sides of the business card: light plaster and dark plaster */
   .plaster {
-    background: var(--color-plaster) url('/images/plaster.jpg') center / cover;
+    background: var(--color-plaster) url('./images/plaster.webp') center / cover;
     color: var(--color-ink);
   }
   /* The wall in the evening, with only the street lamp outside */
   .plaster-night {
     background:
       linear-gradient(rgb(29 20 15 / 0.93), rgb(29 20 15 / 0.93)),
-      var(--color-plaster) url('/images/plaster.jpg') center / cover;
+      var(--color-plaster) url('./images/plaster.webp') center / cover;
     color: var(--color-cream);
   }
   .plaster :focus-visible {
@@ -195,7 +196,7 @@ html.lenis body {
   .plaster-dark {
     background:
       linear-gradient(rgb(50 39 34 / 0.94), rgb(50 39 34 / 0.94)),
-      var(--color-umber) url('/images/plaster.jpg') center / cover;
+      var(--color-umber) url('./images/plaster.webp') center / cover;
   }
 
   /* Images that reveal with a clip-path wipe */

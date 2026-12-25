@@ -184,7 +184,7 @@ export function ImageViewer({ images, index, onIndex, onClose, title, labels }: 
           }}
         >
           <div data-viewer-img key={index} className="absolute inset-3 md:inset-6">
-            <Image src={img.url} alt={img.alt ?? ''} fill sizes="80vw" quality={85} className="object-contain" />
+            <Image src={img.url} alt={img.alt ?? ''} fill sizes="80vw" quality={75} className="object-contain" />
           </div>
           {count > 1 && (
             <>

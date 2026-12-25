@@ -3,9 +3,13 @@ import Image from 'next/image'
 import { useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { Dictionary } from '@/i18n/dictionaries'
 import type { Project, ProjectType } from '@/lib/types'
-import { Flip, gsap, MOTION_OK, ScrollTrigger, useGSAP } from '../motion/gsap'
+import { Flip } from 'gsap/Flip'
+import { gsap, MOTION_OK, ScrollTrigger, useGSAP } from '../motion/gsap'
 import { useLenis } from '../motion/SmoothScroll'
 import { TLink } from '../motion/Transition'
+
+// Only this page needs Flip, so it is not part of the shared code
+if (typeof window !== 'undefined') gsap.registerPlugin(Flip)
 
 type Filter = 'all' | ProjectType
 
@@ -167,6 +171,7 @@ export function ProjectGrid({ projects, locale, dict }: { projects: Project[]; l
                   alt={p.cover.alt ?? p.title}
                   fill
                   sizes="(min-width: 768px) 50vw, 100vw"
+                  quality={65}
                   className="object-cover transition-transform duration-[1.6s] ease-[var(--ease-expo)] group-hover:scale-105"
                 />
                 {/* Dark gradient so the text stays readable on bright photos */}

@@ -34,7 +34,7 @@ apps/cms   Strapi 5, i18n (ka + en), Postgres in prod / SQLite locally, Cloudina
 - A project page is a dark stone wall lit by its own photos, `project/NightWall`: the light takes the colour of the cover, then of each room while you scroll. Behind text it must stay quiet. Tried and rejected by the owner: a light travertine wall with dark text ("too bright, hard to read").
 - A founder's profile is `person/Enfilade`: rooms in a row, door behind door, with a warm light at the end; scrolling walks forward. Each founder has their own light. Tried and rejected by the owner: a moving curtain.
 - `Terrain`, `NightWall` and `Enfilade` are only shaders; the WebGL code they share is `motion/ShaderCanvas`.
-- Fonts via @fontsource (no Google Fonts requests): Bodoni Moda (display, with automatic fallback to Noto Serif Georgian for Georgian letters), Instrument Sans + Noto Sans Georgian (body), DM Mono (labels).
+- Fonts via @fontsource (no Google Fonts requests), listed by hand in `app/fonts.css`; do not import the ready-made @fontsource stylesheets, they load files the site never uses: Bodoni Moda (display, with automatic fallback to Noto Serif Georgian for Georgian letters), Instrument Sans + Noto Sans Georgian (body), DM Mono (labels).
 - Film grain + vignette, thin sand Art Deco lines, spec labels styled like EXIF photo metadata.
 - Georgian letters are tall: give display text enough line height (see the `:lang(ka) .font-display` rule) and keep the SplitText mask padding (`.sl-mask`).
 
@@ -45,6 +45,7 @@ apps/cms   Strapi 5, i18n (ka + en), Postgres in prod / SQLite locally, Cloudina
 - Wrap effects in `gsap.matchMedia()` with `(prefers-reduced-motion: no-preference)`. Use mouse-only effects (cursor, magnetic, hover images) only on `(hover: hover) and (pointer: fine)`.
 - **Gotcha:** inside `gsap.matchMedia()` callbacks, string selectors are NOT scoped. Use `const q = gsap.utils.selector(ref)` or real element refs.
 - Custom CSS classes go in `@layer components`. Unlayered CSS overrides Tailwind utilities.
+- Shader backgrounds that do not use `uTime` are redrawn only on scroll, mouse or colour changes, so leave `uTime` out unless the picture must move by itself.
 - Use `TLink` (components/motion/Transition.tsx) for internal links so page transitions run. Put `data-transition-image` on an image wrapper to get the image-expand transition.
 
 ## Running locally

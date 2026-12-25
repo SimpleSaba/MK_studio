@@ -1,9 +1,4 @@
-import '@fontsource-variable/bodoni-moda'
-import '@fontsource-variable/bodoni-moda/wght-italic.css'
-import '@fontsource-variable/noto-serif-georgian'
-import '@fontsource-variable/noto-sans-georgian'
-import '@fontsource-variable/instrument-sans'
-import '@fontsource/dm-mono/400.css'
+import '../fonts.css'
 import '../globals.css'
 
 import type { Metadata, Viewport } from 'next'

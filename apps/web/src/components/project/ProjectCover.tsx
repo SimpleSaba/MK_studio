@@ -31,7 +31,7 @@ export function ProjectCover({ cover, title, kicker, facts }: { cover: Media; ti
   return (
     <section ref={root} className="relative h-[100svh] overflow-hidden">
       <div data-cover-frame className="absolute inset-0 overflow-hidden" style={{ clipPath: 'inset(0% 0% 0% 0%)' }}>
-        <Image data-cover-img src={cover.url} alt={cover.alt ?? title} fill preload sizes="100vw" quality={85} className="object-cover" />
+        <Image data-cover-img src={cover.url} alt={cover.alt ?? title} fill preload sizes="100vw" quality={75} className="object-cover" />
         <div className="absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-ink/85 via-ink/45 to-transparent" />
         {/* Top shade so the fixed header stays readable on bright photos */}
         <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-ink/75 via-ink/35 to-transparent md:h-48" />

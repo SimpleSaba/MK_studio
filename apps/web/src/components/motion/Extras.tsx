@@ -1,6 +1,6 @@
 'use client'
 import { useRef, type ReactNode } from 'react'
-import { gsap, MOTION_OK, ScrollTrigger, useGSAP } from './gsap'
+import { gsap, MOTION_OK, useGSAP } from './gsap'
 
 /** Pulls its child toward the pointer, like a magnet. */
 export function Magnetic({ children, strength = 0.35, className }: { children: ReactNode; strength?: number; className?: string }) {
@@ -30,53 +30,6 @@ export function Magnetic({ children, strength = 0.35, className }: { children: R
     <span ref={ref} className={`inline-block ${className ?? ''}`}>
       {children}
     </span>
-  )
-}
-
-/** An endless marquee that speeds up and flips direction with scroll velocity. */
-export function Marquee({ items, className }: { items: string[]; className?: string }) {
-  const ref = useRef<HTMLDivElement>(null)
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia(ref)
-      mm.add(MOTION_OK, () => {
-        const track = ref.current!.querySelector<HTMLElement>('[data-track]')!
-        const loop = gsap.to(track, { xPercent: -50, ease: 'none', duration: 38, repeat: -1 })
-        let dir = 1
-        const st = ScrollTrigger.create({
-          trigger: ref.current,
-          start: 'top bottom',
-          end: 'bottom top',
-          onUpdate(self) {
-            const v = self.getVelocity()
-            if (v !== 0) dir = v > 0 ? 1 : -1
-            const boost = 1 + Math.min(Math.abs(v) / 300, 6)
-            gsap.to(loop, { timeScale: dir * boost, duration: 0.2, overwrite: true })
-            gsap.to(loop, { timeScale: dir, duration: 1.2, delay: 0.2, ease: 'power2.out' })
-          },
-        })
-        return () => { loop.kill(); st.kill() }
-      })
-    },
-    { scope: ref },
-  )
-  const row = (key: string) => (
-    <div key={key} className="flex shrink-0 items-center">
-      {items.map((item, i) => (
-        <span key={i} className="flex items-center">
-          <span className="px-8 font-display text-[12vw] leading-none italic md:text-[7.5vw]">{item}</span>
-          <span className="text-[3vw]">✦</span>
-        </span>
-      ))}
-    </div>
-  )
-  return (
-    <div ref={ref} className={`overflow-hidden whitespace-nowrap ${className ?? ''}`} aria-hidden="true">
-      <div data-track className="flex w-max">
-        {row('a')}
-        {row('b')}
-      </div>
-    </div>
   )
 }
 

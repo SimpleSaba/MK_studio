@@ -88,7 +88,7 @@ export default async function ProjectPage({ params }: Props) {
             ))}
           </FadeUp>
           <div className="md:col-span-7 md:col-start-6">
-            <p className="label mb-8 text-brass">{dict.project.story}</p>
+            <h2 className="label mb-8 text-brass">{dict.project.story}</h2>
             <RichText blocks={project.description.length ? project.description : [{ type: 'paragraph', children: [{ type: 'text', text: project.shortDescription }] }]} />
           </div>
         </section>

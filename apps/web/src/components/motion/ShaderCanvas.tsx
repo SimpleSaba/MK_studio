@@ -94,6 +94,14 @@ export function ShaderCanvas({ fragment, tints = NO_TINTS, seed = 0 }: Props) {
     let last = 0
     let progress = -1
     let tint: Rgb | null = null
+    // A picture that does not use the time only changes with the scroll, the mouse and the colours
+    const alive = /\buTime\b/.test(fragment)
+    const ageing = /\buAge\b/.test(fragment) ? 9000 : 1500
+    let shown = ''
+    let frames = 0
+    let spent = 0
+    let before = 0
+    let quality = 1
 
     const draw = (now: number) => {
       const box = el.getBoundingClientRect()
@@ -122,17 +130,38 @@ export function ShaderCanvas({ fragment, tints = NO_TINTS, seed = 0 }: Props) {
     redraw.current = () => { if (!motion) draw(performance.now()) }
     const loop = (now: number) => {
       raf = requestAnimationFrame(loop)
+      // Too much work for this device: draw fewer pixels
+      const gap = now - before
+      before = now
+      if (gap < 200 && ++frames <= 60) {
+        spent += gap
+        if (frames === 60) {
+          if (spent / 60 > 23 && quality > 0.5) {
+            quality -= 0.25
+            resize()
+          }
+          frames = spent = 0
+        }
+      }
       // 40 frames a second are enough for something this slow
       if (now - last < 24) return
       last = now
       mouse.x += (mouse.tx - mouse.x) * 0.09
       mouse.y += (mouse.ty - mouse.y) * 0.09
       mouse.on += (mouse.ton - mouse.on) * 0.06
+      // Nothing changed since the last picture: leave the graphics chip alone
+      const top = el.getBoundingClientRect().top
+      const state = [top, mouse.x.toFixed(3), mouse.y.toFixed(3), mouse.on.toFixed(2), tint?.map((c) => c.toFixed(3)), progress.toFixed(4), colours.current.length].join()
+      if (!alive && now - born > ageing && state === shown) return
+      shown = state
       draw(now)
     }
 
     const resize = () => {
-      const ratio = Math.min(window.devicePixelRatio, 1.5)
+      // Soft pictures: phones and very large screens don't need every pixel
+      const coarse = window.matchMedia('(pointer: coarse)').matches
+      const most = Math.sqrt(2_400_000 / Math.max(1, cv.clientWidth * cv.clientHeight))
+      const ratio = Math.min(window.devicePixelRatio, coarse ? 1.1 : 1.5, most) * quality
       const w = Math.round(cv.clientWidth * ratio)
       const h = Math.round(cv.clientHeight * ratio)
       if (!w || !h || (w === cv.width && h === cv.height)) return

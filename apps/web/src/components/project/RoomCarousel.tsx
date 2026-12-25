@@ -1,11 +1,14 @@
 'use client'
+import dynamic from 'next/dynamic'
 import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
 import type { Media } from '@/lib/types'
 import { gsap, MOTION_OK, useGSAP } from '../motion/gsap'
 import { Magnetic } from '../motion/Extras'
 import { SplitReveal } from '../motion/Reveal'
-import { ImageViewer } from './ImageViewer'
+
+/** Loaded when a photo is opened */
+const ImageViewer = dynamic(() => import('./ImageViewer').then((m) => m.ImageViewer), { ssr: false })
 
 type Labels = {
   photos: string
@@ -182,6 +185,7 @@ export function RoomCarousel({ number, title, carousel, more, labels }: Props) {
               fill
               draggable={false}
               sizes="(min-width: 768px) 50vw, 85vw"
+              quality={65}
               className="object-cover transition-transform duration-[1.2s] ease-[var(--ease-expo)] group-hover:scale-[1.04]"
             />
             <span className="label absolute bottom-3 left-3 text-cream mix-blend-difference">{pad(i + 1)}</span>
@@ -202,6 +206,7 @@ export function RoomCarousel({ number, title, carousel, more, labels }: Props) {
               fill
               draggable={false}
               sizes="(min-width: 768px) 35vw, 85vw"
+              quality={65}
               className="object-cover opacity-15 grayscale transition-[opacity,transform] duration-[1.2s] ease-[var(--ease-expo)] group-hover:scale-[1.04] group-hover:opacity-30"
             />
             <span className="absolute inset-0 flex flex-col justify-between p-6 md:p-10">
