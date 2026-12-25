@@ -111,6 +111,8 @@ const en = {
       nameError: 'Please write your name.',
       contactError: 'Please write a phone number or an email we can reply to.',
       messageError: 'Please write a few words about your project.',
+      privacy: 'We use your details only to answer you.',
+      privacyLink: 'How we handle them',
       submit: 'Send message',
       sending: 'Sending…',
       success: 'Thank you. We will reply within two working days.',
@@ -118,7 +120,7 @@ const en = {
     },
   },
   notFound: { title: 'Lost in the plans', text: 'This page does not exist.', back: 'Back to projects' },
-  footer: { rights: 'All rights reserved' },
+  footer: { rights: 'All rights reserved', privacy: 'Privacy', licences: 'Licences' },
 }
 
 export type Dictionary = typeof en
@@ -233,6 +235,8 @@ const ka: Dictionary = {
       nameError: 'გთხოვთ, დაწეროთ თქვენი სახელი.',
       contactError: 'გთხოვთ, მიუთითოთ სწორი ტელეფონი ან ელფოსტა.',
       messageError: 'გთხოვთ, მოკლედ მოგვიყვეთ პროექტის შესახებ.',
+      privacy: 'თქვენს მონაცემებს მხოლოდ პასუხის გასაცემად ვიყენებთ.',
+      privacyLink: 'გაიგეთ მეტი',
       submit: 'გაგზავნა',
       sending: 'იგზავნება…',
       success: 'გმადლობთ. ორი სამუშაო დღის განმავლობაში გიპასუხებთ.',
@@ -240,7 +244,7 @@ const ka: Dictionary = {
     },
   },
   notFound: { title: 'გეგმებში დავიკარგეთ', text: 'ეს გვერდი არ არსებობს.', back: 'პროექტებზე დაბრუნება' },
-  footer: { rights: 'ყველა უფლება დაცულია' },
+  footer: { rights: 'ყველა უფლება დაცულია', privacy: 'კონფიდენციალურობა', licences: 'ლიცენზიები' },
 }
 
 const dictionaries: Record<Locale, Dictionary> = { en, ka }

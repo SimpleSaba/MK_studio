@@ -1,5 +1,6 @@
 'use client'
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import type { Locale } from '@/i18n/config'
 import type { Dictionary } from '@/i18n/dictionaries'
 import type { ProjectType } from '@/lib/types'
 import { Magnetic } from '../motion/Extras'
@@ -25,6 +26,7 @@ const AREA = { min: 40, max: 600, step: 10, start: 180 }
 const FULL_LIGHT = 140
 
 type Props = {
+  locale: Locale
   dict: Dictionary['contact']
   types: Dictionary['types']
   /** Page heading, rendered above the first question */
@@ -35,7 +37,7 @@ type Props = {
  * The contact form as a drawing table: every answer changes the sheet next to it.
  * Type picks the building, area sizes it, the name signs it, and the message turns the lights on.
  */
-export function DraftingDesk({ dict, types, children }: Props) {
+export function DraftingDesk({ locale, dict, types, children }: Props) {
   const form = dict.form
   const [status, setStatus] = useState<Status>('idle')
   const [type, setType] = useState<ProjectType | null>(null)
@@ -295,6 +297,11 @@ export function DraftingDesk({ dict, types, children }: Props) {
             </div>
             {/* Honeypot: real people never see or fill this */}
             <input name="company" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
+            {/* The law asks for this before the details are sent. New tab, so a half-written message is not lost. */}
+            <p className="text-cream/90">
+              {form.privacy}{' '}
+              <a href={`/${locale}/privacy`} target="_blank" className="underline underline-offset-4 hover:text-brass-light">{form.privacyLink} <span aria-hidden="true">↗</span></a>
+            </p>
             <div className="flex items-center gap-8">
               <Magnetic strength={0.4}>
                 <button

@@ -80,7 +80,7 @@ Each new project needs a **cover image** (horizontal, about 2500–3000 px on th
 - **Website:** Vercel (or Netlify / Cloudflare Pages). Set the env vars from `apps/web/.env.example`.
 - **Strapi:** Railway, Render or Strapi Cloud, with `DATABASE_CLIENT=postgres` and `DATABASE_URL`, and the `CLOUDINARY_*` variables so images are stored on Cloudinary, not on the server disk.
 - Remote image hosts are allowed in `apps/web/next.config.ts`: `res.cloudinary.com` and the `STRAPI_URL` host.
-- **Contact form:** set `RESEND_API_KEY`, `CONTACT_TO_EMAIL` and `CONTACT_FROM_EMAIL` (the sender domain must be verified in Resend). Without a key, messages are only logged.
+- **Contact form:** set `RESEND_API_KEY`, `CONTACT_TO_EMAIL` and `CONTACT_FROM_EMAIL` (the sender domain must be verified in Resend). Without a key, messages are logged in development; the live site shows an error instead of losing them.
 
 ## Animations: where things live
 

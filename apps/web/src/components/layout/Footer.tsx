@@ -56,8 +56,12 @@ export function Footer({ locale, dict, settings }: { locale: Locale; dict: Dicti
       </div>
 
       <div className="rule mt-10 md:mt-12" />
-      <div className="mt-4 flex items-center justify-between gap-4 text-parchment/80">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-x-8 gap-y-1 text-parchment/80">
         <span className="label">© {new Date().getFullYear()} {settings.siteName}<span className="max-md:hidden"> — {dict.footer.rights}</span></span>
+        <div className="flex gap-6 max-md:order-last max-md:w-full">
+          <TLink href={`/${locale}/privacy`} className="label inline-flex min-h-11 items-center hover:text-cream">{dict.footer.privacy}</TLink>
+          <a href="/licenses.txt" target="_blank" className="label inline-flex min-h-11 items-center hover:text-cream">{dict.footer.licences}</a>
+        </div>
         <BackToTop label={dict.common.backToTop} />
       </div>
     </footer>

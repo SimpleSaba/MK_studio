@@ -4,7 +4,7 @@ import { getPeople, getProjects } from '@/lib/strapi'
 import { siteUrl } from '@/lib/site'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const pages = ['', '/projects', '/about', '/contact']
+  const pages = ['', '/projects', '/about', '/contact', '/privacy']
   const [projects, people] = await Promise.all([getProjects('ka'), getPeople('ka')])
   const entry = (path: string, priority: number): MetadataRoute.Sitemap[number] => ({
     url: `${siteUrl}/ka${path}`,

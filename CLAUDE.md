@@ -19,6 +19,7 @@ apps/cms   Strapi 5, i18n (ka + en), Postgres in prod / SQLite locally, Cloudina
 
 - Languages: Georgian (`ka`, default) and English (`en`). Routes are `/[locale]/...`. `src/proxy.ts` redirects (Next 16 renamed middleware to proxy).
 - UI strings: `apps/web/src/i18n/dictionaries.ts`. Content: Strapi.
+- Legal: the privacy text is `src/i18n/privacy.ts` (Georgian data protection law, Article 24). Update it when the site starts to use a new service, analytics or a newsletter. `public/licenses.txt` is generated before each build by `scripts/licenses.mjs`; do not edit it by hand.
 - Data layer: `apps/web/src/lib/strapi.ts`. If `STRAPI_URL` is not set, the site uses demo content from `src/lib/mock-data.ts`.
 - Fetches are cached with tags. Strapi webhook → `POST /api/revalidate` (header `x-revalidate-secret`) → `revalidateTag(tag, 'max')`.
 - Next 16 notes: `params` is a Promise; `next/image` uses `preload` (not `priority`); local-IP images need `images.dangerouslyAllowLocalIP` (dev only). Docs ship in `node_modules/next/dist/docs`.

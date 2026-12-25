@@ -5,7 +5,7 @@ const PROJECT_TYPES = ['house', 'apartment', 'interior', 'commercial']
 
 /**
  * Contact form endpoint. Sends the message with Resend when RESEND_API_KEY is set,
- * otherwise just logs it (handy in development).
+ * otherwise just logs it in development.
  */
 export async function POST(request: NextRequest) {
   const body = (await request.json().catch(() => null)) as Record<string, unknown> | null
@@ -25,6 +25,11 @@ export async function POST(request: NextRequest) {
 
   const key = process.env.RESEND_API_KEY
   if (!key) {
+    // Live without email set up: say so, instead of losing the message and leaving private details in the logs
+    if (process.env.NODE_ENV === 'production') {
+      console.error('[contact] RESEND_API_KEY is not set, message not sent')
+      return NextResponse.json({ ok: false }, { status: 503 })
+    }
     console.log('[contact] (no RESEND_API_KEY set)', { name, contact, projectType, area, message })
     return NextResponse.json({ ok: true })
   }
@@ -41,7 +46,7 @@ export async function POST(request: NextRequest) {
     }),
   })
   if (!res.ok) {
-    console.error('[contact] Resend error', res.status, await res.text())
+    console.error('[contact] Resend error', res.status)
     return NextResponse.json({ ok: false }, { status: 502 })
   }
   return NextResponse.json({ ok: true })
